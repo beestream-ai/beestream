@@ -51,6 +51,10 @@ is cheaper per run whenever it is fast enough; where it is not, the table says s
 | Paimon | primary-key compaction, 50M keys x 4 rounds | L4 `g6.2xlarge` | 7.05 s | 7.30 s | 1.0x | **57% lower** |
 | JVector | vector index builds, 1M to 1B vectors | L40S `g6e.4xlarge` / `.8xlarge` | | fastest CPU | **2.0-5.2x** | **14-65% lower** on 5 of 7; 16-20% higher on 2 |
 
+An A10G (`g5.2xlarge`, $1.21/h) gives the same picture a little slower and dearer than the L4: Spark 2.5x and 78%
+lower cost per run, Trino 3.1-5.9x and 82-91%, Flink 1.6x and 65%, Paimon 0.9x and 39% (every answer equal; all
+rows in [results/summary.md](results/summary.md)).
+
 On the L4 host itself, against the engine's own CPU path on its 8 vCPUs: Spark 3.7x (and 6.6x over RAPIDS, which
 sends the UDF back to the CPU), Flink 5.4x, Paimon 3.1x over 8 writers. The L4 rows ran in us-east-1, priced there
 ($0.98/h), because eu-north-1 had no GPU capacity that day; the other rows are eu-north-1.

@@ -1,5 +1,6 @@
 | Engine | Workload | GPU (instance) | GPU time | CPU baseline (instance) | CPU time | Faster | Cost per run, GPU vs CPU | Cost reduction |
 |---|---|---|---|---|---|---|---|---|
+| flink | nearest-depot-20-20000000rows | A10G (`g5.2xlarge`) | 19.112 s | Xeon 6 (`m8id.8xlarge`) | 30.245 s | **1.58x** | 0.64 ¢ vs 1.86 ¢ | **65%** |
 | flink | nearest-depot-20-20000000rows | L4 (`g6.2xlarge`) | 16.046 s | Xeon 6 (`m8id.8xlarge`) | 30.245 s | **1.88x** | 0.44 ¢ vs 1.86 ¢ | **77%** |
 | iceberg | tpcds-sf100-store_sales-ss_dv-sorted-compaction | L40S (`g6e.4xlarge`) | 27.591 s | Xeon 6 (`m8id.8xlarge`) | 81.537 s | **2.96x** | 2.44 ¢ vs 5.02 ¢ | **51%** |
 | iceberg | tpcds-sf100-store_sales-ss_eq-eq-delete-removal | L40S (`g6e.4xlarge`) | 0.477 s | Xeon 6 (`m8id.8xlarge`) | 76.538 s | **160.46x** | 0.04 ¢ vs 4.72 ¢ | **99%** |
@@ -12,12 +13,19 @@
 | jvector | graph-build-deep-1b-96d-50shards | L40S (`g6e.4xlarge`) | 7676.0 s | Graviton4 (`c8g.8xlarge`) | 31392.0 s | **4.09x** | $6.80 vs $11.88 | **43%** |
 | jvector | graph-build-sift-1m-128d | L40S (`g6e.4xlarge`) | 8.6 s | Graviton4 (`c8g.8xlarge`) | 17.3 s | **2.01x** | 0.76 ¢ vs 0.66 ¢ | **-16%** |
 | jvector | graph-build-text2image-1b-200d-50shards | L40S (`g6e.8xlarge`) | 10915.0 s | Graviton4 (`c8g.8xlarge`) | 32184.0 s | **2.95x** | $14.57 vs $12.18 | **-20%** |
+| paimon | pk-compaction-50000000x4 | A10G (`g5.2xlarge`) | 8.103 s | Xeon 6 (`m8id.8xlarge`) | 7.298 s | **0.9x** | 0.27 ¢ vs 0.45 ¢ | **39%** |
 | paimon | pk-compaction-50000000x4 | L4 (`g6.2xlarge`) | 7.045 s | Xeon 6 (`m8id.8xlarge`) | 7.298 s | **1.04x** | 0.19 ¢ vs 0.45 ¢ | **57%** |
+| spark | movielens-25m-9998000pairs | A10G (`g5.2xlarge`) | 52.195 s | Xeon 6 (`m8id.8xlarge`) | 129.135 s | **2.47x** | 1.76 ¢ vs 7.96 ¢ | **78%** |
 | spark | movielens-25m-9998000pairs | L4 (`g6.2xlarge`) | 43.122 s | Xeon 6 (`m8id.8xlarge`) | 129.135 s | **2.99x** | 1.17 ¢ vs 7.96 ¢ | **85%** |
+| trino | tpch-sf10-q1 | A10G (`g5.2xlarge`) | 0.108 s | Xeon 6 (`m8id.8xlarge`) | 0.407 s | **3.77x** | 0.00 ¢ vs 0.03 ¢ | **85%** |
 | trino | tpch-sf10-q1 | L4 (`g6.2xlarge`) | 0.108 s | Xeon 6 (`m8id.8xlarge`) | 0.407 s | **3.77x** | 0.00 ¢ vs 0.03 ¢ | **88%** |
+| trino | tpch-sf10-q12 | A10G (`g5.2xlarge`) | 0.145 s | Xeon 6 (`m8id.8xlarge`) | 0.451 s | **3.11x** | 0.01 ¢ vs 0.03 ¢ | **82%** |
 | trino | tpch-sf10-q12 | L4 (`g6.2xlarge`) | 0.112 s | Xeon 6 (`m8id.8xlarge`) | 0.451 s | **4.03x** | 0.00 ¢ vs 0.03 ¢ | **89%** |
+| trino | tpch-sf10-q14 | A10G (`g5.2xlarge`) | 0.085 s | Xeon 6 (`m8id.8xlarge`) | 0.504 s | **5.93x** | 0.00 ¢ vs 0.03 ¢ | **91%** |
 | trino | tpch-sf10-q14 | L4 (`g6.2xlarge`) | 0.076 s | Xeon 6 (`m8id.8xlarge`) | 0.504 s | **6.63x** | 0.00 ¢ vs 0.03 ¢ | **93%** |
+| trino | tpch-sf10-q3 | A10G (`g5.2xlarge`) | 0.209 s | Xeon 6 (`m8id.8xlarge`) | 0.756 s | **3.62x** | 0.01 ¢ vs 0.05 ¢ | **85%** |
 | trino | tpch-sf10-q3 | L4 (`g6.2xlarge`) | 0.17 s | Xeon 6 (`m8id.8xlarge`) | 0.756 s | **4.45x** | 0.01 ¢ vs 0.05 ¢ | **90%** |
+| trino | tpch-sf10-q6 | A10G (`g5.2xlarge`) | 0.058 s | Xeon 6 (`m8id.8xlarge`) | 0.213 s | **3.67x** | 0.00 ¢ vs 0.01 ¢ | **85%** |
 | trino | tpch-sf10-q6 | L4 (`g6.2xlarge`) | 0.052 s | Xeon 6 (`m8id.8xlarge`) | 0.213 s | **4.1x** | 0.00 ¢ vs 0.01 ¢ | **89%** |
 
 Cost per run = on-demand price x time. A negative cost reduction means the GPU instance cost more for that run. All answers equal to the engine's own.

@@ -1,0 +1,10 @@
+engine,workload,arm,run,seconds,answer,gpu,instance,date
+spark,movielens-25m-9998000pairs,cpu/CPU,0,216.042,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.2xlarge,2026-12-12T19:53:39Z
+spark,movielens-25m-9998000pairs,cpu/CPU,1,215.322,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.2xlarge,2026-12-12T19:53:39Z
+spark,movielens-25m-9998000pairs,cpu/CPU,2,217.401,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.2xlarge,2026-12-12T19:53:39Z
+spark,movielens-25m-9998000pairs,rapids/RAPIDS_CPU_BRIDGE,0,352.314,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.2xlarge,2026-12-12T19:53:39Z
+spark,movielens-25m-9998000pairs,rapids/RAPIDS_CPU_BRIDGE,1,351.776,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.2xlarge,2026-12-12T19:53:39Z
+spark,movielens-25m-9998000pairs,rapids/RAPIDS_CPU_BRIDGE,2,352.017,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.2xlarge,2026-12-12T19:53:39Z
+spark,movielens-25m-9998000pairs,tornado/TORNADOVM_KERNEL,0,52.195,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.2xlarge,2026-12-12T19:53:39Z
+spark,movielens-25m-9998000pairs,tornado/TORNADOVM_KERNEL,1,51.966,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.2xlarge,2026-12-12T19:53:39Z
+spark,movielens-25m-9998000pairs,tornado/TORNADOVM_KERNEL,2,51.749,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.2xlarge,2026-12-12T19:53:39Z

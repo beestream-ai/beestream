@@ -1,0 +1,11 @@
+engine,workload,arm,run,seconds,answer,gpu,instance,date
+trino,tpch-sf10-q1,iceberg-best-of-3,1,1.293,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.2xlarge,2026-12-12T20:14:11Z
+trino,tpch-sf10-q1,jit-best-of-3,1,0.108,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.2xlarge,2026-12-12T20:14:11Z
+trino,tpch-sf10-q3,iceberg-best-of-3,1,1.557,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.2xlarge,2026-12-12T20:14:12Z
+trino,tpch-sf10-q3,jit-best-of-3,1,0.209,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.2xlarge,2026-12-12T20:14:12Z
+trino,tpch-sf10-q6,iceberg-best-of-3,1,0.447,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.2xlarge,2026-12-12T20:14:12Z
+trino,tpch-sf10-q6,jit-best-of-3,1,0.058,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.2xlarge,2026-12-12T20:14:12Z
+trino,tpch-sf10-q12,iceberg-best-of-3,1,0.748,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.2xlarge,2026-12-12T20:14:12Z
+trino,tpch-sf10-q12,jit-best-of-3,1,0.145,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.2xlarge,2026-12-12T20:14:12Z
+trino,tpch-sf10-q14,iceberg-best-of-3,1,0.934,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.2xlarge,2026-12-12T20:14:12Z
+trino,tpch-sf10-q14,jit-best-of-3,1,0.085,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.2xlarge,2026-12-12T20:14:12Z
