@@ -35,9 +35,10 @@
 | trino | tpch-sf10-q6 | A10G (`g5.2xlarge`) | 0.058 s | Xeon 6 (`m8id.8xlarge`) | 0.213 s | **3.67x** | 0.00 ¢ vs 0.01 ¢ | **85%** |
 | trino | tpch-sf10-q6 | L4 (`g6.2xlarge`) | 0.052 s | Xeon 6 (`m8id.8xlarge`) | 0.213 s | **4.1x** | 0.00 ¢ vs 0.01 ¢ | **89%** |
 | trino | tpch-sf10-q6 | L40S (`g6e.2xlarge`) | 0.041 s | Xeon 6 (`m8id.8xlarge`) | 0.213 s | **5.2x** | 0.00 ¢ vs 0.01 ¢ | **81%** |
-| trino | tpch-sf30-q1 | L40S (`g6e.2xlarge`) | 0.084 s | Xeon 6 (`m8id.8xlarge`) | 0.721 s | **8.58x** | 0.01 ¢ vs 0.04 ¢ | **88%** |
-| trino | tpch-sf30-q14 | L40S (`g6e.2xlarge`) | 0.086 s | Xeon 6 (`m8id.8xlarge`) | 0.845 s | **9.83x** | 0.01 ¢ vs 0.05 ¢ | **90%** |
-| trino | tpch-sf30-q3 | L40S (`g6e.2xlarge`) | 3.876 s | Xeon 6 (`m8id.8xlarge`) | 1.165 s | **0.3x** | 0.24 ¢ vs 0.07 ¢ | **-236%** |
-| trino | tpch-sf30-q6 | L40S (`g6e.2xlarge`) | 0.052 s | Xeon 6 (`m8id.8xlarge`) | 0.274 s | **5.27x** | 0.00 ¢ vs 0.02 ¢ | **81%** |
+| trino | tpch-sf30-q1 | L40S (`g6e.2xlarge`) | 0.114 s | Xeon 6 (`m8id.8xlarge`) | 0.721 s | **6.32x** | 0.01 ¢ vs 0.04 ¢ | **84%** |
+| trino | tpch-sf30-q12 | L40S (`g6e.2xlarge`) | 0.178 s | Xeon 6 (`m8id.8xlarge`) | 0.63 s | **3.54x** | 0.01 ¢ vs 0.04 ¢ | **71%** |
+| trino | tpch-sf30-q14 | L40S (`g6e.2xlarge`) | 0.102 s | Xeon 6 (`m8id.8xlarge`) | 0.845 s | **8.28x** | 0.01 ¢ vs 0.05 ¢ | **88%** |
+| trino | tpch-sf30-q3 | L40S (`g6e.2xlarge`) | 3.861 s | Xeon 6 (`m8id.8xlarge`) | 1.165 s | **0.3x** | 0.24 ¢ vs 0.07 ¢ | **-235%** |
+| trino | tpch-sf30-q6 | L40S (`g6e.2xlarge`) | 0.058 s | Xeon 6 (`m8id.8xlarge`) | 0.274 s | **4.72x** | 0.00 ¢ vs 0.02 ¢ | **79%** |
 
 Cost per run = on-demand price x time. A negative cost reduction means the GPU instance cost more for that run. All answers equal to the engine's own.

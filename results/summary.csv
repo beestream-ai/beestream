@@ -34,7 +34,8 @@ trino,tpch-sf10-q3,g6e.2xlarge,L40S,0.145,9e-05,1.294,8.92,m8id.8xlarge,Xeon 6,0
 trino,tpch-sf10-q6,g5.2xlarge,A10G,0.058,2e-05,0.447,7.71,m8id.8xlarge,Xeon 6,0.213,0.00013,3.67,6.72,85
 trino,tpch-sf10-q6,g6.2xlarge,L4,0.052,1e-05,0.352,6.77,m8id.8xlarge,Xeon 6,0.213,0.00013,4.1,9.29,89
 trino,tpch-sf10-q6,g6e.2xlarge,L40S,0.041,3e-05,0.346,8.44,m8id.8xlarge,Xeon 6,0.213,0.00013,5.2,5.14,81
-trino,tpch-sf30-q1,g6e.2xlarge,L40S,0.084,5e-05,2.641,31.44,m8id.8xlarge,Xeon 6,0.721,0.00044,8.58,8.49,88
-trino,tpch-sf30-q14,g6e.2xlarge,L40S,0.086,5e-05,1.888,21.95,m8id.8xlarge,Xeon 6,0.845,0.00052,9.83,9.72,90
-trino,tpch-sf30-q3,g6e.2xlarge,L40S,3.876,0.00241,3.43,0.88,m8id.8xlarge,Xeon 6,1.165,0.00072,0.3,0.3,-236
-trino,tpch-sf30-q6,g6e.2xlarge,L40S,0.052,3e-05,0.856,16.46,m8id.8xlarge,Xeon 6,0.274,0.00017,5.27,5.21,81
+trino,tpch-sf30-q1,g6e.2xlarge,L40S,0.114,7e-05,2.629,23.06,m8id.8xlarge,Xeon 6,0.721,0.00044,6.32,6.26,84
+trino,tpch-sf30-q12,g6e.2xlarge,L40S,0.178,0.00011,1.371,7.7,m8id.8xlarge,Xeon 6,0.63,0.00039,3.54,3.5,71
+trino,tpch-sf30-q14,g6e.2xlarge,L40S,0.102,6e-05,1.804,17.69,m8id.8xlarge,Xeon 6,0.845,0.00052,8.28,8.2,88
+trino,tpch-sf30-q3,g6e.2xlarge,L40S,3.861,0.0024,3.555,0.92,m8id.8xlarge,Xeon 6,1.165,0.00072,0.3,0.3,-235
+trino,tpch-sf30-q6,g6e.2xlarge,L40S,0.058,4e-05,0.876,15.1,m8id.8xlarge,Xeon 6,0.274,0.00017,4.72,4.67,79
