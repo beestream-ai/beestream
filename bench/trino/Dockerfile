@@ -1,6 +1,6 @@
 # jitTrino: Trino's Iceberg connector with filtered aggregations and joins answered on the GPU.
-#   docker run --rm --gpus all ghcr.io/beestream-ai/beestream:trino demo
-ARG BASE=ghcr.io/beestream-ai/beestream:base
+#   docker run --rm --gpus all ghcr.io/beestream-ai/beestream-demo:trino demo
+ARG BASE=ghcr.io/beestream-ai/beestream-demo:base
 FROM ${BASE}
 ARG JITTRINO_COMMIT=731720a23196
 ENV JAVA_HOME=/opt/jdk-25 TORNADOVM_HOME=/opt/tornadovm-jdk22plus TORNADO_SDK=/opt/tornadovm-jdk22plus \

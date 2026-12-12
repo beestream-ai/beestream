@@ -1,0 +1,5 @@
+engine,workload,instance,gpu,gpu_s,gpu_cents,same_host_cpu_s,speedup_same_host,xeon6_s,speedup_vs_xeon6,xeon6_cents,cheaper_vs_xeon6
+iceberg,tpcds-sf100-store_sales-ss_dv-sorted-compaction,g6e.4xlarge,L40S,27.591,2.443,180.33,6.54,81.537,2.96,5.024,2.06
+iceberg,tpcds-sf100-store_sales-ss_eq-eq-delete-removal,g6e.4xlarge,L40S,0.477,0.042,155.949,326.94,76.538,160.46,4.716,111.67
+iceberg,tpcds-sf100-store_sales-ss_eq-sorted-compaction,g6e.4xlarge,L40S,27.038,2.394,179.691,6.65,82.562,3.05,5.087,2.13
+iceberg,tpcds-sf100-store_sales-ss_pos-sorted-compaction,g6e.4xlarge,L40S,25.952,2.297,169.779,6.54,77.421,2.98,4.77,2.08

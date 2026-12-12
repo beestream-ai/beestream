@@ -1,7 +1,7 @@
 # The shared base of every beestream image: CUDA 13, JDK 21 and 25, the TornadoVM 8.2.0 SDKs (CUDA backend, with
 # the cuDF tasks), NVIDIA libcudf 26.08 from NVIDIA's wheels, Maven and Python. The GPU and its driver come from the
 # host (driver 580 or newer, for CUDA 13).
-#   docker build -t ghcr.io/beestream-ai/beestream:base bench/base
+#   docker build -t ghcr.io/beestream-ai/beestream-demo:base bench/base
 FROM nvidia/cuda:13.0.3-devel-ubuntu24.04
 ARG TORNADOVM_VERSION=8.2.0
 ARG CUDF_VERSION=26.8.1

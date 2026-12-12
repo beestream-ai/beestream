@@ -1,6 +1,6 @@
 # spark-jitudf: Spark JVM UDFs that the RAPIDS Accelerator declines, compiled to GPU kernels through TornadoVM.
-#   docker run --rm --gpus all ghcr.io/beestream-ai/beestream:spark demo
-ARG BASE=ghcr.io/beestream-ai/beestream:base
+#   docker run --rm --gpus all ghcr.io/beestream-ai/beestream-demo:spark demo
+ARG BASE=ghcr.io/beestream-ai/beestream-demo:base
 FROM ${BASE}
 ARG JITUDF_COMMIT=33e0a41c4bbb
 ARG RAPIDS_FORK_COMMIT=5beb1047fe53

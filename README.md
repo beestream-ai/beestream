@@ -24,15 +24,40 @@ Each image builds the project at a pinned commit, generates its own data, runs t
 engine's own CPU path, and checks that the answers are the same:
 
 ```bash
-docker run --rm --gpus all ghcr.io/beestream-ai/beestream:iceberg demo   # compaction + CDC deletes, Iceberg tables
-docker run --rm --gpus all ghcr.io/beestream-ai/beestream:paimon  demo   # primary-key compaction
-docker run --rm --gpus all ghcr.io/beestream-ai/beestream:spark   demo   # a UDF RAPIDS declines, on the GPU
-docker run --rm --gpus all ghcr.io/beestream-ai/beestream:flink   demo   # Flink SQL operators on the GPU
-docker run --rm --gpus all ghcr.io/beestream-ai/beestream:trino   demo   # TPC-H through Trino's Iceberg connector
+docker run --rm --gpus all ghcr.io/beestream-ai/beestream-demo:iceberg demo   # compaction + CDC deletes, Iceberg tables
+docker run --rm --gpus all ghcr.io/beestream-ai/beestream-demo:paimon  demo   # primary-key compaction
+docker run --rm --gpus all ghcr.io/beestream-ai/beestream-demo:spark   demo   # a UDF RAPIDS declines, on the GPU
+docker run --rm --gpus all ghcr.io/beestream-ai/beestream-demo:flink   demo   # Flink SQL operators on the GPU
+docker run --rm --gpus all ghcr.io/beestream-ai/beestream-demo:trino   demo   # TPC-H through Trino's Iceberg connector
 ```
 
 Each prints its timings and ends with `same answers: yes`. `bench` instead of `demo` runs the full workload
 behind the [results](RESULTS.md); on AWS it is one command per instance ([bench/AWS.md](bench/AWS.md)).
+
+## On AWS: faster, and cheaper per run
+
+One GPU instance against the same engine on a CPU instance of similar price, AWS on-demand prices
+(eu-north-1, December 2026). Same data, same answers; the CPU instance is the cheaper one per hour.
+
+<picture>
+  <source srcset="docs/img/aws-speedup-dark.svg" media="(prefers-color-scheme: dark)">
+  <img src="docs/img/aws-speedup.svg" alt="Speed-up of one GPU instance over the engine on a Xeon 6 m8id.8xlarge, per engine and workload">
+</picture>
+
+<picture>
+  <source srcset="docs/img/aws-cost-dark.svg" media="(prefers-color-scheme: dark)">
+  <img src="docs/img/aws-cost.svg" alt="How many times cheaper one run is on the GPU instance than on the Xeon 6 m8id.8xlarge, at on-demand prices">
+</picture>
+
+| Instance | What | $/h |
+|---|---|---|
+| `g6e.4xlarge` | 1x NVIDIA L40S 48 GB, 16 vCPUs | 3.19 |
+| `g5.4xlarge` | 1x NVIDIA A10G 24 GB, 16 vCPUs | 1.72 |
+| `g6.4xlarge` | 1x NVIDIA L4 24 GB, 16 vCPUs | 1.40 |
+| `m8id.8xlarge` | Intel Xeon 6, 32 vCPUs (the CPU baseline) | 2.22 |
+
+Every run, per engine and instance: [RESULTS.md](RESULTS.md) and [results/](results/). Run it yourself, one
+command per instance: [bench/AWS.md](bench/AWS.md).
 
 ## The projects
 

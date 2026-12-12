@@ -1,0 +1,9 @@
+engine,workload,arm,run,seconds,answer,gpu,instance,date
+iceberg,tpcds-sf100-store_sales-ss_eq-eq-delete-removal,spark-3.5.9,1,76.538,same,none,m8id.8xlarge,2026-12-05
+iceberg,tpcds-sf100-store_sales-ss_eq-eq-delete-removal,spark-3.5.9,2,76.981,same,none,m8id.8xlarge,2026-12-05
+iceberg,tpcds-sf100-store_sales-ss_pos-sorted-compaction,spark-3.5.9,1,77.421,same,none,m8id.8xlarge,2026-12-05
+iceberg,tpcds-sf100-store_sales-ss_pos-sorted-compaction,spark-3.5.9,2,79.390,same,none,m8id.8xlarge,2026-12-05
+iceberg,tpcds-sf100-store_sales-ss_dv-sorted-compaction,spark-3.5.9,1,81.537,same,none,m8id.8xlarge,2026-12-05
+iceberg,tpcds-sf100-store_sales-ss_dv-sorted-compaction,spark-3.5.9,2,81.720,same,none,m8id.8xlarge,2026-12-05
+iceberg,tpcds-sf100-store_sales-ss_eq-sorted-compaction,spark-3.5.9,1,82.562,same,none,m8id.8xlarge,2026-12-05
+iceberg,tpcds-sf100-store_sales-ss_eq-sorted-compaction,spark-3.5.9,2,83.652,same,none,m8id.8xlarge,2026-12-05

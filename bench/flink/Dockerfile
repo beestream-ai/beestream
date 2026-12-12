@@ -1,6 +1,6 @@
 # flink-jitsql: Flink SQL operators on the GPU, from plain SQL, through the planner accelerator SPI (Flink fork).
-#   docker run --rm --gpus all ghcr.io/beestream-ai/beestream:flink demo
-ARG BASE=ghcr.io/beestream-ai/beestream:base
+#   docker run --rm --gpus all ghcr.io/beestream-ai/beestream-demo:flink demo
+ARG BASE=ghcr.io/beestream-ai/beestream-demo:base
 FROM ${BASE}
 ARG FLINK_FORK_COMMIT=bd8d40fc36bf
 ARG JITSQL_COMMIT=d3826c7fafc5

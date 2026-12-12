@@ -1,11 +1,11 @@
 name: images
 # Builds the base image, then one image per engine on top of it, and publishes them as
-# ghcr.io/beestream-ai/beestream:<base|iceberg|paimon|spark|flink|trino>. No GPU is needed to build;
+# ghcr.io/beestream-ai/beestream-demo:<base|iceberg|paimon|spark|flink|trino>. No GPU is needed to build;
 # every image is checked on a GPU with `docker run --gpus all ... demo` (see bench/AWS.md).
 on:
   push:
     branches: [main]
-    paths: ["bench/**", ".github/workflows/images.yml"]
+    paths: ["bench/*/Dockerfile", "bench/*/run.sh", "bench/base/**", ".github/workflows/images.yml"]
   workflow_dispatch:
     inputs:
       only:
@@ -13,12 +13,16 @@ on:
         required: false
         default: ""
 
+concurrency:
+  group: images
+  cancel-in-progress: true
+
 permissions:
   contents: read
   packages: write
 
 env:
-  IMAGE: ghcr.io/beestream-ai/beestream
+  IMAGE: ghcr.io/beestream-ai/beestream-demo
 
 jobs:
   base:

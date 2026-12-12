@@ -1,0 +1,17 @@
+engine,workload,arm,run,seconds,answer,gpu,instance,date
+iceberg,tpcds-sf100-store_sales-ss_eq-eq-delete-removal,gpu-jitmaint,1,0.410,same,"NVIDIA L40S, 46068 MiB",g6e.4xlarge,2026-12-05
+iceberg,tpcds-sf100-store_sales-ss_eq-eq-delete-removal,gpu-jitmaint,2,0.477,same,"NVIDIA L40S, 46068 MiB",g6e.4xlarge,2026-12-05
+iceberg,tpcds-sf100-store_sales-ss_pos-sorted-compaction,gpu-jitmaint,1,25.908,same,"NVIDIA L40S, 46068 MiB",g6e.4xlarge,2026-12-05
+iceberg,tpcds-sf100-store_sales-ss_pos-sorted-compaction,gpu-jitmaint,2,25.952,same,"NVIDIA L40S, 46068 MiB",g6e.4xlarge,2026-12-05
+iceberg,tpcds-sf100-store_sales-ss_dv-sorted-compaction,gpu-jitmaint,1,27.591,same,"NVIDIA L40S, 46068 MiB",g6e.4xlarge,2026-12-05
+iceberg,tpcds-sf100-store_sales-ss_dv-sorted-compaction,gpu-jitmaint,2,26.921,same,"NVIDIA L40S, 46068 MiB",g6e.4xlarge,2026-12-05
+iceberg,tpcds-sf100-store_sales-ss_eq-sorted-compaction,gpu-jitmaint,1,27.038,same,"NVIDIA L40S, 46068 MiB",g6e.4xlarge,2026-12-05
+iceberg,tpcds-sf100-store_sales-ss_eq-sorted-compaction,gpu-jitmaint,2,26.949,same,"NVIDIA L40S, 46068 MiB",g6e.4xlarge,2026-12-05
+iceberg,tpcds-sf100-store_sales-ss_eq-eq-delete-removal,spark-3.5.9,1,155.949,same,"NVIDIA L40S, 46068 MiB",g6e.4xlarge,2026-12-05
+iceberg,tpcds-sf100-store_sales-ss_eq-eq-delete-removal,spark-3.5.9,2,156.412,same,"NVIDIA L40S, 46068 MiB",g6e.4xlarge,2026-12-05
+iceberg,tpcds-sf100-store_sales-ss_pos-sorted-compaction,spark-3.5.9,1,169.821,same,"NVIDIA L40S, 46068 MiB",g6e.4xlarge,2026-12-05
+iceberg,tpcds-sf100-store_sales-ss_pos-sorted-compaction,spark-3.5.9,2,169.779,same,"NVIDIA L40S, 46068 MiB",g6e.4xlarge,2026-12-05
+iceberg,tpcds-sf100-store_sales-ss_dv-sorted-compaction,spark-3.5.9,1,181.225,same,"NVIDIA L40S, 46068 MiB",g6e.4xlarge,2026-12-05
+iceberg,tpcds-sf100-store_sales-ss_dv-sorted-compaction,spark-3.5.9,2,180.330,same,"NVIDIA L40S, 46068 MiB",g6e.4xlarge,2026-12-05
+iceberg,tpcds-sf100-store_sales-ss_eq-sorted-compaction,spark-3.5.9,1,180.857,same,"NVIDIA L40S, 46068 MiB",g6e.4xlarge,2026-12-05
+iceberg,tpcds-sf100-store_sales-ss_eq-sorted-compaction,spark-3.5.9,2,179.691,same,"NVIDIA L40S, 46068 MiB",g6e.4xlarge,2026-12-05

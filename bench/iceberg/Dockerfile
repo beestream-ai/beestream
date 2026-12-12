@@ -1,6 +1,6 @@
 # jitIceberg Maintenance: Apache Iceberg compaction, CDC delete conversion and GDPR erasure on the GPU.
-#   docker run --rm --gpus all ghcr.io/beestream-ai/beestream:iceberg demo
-ARG BASE=ghcr.io/beestream-ai/beestream:base
+#   docker run --rm --gpus all ghcr.io/beestream-ai/beestream-demo:iceberg demo
+ARG BASE=ghcr.io/beestream-ai/beestream-demo:base
 FROM ${BASE}
 ARG MAINT_COMMIT=5562ef2a1047
 ARG SPARK_VERSION=3.5.9

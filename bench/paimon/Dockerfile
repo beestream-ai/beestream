@@ -1,6 +1,6 @@
 # jitPaimon: Apache Paimon primary-key compaction on the GPU.
-#   docker run --rm --gpus all ghcr.io/beestream-ai/beestream:paimon demo
-ARG BASE=ghcr.io/beestream-ai/beestream:base
+#   docker run --rm --gpus all ghcr.io/beestream-ai/beestream-demo:paimon demo
+ARG BASE=ghcr.io/beestream-ai/beestream-demo:base
 FROM ${BASE}
 ARG JITPAIMON_COMMIT=d2e272af3d75
 RUN git clone -q https://github.com/beestream-ai/jitPaimon /opt/jitpaimon \
