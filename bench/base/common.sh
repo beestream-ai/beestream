@@ -5,8 +5,12 @@ mkdir -p "$BEESTREAM_RESULTS" 2>/dev/null || BEESTREAM_RESULTS=/tmp/results && m
 
 say() { printf '\033[1;33m==>\033[0m %s\n' "$*"; }
 
+# BEESTREAM_CPU_ONLY=1: run only the engine's own CPU arm (the baseline on a CPU instance, no GPU needed)
+CPU_ONLY=${BEESTREAM_CPU_ONLY:-0}
+
 # gpu_info: the GPU this runs on, or a clear message when there is none
 gpu_info() {
+  if [ "$CPU_ONLY" = 1 ]; then echo "none (CPU only, $(nproc) vCPUs)"; return; fi
   if ! nvidia-smi -L >/dev/null 2>&1; then
     echo "No NVIDIA GPU is visible. Run with: docker run --gpus all ..." >&2
     echo "(and the NVIDIA Container Toolkit installed on the host)" >&2

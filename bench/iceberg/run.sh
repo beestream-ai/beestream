@@ -16,7 +16,12 @@ case "$MODE" in
     grep -q "quickstart done" /tmp/qs.log && say "same answers: yes (every step verified against Iceberg's reader)" \
       || { say "same answers: NO"; exit 1; } ;;
   bench)
-    bash /opt/bench/reproduce.sh "${WORK:-/work}" "${SF:-100}" all
+    if [ "$CPU_ONLY" = 1 ]; then   # the Spark baseline only, on a CPU instance
+      bash /opt/bench/reproduce.sh "${WORK:-/work}" "${SF:-100}" data
+      bash /opt/bench/reproduce.sh "${WORK:-/work}" "${SF:-100}" spark
+    else
+      bash /opt/bench/reproduce.sh "${WORK:-/work}" "${SF:-100}" all
+    fi
     cp "${WORK:-/work}/results-sf${SF:-100}/"*.csv "${WORK:-/work}/results-sf${SF:-100}/summary.md" "$BEESTREAM_RESULTS/" 2>/dev/null || true ;;
   shell) exec bash ;;
   *) echo "usage: $0 demo|bench|shell"; usage_common; exit 1 ;;

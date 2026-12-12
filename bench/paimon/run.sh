@@ -21,6 +21,7 @@ W=${WORK:-/work}/paimon-$MODE; rm -rf "$W"; mkdir -p "$W"
 say "generating $ROWS keys x $ROUNDS rounds in $BUCKETS buckets"
 scripts/bench.sh generate --warehouse "$W/base" --rows "$ROWS" --rounds "$ROUNDS" --buckets "$BUCKETS" | tail -2
 ARMS="cpu:1 cpu:$CPU_WRITERS gpu:1"
+[ "$CPU_ONLY" = 1 ] && ARMS="cpu:1 cpu:$CPU_WRITERS"
 for run in $(seq 0 "$RUNS"); do                     # run 0 is the warm-up, not recorded
   rm -rf "$W/runs"
   CHECKSUM="$ARMS" scripts/run-bench.sh "$W/base" "$W/runs" "$ARMS" > "$W/run-$run.log" 2>&1 || { cat "$W/run-$run.log"; exit 1; }

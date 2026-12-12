@@ -21,13 +21,13 @@ RUN cd /opt \
          && curl -fsSL "https://github.com/beehive-lab/TornadoVM/releases/download/v${TORNADOVM_VERSION}/tornadovm-${TORNADOVM_VERSION}-${v}-cuda-linux-amd64.tar.gz" | tar -xz -C /tmp/tvm-$v \
          && mv /tmp/tvm-$v/* /opt/tornadovm-${v} && rmdir /tmp/tvm-$v; done \
     && ls /opt/tornadovm-jdk21/share/java/tornado /opt/tornadovm-jdk22plus/share/java/tornado >/dev/null \
-    && JAVA_HOME=$JAVA21_HOME /opt/tornadovm-jdk21/bin/tornado --generate-argfile \
-    && JAVA_HOME=$JAVA25_HOME /opt/tornadovm-jdk22plus/bin/tornado --generate-argfile \
+    && JAVA_HOME=$JAVA21_HOME TORNADOVM_HOME=/opt/tornadovm-jdk21 /opt/tornadovm-jdk21/bin/tornado --generate-argfile \
+    && JAVA_HOME=$JAVA25_HOME TORNADOVM_HOME=/opt/tornadovm-jdk22plus /opt/tornadovm-jdk22plus/bin/tornado --generate-argfile \
     && mkdir -p /opt/tornadovm-jdk21/var /opt/tornadovm-jdk22plus/var \
     && chmod 1777 /opt/tornadovm-jdk21/var /opt/tornadovm-jdk22plus/var
 ENV TORNADOVM_HOME=/opt/tornadovm-jdk21 TORNADO_SDK=/opt/tornadovm-jdk21 CUDA_PATH=/usr/local/cuda
 # libcudf (CUDA 13) from NVIDIA's wheels, unpacked: no Python environment needed at run time
-RUN python3 -m pip download --break-system-packages --quiet --only-binary=:all: --extra-index-url https://pypi.nvidia.com \
+RUN python3 -m pip download --quiet --timeout 120 --retries 8 --only-binary=:all: --extra-index-url https://pypi.nvidia.com \
         -d /tmp/wheels "libcudf-cu13==${CUDF_VERSION}" \
     && mkdir -p /opt/cudf && for w in /tmp/wheels/*.whl; do python3 -m zipfile -e "$w" /opt/cudf; done \
     && rm -rf /tmp/wheels \

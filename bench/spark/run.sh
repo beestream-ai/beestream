@@ -27,7 +27,8 @@ case "$MODE" in
     fi
     OUT=$D/results; rm -rf "$OUT"; mkdir -p "$OUT"
     export BENCH_MASTER=${BENCH_MASTER:-local[$(nproc)]}
-    for arm in cpu rapids tornado; do
+    ARMS="cpu rapids tornado"; [ "$CPU_ONLY" = 1 ] && ARMS="cpu"
+    for arm in $ARMS; do
       say "arm $arm"
       BENCH_EXTRA_OPTS="-Dapp.data=$D/ml-prepared -Dapp.mode=$arm -Dapp.warmups=1 -Dapp.runs=3 -Dapp.out=$OUT -Dapp.tag=beestream -Dapp.partitions=$(nproc)" \
         ./scripts/run-spark.sh ai.beestream.jitudf.bench.movielens.Benchmark 2>&1 | grep -E "^RESULT|GPU-EXCLUSIVE" || true

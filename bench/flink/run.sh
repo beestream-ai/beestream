@@ -22,7 +22,8 @@ case "$MODE" in
     CP=$(cat flink-jitsql-bench/target/.runtime-classpath)
     for rows in ${ROWS_LIST:-4000000 16000000}; do
       D=${WORK:-/work}/risk-$rows
-      for offload in true false; do
+      OFFLOADS="true false"; [ "$CPU_ONLY" = 1 ] && OFFLOADS="false"
+      for offload in $OFFLOADS; do
         arm=$([ $offload = true ] && echo gpu || echo flink-cpu)
         say "rows=$rows arm=$arm"
         "$JAVA_HOME/bin/java" "@$TORNADO_SDK/tornado-argfile" -Dtornado.enable.fma=false -Xmx${HEAP:-24g} \
@@ -32,8 +33,10 @@ case "$MODE" in
           record flink "risk-scoring-${rows}rows" "$arm" "$r" "$(awk -v m="$ms" 'BEGIN{printf "%.3f", m/1000}')" "${rowsout#rows=}"
         done
       done
-      a=$(grep -E "^run " "/tmp/risk-$rows-gpu.log" | awk '{print $NF}' | sort -u); b=$(grep -E "^run " "/tmp/risk-$rows-flink-cpu.log" | awk '{print $NF}' | sort -u)
-      [ "$a" = "$b" ] || { say "same answers: NO ($a vs $b)"; exit 1; }
+      if [ "$CPU_ONLY" != 1 ]; then
+        a=$(grep -E "^run " "/tmp/risk-$rows-gpu.log" | awk '{print $NF}' | sort -u); b=$(grep -E "^run " "/tmp/risk-$rows-flink-cpu.log" | awk '{print $NF}' | sort -u)
+        [ "$a" = "$b" ] || { say "same answers: NO ($a vs $b)"; exit 1; }
+      fi
     done
     say "same answers: yes (row counts equal; the demo's check compares rows one by one)" ;;
   shell) exec bash ;;

@@ -21,8 +21,16 @@ sed -i "s/^-Xmx.*/-Xmx$HEAP/" "$S/etc/jvm.config"
 sed -i "s/^query.max-memory=.*/query.max-memory=$(( ${HEAP%G} * 55 / 100 ))GB/; s/^query.max-memory-per-node=.*/query.max-memory-per-node=$(( ${HEAP%G} * 55 / 100 ))GB/" "$S/etc/config.properties"
 export JITTRINO_JAVA_HOME=$JAVA_HOME JITTRINO_TORNADOVM_HOME=$TORNADOVM_HOME CUDF_LD=$(cat "$CUDF_LD_FILE")
 export DEVICE_MEMORY=${DEVICE_MEMORY:-$(( $(nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits | head -1) * 80 / 100 / 1024 ))GB}
-say "starting Trino (heap $HEAP, device memory $DEVICE_MEMORY)"
-cd "$JITTRINO" && scripts/deploy.sh "$S" "$E/warehouse" | tail -1
+if [ "$CPU_ONLY" = 1 ]; then
+  say "starting Trino, Iceberg connector only (heap $HEAP)"
+  rm -rf "$S/plugin/jit" "$S/etc/catalog/jit.properties"
+  sed -i '/tornado-argfile\|tornado.device.memory/d' "$S/etc/jvm.config"
+  PATH="$JAVA_HOME/bin:$PATH" "$S/bin/launcher" restart >/dev/null
+  for _ in $(seq 1 90); do curl -s localhost:8085/v1/info | grep -q '"starting":false' && break; sleep 2; done
+else
+  say "starting Trino (heap $HEAP, device memory $DEVICE_MEMORY)"
+  cd "$JITTRINO" && scripts/deploy.sh "$S" "$E/warehouse" | tail -1
+fi
 q() { "$JAVA_HOME/bin/java" -cp "$E/trino-jdbc-484.jar" "$JITTRINO/bench/Q.java" "$@" 2>&1 | grep -v WARN; }
 for sf in $SCALES; do
   say "TPC-H SF$sf into Iceberg"
@@ -35,6 +43,16 @@ for sf in $SCALES; do
     src=$JITTRINO/bench/q$n.sql; [ "$sf" = 30 ] && [ -f "$JITTRINO/bench/q${n}_sf30.sql" ] && src=$JITTRINO/bench/q${n}_sf30.sql
     grep -v '^\s*$' "$src" | sed -E "s/_sf(10|30)\b/_sf$sf/g" | head -1 >> "$Qs"
   done
+  if [ "$CPU_ONLY" = 1 ]; then
+    QN=(q1 q3 q6 q12 q14); n=0
+    while IFS= read -r sql; do
+      best=$("$JAVA_HOME/bin/java" -Drepeat=$((REPEAT + 1)) -Durl="jdbc:trino://127.0.0.1:8085/iceberg/tpch?user=bench" \
+               -cp "$E/trino-jdbc-484.jar" "$JITTRINO/bench/Q.java" "$sql" 2>&1 | grep -E '^[0-9.]+ s, ' | tail -n +2 | awk '{print $1}' | sort -g | head -1)
+      record trino "tpch-sf$sf-${QN[$n]}" iceberg-best-of-$REPEAT 1 "$best" cpu-only
+      printf '  %-4s iceberg %s s\n' "${QN[$n]}" "$best"; n=$((n + 1))
+    done < "$Qs"
+    continue
+  fi
   say "queries: iceberg vs jit, SF$sf"
   (cd "$JITTRINO/bench" && REPEAT=$REPEAT ./compare.sh "$Qs" 2>&1) | tee "/tmp/compare-sf$sf.log" | cut -c1-120
   QN=(q1 q3 q6 q12 q14); n=0
