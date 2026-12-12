@@ -20,7 +20,7 @@ Apache Fluss), each through the engine's own extension point, with the same answ
 ## Try it in one command
 
 Any Linux machine with an NVIDIA GPU (Ampere or newer, driver 580+, Docker with the NVIDIA Container Toolkit).
-Each image builds the project at a pinned commit, generates its own data, runs the work on the GPU and on the
+Each image (until the prebuilt images are published, build them first: `docker build` as in [RESULTS.md](RESULTS.md#rerun-any-of-it)) builds the project at a pinned commit, generates its own data, runs the work on the GPU and on the
 engine's own CPU path, and checks that the answers are the same:
 
 ```bash
