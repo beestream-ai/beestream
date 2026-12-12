@@ -1,0 +1,11 @@
+engine,workload,arm,run,seconds,answer,gpu,instance,date
+trino,tpch-sf10-q1,iceberg-best-of-3,1,1.068,same,"NVIDIA L4, 23034 MiB, 620.70.10",g6.2xlarge,2026-12-12T15:42:33Z
+trino,tpch-sf10-q1,jit-best-of-3,1,0.108,same,"NVIDIA L4, 23034 MiB, 620.70.10",g6.2xlarge,2026-12-12T15:42:33Z
+trino,tpch-sf10-q3,iceberg-best-of-3,1,1.442,same,"NVIDIA L4, 23034 MiB, 620.70.10",g6.2xlarge,2026-12-12T15:42:33Z
+trino,tpch-sf10-q3,jit-best-of-3,1,0.170,same,"NVIDIA L4, 23034 MiB, 620.70.10",g6.2xlarge,2026-12-12T15:42:33Z
+trino,tpch-sf10-q6,iceberg-best-of-3,1,0.352,same,"NVIDIA L4, 23034 MiB, 620.70.10",g6.2xlarge,2026-12-12T15:42:33Z
+trino,tpch-sf10-q6,jit-best-of-3,1,0.052,same,"NVIDIA L4, 23034 MiB, 620.70.10",g6.2xlarge,2026-12-12T15:42:33Z
+trino,tpch-sf10-q12,iceberg-best-of-3,1,0.592,same,"NVIDIA L4, 23034 MiB, 620.70.10",g6.2xlarge,2026-12-12T15:42:34Z
+trino,tpch-sf10-q12,jit-best-of-3,1,0.112,same,"NVIDIA L4, 23034 MiB, 620.70.10",g6.2xlarge,2026-12-12T15:42:34Z
+trino,tpch-sf10-q14,iceberg-best-of-3,1,0.741,same,"NVIDIA L4, 23034 MiB, 620.70.10",g6.2xlarge,2026-12-12T15:42:34Z
+trino,tpch-sf10-q14,jit-best-of-3,1,0.076,same,"NVIDIA L4, 23034 MiB, 620.70.10",g6.2xlarge,2026-12-12T15:42:34Z

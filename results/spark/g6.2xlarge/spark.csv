@@ -1,0 +1,10 @@
+engine,workload,arm,run,seconds,answer,gpu,instance,date
+spark,movielens-25m-9998000pairs,cpu/CPU,0,160.612,same,"NVIDIA L4, 23034 MiB, 620.70.10",g6.2xlarge,2026-12-12T15:22:46Z
+spark,movielens-25m-9998000pairs,cpu/CPU,1,157.289,same,"NVIDIA L4, 23034 MiB, 620.70.10",g6.2xlarge,2026-12-12T15:22:46Z
+spark,movielens-25m-9998000pairs,cpu/CPU,2,160.357,same,"NVIDIA L4, 23034 MiB, 620.70.10",g6.2xlarge,2026-12-12T15:22:46Z
+spark,movielens-25m-9998000pairs,rapids/RAPIDS_CPU_BRIDGE,0,285.486,same,"NVIDIA L4, 23034 MiB, 620.70.10",g6.2xlarge,2026-12-12T15:22:46Z
+spark,movielens-25m-9998000pairs,rapids/RAPIDS_CPU_BRIDGE,1,285.011,same,"NVIDIA L4, 23034 MiB, 620.70.10",g6.2xlarge,2026-12-12T15:22:46Z
+spark,movielens-25m-9998000pairs,rapids/RAPIDS_CPU_BRIDGE,2,287.842,same,"NVIDIA L4, 23034 MiB, 620.70.10",g6.2xlarge,2026-12-12T15:22:46Z
+spark,movielens-25m-9998000pairs,tornado/TORNADOVM_KERNEL,0,43.122,same,"NVIDIA L4, 23034 MiB, 620.70.10",g6.2xlarge,2026-12-12T15:22:46Z
+spark,movielens-25m-9998000pairs,tornado/TORNADOVM_KERNEL,1,42.925,same,"NVIDIA L4, 23034 MiB, 620.70.10",g6.2xlarge,2026-12-12T15:22:46Z
+spark,movielens-25m-9998000pairs,tornado/TORNADOVM_KERNEL,2,42.909,same,"NVIDIA L4, 23034 MiB, 620.70.10",g6.2xlarge,2026-12-12T15:22:46Z

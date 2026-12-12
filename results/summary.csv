@@ -11,3 +11,9 @@ jvector,graph-build-deep-1b-96d-50shards,g6e.4xlarge,L40S,7676.0,6.79539,,,c8g.8
 jvector,graph-build-sift-1m-128d,g6e.4xlarge,L40S,8.6,0.00761,,,c8g.8xlarge,Graviton4,17.3,0.00655,2.01,0.86,-16
 jvector,graph-build-text2image-1b-200d-50shards,g6e.8xlarge,L40S,10915.0,14.56546,,,c8g.8xlarge,Graviton4,32184.0,12.17628,2.95,0.84,-20
 paimon,pk-compaction-50000000x4,g6.2xlarge,L4,7.045,0.00191,21.801,3.09,m8id.8xlarge,Xeon 6,7.298,0.0045,1.04,2.35,57
+spark,movielens-25m-9998000pairs,g6.2xlarge,L4,43.122,0.01171,157.289,3.65,m8id.8xlarge,Xeon 6,129.135,0.07956,2.99,6.79,85
+trino,tpch-sf10-q1,g6.2xlarge,L4,0.108,3e-05,1.068,9.89,m8id.8xlarge,Xeon 6,0.407,0.00025,3.77,8.55,88
+trino,tpch-sf10-q12,g6.2xlarge,L4,0.112,3e-05,0.592,5.29,m8id.8xlarge,Xeon 6,0.451,0.00028,4.03,9.13,89
+trino,tpch-sf10-q14,g6.2xlarge,L4,0.076,2e-05,0.741,9.75,m8id.8xlarge,Xeon 6,0.504,0.00031,6.63,15.04,93
+trino,tpch-sf10-q3,g6.2xlarge,L4,0.17,5e-05,1.442,8.48,m8id.8xlarge,Xeon 6,0.756,0.00047,4.45,10.09,90
+trino,tpch-sf10-q6,g6.2xlarge,L4,0.052,1e-05,0.352,6.77,m8id.8xlarge,Xeon 6,0.213,0.00013,4.1,9.29,89

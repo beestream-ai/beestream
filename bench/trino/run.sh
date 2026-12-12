@@ -9,7 +9,8 @@ MODE=${1:-demo}
 source /opt/beestream/common.sh
 case "$MODE" in
   demo)  SCALES="1"; REPEAT=3 ;;
-  bench) SCALES="10 30"; REPEAT=3 ;;
+  bench) SCALES=${SCALES:-$( [ "$(awk '/MemTotal/ {print int($2 / 1048576)}' /proc/meminfo)" -ge 60 ] && echo "10 30" || echo 10 )}
+         REPEAT=3 ;;   # SF30 needs a host of 60 GB or more (on 32 GB, q1 and q14 run out of query memory)
   shell) exec bash ;;
   *) echo "usage: $0 demo|bench|shell"; usage_common; exit 1 ;;
 esac

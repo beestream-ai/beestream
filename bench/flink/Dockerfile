@@ -11,7 +11,13 @@ RUN git clone -q --filter=blob:none --branch gpu-offload https://github.com/bees
     && ./mvnw -q -B install -DskipTests -Dfast -Drat.skip=true -Dspotless.check.skip=true \
          -pl flink-table/flink-table-common,flink-table/flink-table-runtime -am \
     && rm -rf $FLINK_SRC/*/target $FLINK_SRC/*/*/target
+# The nearest-depot example leaves table.exec.accelerator.approximate-projections to the cluster's config.yaml (the
+# demos set it there); run in-process, it has no config.yaml, so the bench passes the same operator policy as a JVM
+# property. Without it the projection (device SIN/COS) is refused and the "GPU" arm runs on the CPU.
 RUN git clone -q https://github.com/beestream-ai/flink-jitsql $JITSQL_ROOT && cd $JITSQL_ROOT && git checkout -q ${JITSQL_COMMIT} \
+    && sed -i 's|\.setString("table.exec.accelerator.enabled", Boolean.toString(accelerate));|.setString("table.exec.accelerator.enabled", Boolean.toString(accelerate)); tableEnv.getConfig().getConfiguration().setString("table.exec.accelerator.approximate-projections", System.getProperty("approximate.projections", "false"));|' \
+         flink-jitsql-bench/src/main/java/ai/beestream/flink/jitsql/bench/HaversineSQLExample.java \
+    && grep -q 'approximate.projections' flink-jitsql-bench/src/main/java/ai/beestream/flink/jitsql/bench/HaversineSQLExample.java \
     && mvn -q -B install -DskipTests -Dtornado.version=8.2.0-jdk21 -Dtornadovm.version=8.2.0-jdk21 \
     && mvn -q -B -pl flink-jitsql-bench dependency:build-classpath \
          -Dmdep.outputFile=$JITSQL_ROOT/flink-jitsql-bench/target/.runtime-classpath -Dmdep.includeScope=runtime

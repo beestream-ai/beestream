@@ -30,9 +30,12 @@ case "$MODE" in
         say "rows=$rows arm=$arm parallelism=$P"
         for r in 0 1 2 3; do   # run 0 writes the points (first arm only) and warms the page cache; not recorded
           t0=$(date +%s.%N)
-          "$JAVA_HOME/bin/java" "@$TORNADO_SDK/tornado-argfile" -Dtornado.enable.fma=false -Xmx${HEAP:-20g} \
+          "$JAVA_HOME/bin/java" "@$TORNADO_SDK/tornado-argfile" -Dtornado.enable.fma=false -Dapproximate.projections=true $([ $arm = gpu ] && [ $r = 0 ] && echo -Dtornado.printKernel=true) -Xmx${HEAP:-20g} \
             -cp "$EX:$PROV:$CP" ai.beestream.flink.jitsql.bench.HaversineSQLExample $flag --parallelism "$P" "$rows" "$D" \
             > "/tmp/hav-$rows-$arm-$r.log" 2>&1 || { say "run failed"; tail -20 "/tmp/hav-$rows-$arm-$r.log"; exit 1; }
+          if [ $arm = gpu ] && [ $r = 0 ] && ! grep -q "__global__" "/tmp/hav-$rows-$arm-$r.log"; then
+            say "the accelerator declined the query (no kernel generated)"; grep -iE "declin|refus|accelerat" "/tmp/hav-$rows-$arm-$r.log" | head -5; exit 1
+          fi
           s=$(awk -v a="$t0" -v b="$(date +%s.%N)" 'BEGIN{printf "%.3f", b-a}')
           ans=$(grep -E '^\| +[0-9]' "/tmp/hav-$rows-$arm-$r.log" | tr -d '|' | awk '{print $1, $2, $3}')
           printf '  run %d  %8.3f s  %s\n' "$r" "$s" "$ans"
