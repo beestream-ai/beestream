@@ -55,7 +55,9 @@ for sf in $SCALES; do
     continue
   fi
   say "queries: iceberg vs jit, SF$sf"
-  (cd "$JITTRINO/bench" && REPEAT=$REPEAT ./compare.sh "$Qs" "lineitem_sf$sf" 2>&1) | tee "/tmp/compare-sf$sf.log" | cut -c1-120
+  # full log kept beside the CSV; a failed query must not stop the ones that passed from being recorded
+  (cd "$JITTRINO/bench" && REPEAT=$REPEAT ./compare.sh "$Qs" "lineitem_sf$sf" 2>&1) | tee "/tmp/compare-sf$sf.log" | cut -c1-120 || true
+  cp "/tmp/compare-sf$sf.log" "$BEESTREAM_RESULTS/trino-compare-sf$sf.log" 2>/dev/null || true
   QN=(q1 q3 q6 q12 q14); n=0
   while read -r verdict _ jt _ it rest; do
     qn=${QN[$n]}; n=$((n + 1))
@@ -63,8 +65,10 @@ for sf in $SCALES; do
     record trino "tpch-sf$sf-$qn" iceberg-best-of-$REPEAT 1 "${it%s}" "$ans"
     record trino "tpch-sf$sf-$qn" jit-best-of-$REPEAT 1 "${jt%s}" "$ans"
   done < <(grep -E '^(SAME|DIFF) ' "/tmp/compare-sf$sf.log" | grep SAME)
-  grep -qE '^(DIFF|FAIL) ' "/tmp/compare-sf$sf.log" && { say "same answers: NO"; exit 1; }
+  if grep -qE '^DIFF ' "/tmp/compare-sf$sf.log"; then say "same answers: NO"; exit 1; fi
+  if grep -qE '^FAIL ' "/tmp/compare-sf$sf.log"; then say "SF$sf: $(grep -c '^FAIL ' "/tmp/compare-sf$sf.log") queries failed (see trino-compare-sf$sf.log)"; FAILED=1; fi
 done
+[ "${FAILED:-0}" = 1 ] && { say "answers that came back are the same; some queries failed"; exit 1; }
 say "same answers: yes"
 "$S/bin/launcher" stop >/dev/null 2>&1 || true
 echo "CSV: $BEESTREAM_RESULTS/trino.csv"

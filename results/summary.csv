@@ -1,6 +1,7 @@
 engine,workload,instance,gpu,gpu_s,gpu_usd,same_host_cpu_s,speedup_same_host,cpu_instance,cpu,cpu_s,cpu_usd,speedup_vs_cpu,cheaper_vs_cpu,cost_reduction_pct
 flink,nearest-depot-20-20000000rows,g5.2xlarge,A10G,19.112,0.00643,114.216,5.98,m8id.8xlarge,Xeon 6,30.245,0.01863,1.58,2.9,65
 flink,nearest-depot-20-20000000rows,g6.2xlarge,L4,16.046,0.00436,85.784,5.35,m8id.8xlarge,Xeon 6,30.245,0.01863,1.88,4.27,77
+flink,nearest-depot-20-20000000rows,g6e.2xlarge,L40S,15.623,0.00973,86.121,5.51,m8id.8xlarge,Xeon 6,30.245,0.01863,1.94,1.92,48
 iceberg,tpcds-sf100-store_sales-ss_dv-sorted-compaction,g6e.4xlarge,L40S,27.591,0.02443,180.33,6.54,m8id.8xlarge,Xeon 6,81.537,0.05024,2.96,2.06,51
 iceberg,tpcds-sf100-store_sales-ss_eq-eq-delete-removal,g6e.4xlarge,L40S,0.477,0.00042,155.949,326.94,m8id.8xlarge,Xeon 6,76.538,0.04716,160.46,111.67,99
 iceberg,tpcds-sf100-store_sales-ss_eq-sorted-compaction,g6e.4xlarge,L40S,27.038,0.02394,179.691,6.65,m8id.8xlarge,Xeon 6,82.562,0.05087,3.05,2.13,53
@@ -14,15 +15,22 @@ jvector,graph-build-sift-1m-128d,g6e.4xlarge,L40S,8.6,0.00761,,,c8g.8xlarge,Grav
 jvector,graph-build-text2image-1b-200d-50shards,g6e.8xlarge,L40S,10915.0,14.56546,,,c8g.8xlarge,Graviton4,32184.0,12.17628,2.95,0.84,-20
 paimon,pk-compaction-50000000x4,g5.2xlarge,A10G,8.103,0.00273,27.11,3.35,m8id.8xlarge,Xeon 6,7.298,0.0045,0.9,1.65,39
 paimon,pk-compaction-50000000x4,g6.2xlarge,L4,7.045,0.00191,21.801,3.09,m8id.8xlarge,Xeon 6,7.298,0.0045,1.04,2.35,57
+paimon,pk-compaction-50000000x4,g6e.2xlarge,L40S,6.39,0.00398,21.618,3.38,m8id.8xlarge,Xeon 6,7.298,0.0045,1.14,1.13,11
 spark,movielens-25m-9998000pairs,g5.2xlarge,A10G,52.195,0.01757,215.322,4.13,m8id.8xlarge,Xeon 6,129.135,0.07956,2.47,4.53,78
 spark,movielens-25m-9998000pairs,g6.2xlarge,L4,43.122,0.01171,157.289,3.65,m8id.8xlarge,Xeon 6,129.135,0.07956,2.99,6.79,85
+spark,movielens-25m-9998000pairs,g6e.2xlarge,L40S,40.651,0.02532,159.953,3.93,m8id.8xlarge,Xeon 6,129.135,0.07956,3.18,3.14,68
 trino,tpch-sf10-q1,g5.2xlarge,A10G,0.108,4e-05,1.293,11.97,m8id.8xlarge,Xeon 6,0.407,0.00025,3.77,6.9,85
 trino,tpch-sf10-q1,g6.2xlarge,L4,0.108,3e-05,1.068,9.89,m8id.8xlarge,Xeon 6,0.407,0.00025,3.77,8.55,88
+trino,tpch-sf10-q1,g6e.2xlarge,L40S,0.089,6e-05,1.002,11.26,m8id.8xlarge,Xeon 6,0.407,0.00025,4.57,4.52,78
 trino,tpch-sf10-q12,g5.2xlarge,A10G,0.145,5e-05,0.748,5.16,m8id.8xlarge,Xeon 6,0.451,0.00028,3.11,5.69,82
 trino,tpch-sf10-q12,g6.2xlarge,L4,0.112,3e-05,0.592,5.29,m8id.8xlarge,Xeon 6,0.451,0.00028,4.03,9.13,89
+trino,tpch-sf10-q12,g6e.2xlarge,L40S,0.133,8e-05,0.608,4.57,m8id.8xlarge,Xeon 6,0.451,0.00028,3.39,3.35,70
 trino,tpch-sf10-q14,g5.2xlarge,A10G,0.085,3e-05,0.934,10.99,m8id.8xlarge,Xeon 6,0.504,0.00031,5.93,10.85,91
 trino,tpch-sf10-q14,g6.2xlarge,L4,0.076,2e-05,0.741,9.75,m8id.8xlarge,Xeon 6,0.504,0.00031,6.63,15.04,93
+trino,tpch-sf10-q14,g6e.2xlarge,L40S,0.073,5e-05,0.754,10.33,m8id.8xlarge,Xeon 6,0.504,0.00031,6.9,6.83,85
 trino,tpch-sf10-q3,g5.2xlarge,A10G,0.209,7e-05,1.557,7.45,m8id.8xlarge,Xeon 6,0.756,0.00047,3.62,6.62,85
 trino,tpch-sf10-q3,g6.2xlarge,L4,0.17,5e-05,1.442,8.48,m8id.8xlarge,Xeon 6,0.756,0.00047,4.45,10.09,90
+trino,tpch-sf10-q3,g6e.2xlarge,L40S,0.154,0.0001,1.226,7.96,m8id.8xlarge,Xeon 6,0.756,0.00047,4.91,4.86,79
 trino,tpch-sf10-q6,g5.2xlarge,A10G,0.058,2e-05,0.447,7.71,m8id.8xlarge,Xeon 6,0.213,0.00013,3.67,6.72,85
 trino,tpch-sf10-q6,g6.2xlarge,L4,0.052,1e-05,0.352,6.77,m8id.8xlarge,Xeon 6,0.213,0.00013,4.1,9.29,89
+trino,tpch-sf10-q6,g6e.2xlarge,L40S,0.044,3e-05,0.376,8.55,m8id.8xlarge,Xeon 6,0.213,0.00013,4.84,4.79,79

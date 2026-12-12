@@ -1,0 +1,11 @@
+engine,workload,arm,run,seconds,answer,gpu,instance,date
+trino,tpch-sf10-q1,iceberg-best-of-3,1,1.002,same,"NVIDIA L40S, 46068 MiB, 620.70.10",g6e.2xlarge,2026-12-12T21:52:47Z
+trino,tpch-sf10-q1,jit-best-of-3,1,0.089,same,"NVIDIA L40S, 46068 MiB, 620.70.10",g6e.2xlarge,2026-12-12T21:52:47Z
+trino,tpch-sf10-q3,iceberg-best-of-3,1,1.226,same,"NVIDIA L40S, 46068 MiB, 620.70.10",g6e.2xlarge,2026-12-12T21:52:47Z
+trino,tpch-sf10-q3,jit-best-of-3,1,0.154,same,"NVIDIA L40S, 46068 MiB, 620.70.10",g6e.2xlarge,2026-12-12T21:52:47Z
+trino,tpch-sf10-q6,iceberg-best-of-3,1,0.376,same,"NVIDIA L40S, 46068 MiB, 620.70.10",g6e.2xlarge,2026-12-12T21:52:47Z
+trino,tpch-sf10-q6,jit-best-of-3,1,0.044,same,"NVIDIA L40S, 46068 MiB, 620.70.10",g6e.2xlarge,2026-12-12T21:52:47Z
+trino,tpch-sf10-q12,iceberg-best-of-3,1,0.608,same,"NVIDIA L40S, 46068 MiB, 620.70.10",g6e.2xlarge,2026-12-12T21:52:47Z
+trino,tpch-sf10-q12,jit-best-of-3,1,0.133,same,"NVIDIA L40S, 46068 MiB, 620.70.10",g6e.2xlarge,2026-12-12T21:52:47Z
+trino,tpch-sf10-q14,iceberg-best-of-3,1,0.754,same,"NVIDIA L40S, 46068 MiB, 620.70.10",g6e.2xlarge,2026-12-12T21:52:47Z
+trino,tpch-sf10-q14,jit-best-of-3,1,0.073,same,"NVIDIA L40S, 46068 MiB, 620.70.10",g6e.2xlarge,2026-12-12T21:52:47Z
