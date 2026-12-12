@@ -1,0 +1,77 @@
+<p align="center">
+  <picture>
+    <source srcset="docs/img/logo-dark.svg" media="(prefers-color-scheme: dark)">
+    <img src="docs/img/logo.svg" alt="beestream.ai" width="360">
+  </picture>
+</p>
+
+<h3 align="center">Your data platform already has the GPU. Now its Java jobs can use it.</h3>
+
+<p align="center">
+GPU acceleration for the JVM data stack (Apache Spark, Apache Flink, Trino, Apache Iceberg, Apache Paimon and
+Apache Fluss), each through the engine's own extension point, with the same answers or a hand-back to the engine.
+</p>
+
+<picture>
+  <source srcset="docs/img/overview-dark.svg" media="(prefers-color-scheme: dark)">
+  <img src="docs/img/overview.svg" alt="Six engines (Spark, Flink, Trino, Iceberg, Paimon, Fluss), each with the extension point it plugs into and its upstream status, above one GPU layer (TornadoVM-compiled Java, cuDF and cuVS kernels, a CPU twin, and the rule: exact or hand back), above an NVIDIA GPU">
+</picture>
+
+## Try it in one command
+
+Any Linux machine with an NVIDIA GPU (Ampere or newer, driver 580+, Docker with the NVIDIA Container Toolkit).
+Each image builds the project at a pinned commit, generates its own data, runs the work on the GPU and on the
+engine's own CPU path, and checks that the answers are the same:
+
+```bash
+docker run --rm --gpus all ghcr.io/beestream-ai/beestream:iceberg demo   # compaction + CDC deletes, Iceberg tables
+docker run --rm --gpus all ghcr.io/beestream-ai/beestream:paimon  demo   # primary-key compaction
+docker run --rm --gpus all ghcr.io/beestream-ai/beestream:spark   demo   # a UDF RAPIDS declines, on the GPU
+docker run --rm --gpus all ghcr.io/beestream-ai/beestream:flink   demo   # Flink SQL operators on the GPU
+docker run --rm --gpus all ghcr.io/beestream-ai/beestream:trino   demo   # TPC-H through Trino's Iceberg connector
+```
+
+Each prints its timings and ends with `same answers: yes`. `bench` instead of `demo` runs the full workload
+behind the [results](RESULTS.md); on AWS it is one command per instance ([bench/AWS.md](bench/AWS.md)).
+
+## The projects
+
+| Engine | What runs on the GPU | Plugs in through | Upstream | Repository |
+|---|---|---|---|---|
+| Apache Iceberg | merge-on-read scans, compaction, CDC delete conversion, GDPR erasure | Spark read and rewrite providers; or a CLI | [#18897](https://github.com/apache/iceberg/pull/18897), [#18898](https://github.com/apache/iceberg/pull/18898) open | [jitIceberg](https://github.com/beestream-ai/jitIceberg), [jitIceberg-maint](https://github.com/beestream-ai/jitIceberg-maint) |
+| Apache Paimon | primary-key compaction | `CompactRewriterFactory` (Paimon 2.1) | [#11209](https://github.com/apache/paimon/pull/11209) merged, [#11211](https://github.com/apache/paimon/pull/11211) open | [jitPaimon](https://github.com/beestream-ai/jitPaimon) |
+| Apache Spark | JVM UDFs the RAPIDS Accelerator declines | the RAPIDS UDF fallback | fork; PR to come | [spark-jitudf](https://github.com/beestream-ai/spark-jitudf), [cudf-spark](https://github.com/beestream-ai/cudf-spark) |
+| Apache Flink | batch SQL operators, from plain SQL | a planner accelerator SPI | fork; FLIP to file | [flink-jitsql](https://github.com/beestream-ai/flink-jitsql), [flink](https://github.com/beestream-ai/flink/tree/gpu-offload) |
+| Trino | filtered aggregations and joins over Iceberg | connector `applyFilter/Projection/Aggregation/Join` | [#32190](https://github.com/trinodb/trino/pull/32190), [#32191](https://github.com/trinodb/trino/pull/32191) open | [jitTrino](https://github.com/beestream-ai/jitTrino) |
+| Apache Fluss | lake tiering writes (Arrow to Parquet) | the lake tiering factory | [#5223](https://github.com/apache/fluss/pull/5223), [#5226](https://github.com/apache/fluss/issues/5226), [#5227](https://github.com/apache/fluss/discussions/5227) | measured, see [#5227](https://github.com/apache/fluss/discussions/5227) |
+
+Who this is for and why: [PITCH.md](PITCH.md). Every extension point and where it stands upstream:
+[SPIS.md](SPIS.md). How it works: [DESIGN.md](DESIGN.md). What was measured, where and how: [RESULTS.md](RESULTS.md).
+One runnable example per engine: [EXAMPLES.md](EXAMPLES.md).
+
+## Exact, or handed back
+
+<picture>
+  <source srcset="docs/img/handoff-still.png" media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce)">
+  <source srcset="docs/img/handoff-dark-still.png" media="(prefers-reduced-motion: reduce)">
+  <source srcset="docs/img/handoff.gif" media="(prefers-color-scheme: light)">
+  <img src="docs/img/handoff-dark.gif" width="800" alt="Work items drop from Spark, Flink, Trino, Iceberg, Paimon and Fluss into the GPU layer: sorted compaction, primary-key compaction, a UDF with a loop, a grouped SUM, a fare anomaly score, CDC delete conversion and a lake tiering write run on the GPU with the same answer. Three are handed back to their engine with the reason: a Paimon partial-update merge engine, a CASE over joined rows in Trino, and a Spark UDF that calls an HTTP client. Counters end at 7 on the GPU and 3 handed back.">
+</picture>
+
+Each engine keeps its planner, its APIs, its formats and its commits. The GPU layer takes only the work it can do
+with the engine's exact answer; everything else stays on the engine's CPU path, and the engine is told why.
+Without a GPU, every engine runs exactly as before.
+
+## Status
+
+Prototypes, measured and tested against each engine's own answers, not production hardened. Proposed upstream
+where the engine has, or needs, an extension point. Apache Spark, Apache Flink, Apache Iceberg, Apache Paimon and
+Apache Fluss are trademarks of the Apache Software Foundation; Trino is a trademark of the Trino Software
+Foundation; NVIDIA, CUDA and RAPIDS are trademarks of NVIDIA. This repository is not endorsed by them.
+
+Built on [TornadoVM](https://github.com/beehive-lab/TornadoVM) and NVIDIA RAPIDS
+([cuDF](https://github.com/rapidsai/cudf), [cuVS](https://github.com/rapidsai/cuvs)). Related:
+[Xolve](https://github.com/paulk-asert/xolve), a JVM-native composable execution engine that runs on TornadoVM,
+and [jitJVector](https://github.com/beestream-ai/jitJVector), GPU-built JVector indexes. [beestream.ai](https://beestream.ai)
+
+Apache-2.0.
