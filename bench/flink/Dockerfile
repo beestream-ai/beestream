@@ -5,11 +5,13 @@ FROM ${BASE}
 ARG FLINK_FORK_COMMIT=bd8d40fc36bf
 ARG JITSQL_COMMIT=d3826c7fafc5
 ENV JITSQL_ROOT=/opt/flink-jitsql FLINK_SRC=/opt/flink RAPIDS_HOME=/opt/cudf
-# the fork's two changed modules (the SPI), installed into the local Maven repository
+# the fork's changed modules (the SPI, the runtime operator, and the planner rewrite), into the local Maven repository
+# The fork's planner holds the rewrite that offers SQL to the accelerator (GpuOffloadProcessor); without it the stock
+# planner from Maven Central is used, nothing is offloaded, and the GPU arm silently measures the CPU.
 RUN git clone -q --filter=blob:none --branch gpu-offload https://github.com/beestream-ai/flink $FLINK_SRC \
     && cd $FLINK_SRC && git checkout -q ${FLINK_FORK_COMMIT} \
     && ./mvnw -q -B install -DskipTests -Dfast -Drat.skip=true -Dspotless.check.skip=true \
-         -pl flink-table/flink-table-common,flink-table/flink-table-runtime -am \
+         -pl flink-table/flink-table-common,flink-table/flink-table-runtime,flink-table/flink-table-api-java,flink-table/flink-table-planner,flink-table/flink-table-planner-loader -am \
     && rm -rf $FLINK_SRC/*/target $FLINK_SRC/*/*/target
 # The nearest-depot example leaves table.exec.accelerator.approximate-projections to the cluster's config.yaml (the
 # demos set it there); run in-process, it has no config.yaml, so the bench passes the same operator policy as a JVM

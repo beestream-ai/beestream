@@ -22,6 +22,22 @@ case "$MODE" in
     PROV=$(ls flink-jitsql-plugin/target/flink-jitsql-plugin-*.jar | grep -vE -- '-sources|-javadoc|original-' | head -1)
     CP=$(cat flink-jitsql-bench/target/.runtime-classpath)
     P=${PARALLELISM:-$(nproc)}
+    # the accelerator's decision and the provider's reasons, logged, so a declined offload says why
+    LOGCONF=$(mktemp -d); cat > "$LOGCONF/log4j2.properties" <<'L4J'
+rootLogger.level = WARN
+rootLogger.appenderRef.console.ref = C
+appender.console.name = C
+appender.console.type = CONSOLE
+appender.console.layout.type = PatternLayout
+appender.console.layout.pattern = %-5p %c{1} - %m%n
+logger.decision.name = org.apache.flink.table.runtime.gpu
+logger.decision.level = INFO
+logger.provider.name = ai.beestream.flink.jitsql
+logger.provider.level = INFO
+logger.planner.name = org.apache.flink.table.planner.plan.nodes.exec.processor
+logger.planner.level = INFO
+L4J
+    CP="$LOGCONF:$CP"
     for rows in ${ROWS_LIST:-20000000}; do
       D=${WORK:-/work}/points-$rows
       ARMS="gpu flink-cpu"; [ "$CPU_ONLY" = 1 ] && ARMS="flink-cpu"
@@ -34,7 +50,7 @@ case "$MODE" in
             -cp "$EX:$PROV:$CP" ai.beestream.flink.jitsql.bench.HaversineSQLExample $flag --parallelism "$P" "$rows" "$D" \
             > "/tmp/hav-$rows-$arm-$r.log" 2>&1 || { say "run failed"; tail -20 "/tmp/hav-$rows-$arm-$r.log"; exit 1; }
           if [ $arm = gpu ] && [ $r = 0 ] && ! grep -q "__global__" "/tmp/hav-$rows-$arm-$r.log"; then
-            say "the accelerator declined the query (no kernel generated)"; grep -iE "declin|refus|accelerat" "/tmp/hav-$rows-$arm-$r.log" | head -5; exit 1
+            say "the accelerator declined the query (no kernel generated)"; grep -iE "declin|refus|accelerat|offload" "/tmp/hav-$rows-$arm-$r.log" | head -20; exit 1
           fi
           s=$(awk -v a="$t0" -v b="$(date +%s.%N)" 'BEGIN{printf "%.3f", b-a}')
           ans=$(grep -E '^\| +[0-9]' "/tmp/hav-$rows-$arm-$r.log" | tr -d '|' | awk '{print $1, $2, $3}')
