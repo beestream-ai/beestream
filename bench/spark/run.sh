@@ -16,7 +16,7 @@ case "$MODE" in
     ./scripts/run-spark.sh ai.beestream.jitudf.bench.IntegrationTest 2>&1 | tee /tmp/it.log | grep -E "CHECK|FAIL|PASS|CHECKS" | tail -40
     if grep -qE "CHECKS: [0-9]+, FAILURES: 0" /tmp/it.log; then say "same answers: yes ($(grep -oE 'CHECKS: [0-9]+' /tmp/it.log | tail -1))"
     else say "same answers: NO"; tail -30 /tmp/it.log; exit 1; fi ;;
-  bench)
+  bench)   # SEEDS x POOL movies scored over the full Tag Genome (1,128 dims); default ~10M pairs
     say "MovieLens 25M similarity on $(gpu_info)"
     D=${WORK:-/work}/movielens; mkdir -p "$D"
     if [ ! -d "$D/ml-prepared" ]; then
@@ -37,7 +37,7 @@ case "$MODE" in
     ARMS="cpu rapids tornado"; [ "$CPU_ONLY" = 1 ] && ARMS="cpu"
     for arm in $ARMS; do
       say "arm $arm"
-      BENCH_EXTRA_OPTS="-Dapp.data=$D/ml-prepared -Dapp.mode=$arm -Dapp.warmups=1 -Dapp.runs=3 -Dapp.out=$OUT -Dapp.tag=beestream -Dapp.partitions=$(nproc)" \
+      BENCH_EXTRA_OPTS="-Dapp.data=$D/ml-prepared -Dapp.mode=$arm -Dapp.seeds=${SEEDS:-2000} -Dapp.pool=${POOL:-5000} -Dapp.warmups=1 -Dapp.runs=3 -Dapp.out=$OUT -Dapp.tag=beestream -Dapp.partitions=$(nproc)" \
         ./scripts/run-spark.sh ai.beestream.jitudf.bench.movielens.Benchmark 2>&1 | grep -E "^RESULT|GPU-EXCLUSIVE" || true
     done
     python3 - "$OUT" "$BEESTREAM_RESULTS/spark.csv" "$(gpu_info)" "$(instance)" <<'EOF'

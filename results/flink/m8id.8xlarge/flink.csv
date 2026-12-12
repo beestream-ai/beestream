@@ -1,0 +1,7 @@
+engine,workload,arm,run,seconds,answer,gpu,instance,date
+flink,risk-scoring-4000000rows,flink-cpu,2,10.325,4000000,"none (CPU only, 32 vCPUs)",m8id.8xlarge,2026-12-12T13:41:29Z
+flink,risk-scoring-4000000rows,flink-cpu,3,9.439,4000000,"none (CPU only, 32 vCPUs)",m8id.8xlarge,2026-12-12T13:41:29Z
+flink,risk-scoring-4000000rows,flink-cpu,4,10.221,4000000,"none (CPU only, 32 vCPUs)",m8id.8xlarge,2026-12-12T13:41:29Z
+flink,risk-scoring-16000000rows,flink-cpu,2,37.815,16000000,"none (CPU only, 32 vCPUs)",m8id.8xlarge,2026-12-12T13:44:08Z
+flink,risk-scoring-16000000rows,flink-cpu,3,39.021,16000000,"none (CPU only, 32 vCPUs)",m8id.8xlarge,2026-12-12T13:44:08Z
+flink,risk-scoring-16000000rows,flink-cpu,4,35.013,16000000,"none (CPU only, 32 vCPUs)",m8id.8xlarge,2026-12-12T13:44:08Z

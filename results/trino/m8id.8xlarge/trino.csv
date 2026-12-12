@@ -1,0 +1,11 @@
+engine,workload,arm,run,seconds,answer,gpu,instance,date
+trino,tpch-sf10-q1,iceberg-best-of-3,1,0.407,cpu-only,"none (CPU only, 32 vCPUs)",m8id.8xlarge,2026-12-12T13:45:55Z
+trino,tpch-sf10-q3,iceberg-best-of-3,1,0.756,cpu-only,"none (CPU only, 32 vCPUs)",m8id.8xlarge,2026-12-12T13:46:00Z
+trino,tpch-sf10-q6,iceberg-best-of-3,1,0.213,cpu-only,"none (CPU only, 32 vCPUs)",m8id.8xlarge,2026-12-12T13:46:02Z
+trino,tpch-sf10-q12,iceberg-best-of-3,1,0.451,cpu-only,"none (CPU only, 32 vCPUs)",m8id.8xlarge,2026-12-12T13:46:05Z
+trino,tpch-sf10-q14,iceberg-best-of-3,1,0.504,cpu-only,"none (CPU only, 32 vCPUs)",m8id.8xlarge,2026-12-12T13:46:07Z
+trino,tpch-sf30-q1,iceberg-best-of-3,1,0.721,cpu-only,"none (CPU only, 32 vCPUs)",m8id.8xlarge,2026-12-12T13:47:08Z
+trino,tpch-sf30-q3,iceberg-best-of-3,1,1.165,cpu-only,"none (CPU only, 32 vCPUs)",m8id.8xlarge,2026-12-12T13:47:14Z
+trino,tpch-sf30-q6,iceberg-best-of-3,1,0.274,cpu-only,"none (CPU only, 32 vCPUs)",m8id.8xlarge,2026-12-12T13:47:16Z
+trino,tpch-sf30-q12,iceberg-best-of-3,1,0.630,cpu-only,"none (CPU only, 32 vCPUs)",m8id.8xlarge,2026-12-12T13:47:19Z
+trino,tpch-sf30-q14,iceberg-best-of-3,1,0.845,cpu-only,"none (CPU only, 32 vCPUs)",m8id.8xlarge,2026-12-12T13:47:24Z

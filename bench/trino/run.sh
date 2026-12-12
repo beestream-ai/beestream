@@ -20,7 +20,7 @@ HEAP=${HEAP:-$(( MEM_GB * 45 / 100 ))G}
 sed -i "s/^-Xmx.*/-Xmx$HEAP/" "$S/etc/jvm.config"
 sed -i "s/^query.max-memory=.*/query.max-memory=$(( ${HEAP%G} * 55 / 100 ))GB/; s/^query.max-memory-per-node=.*/query.max-memory-per-node=$(( ${HEAP%G} * 55 / 100 ))GB/" "$S/etc/config.properties"
 export JITTRINO_JAVA_HOME=$JAVA_HOME JITTRINO_TORNADOVM_HOME=$TORNADOVM_HOME CUDF_LD=$(cat "$CUDF_LD_FILE")
-export DEVICE_MEMORY=${DEVICE_MEMORY:-$(( $(nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits | head -1) * 80 / 100 / 1024 ))GB}
+[ "$CPU_ONLY" = 1 ] || export DEVICE_MEMORY=${DEVICE_MEMORY:-$(( $(nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits | head -1) * 80 / 100 / 1024 ))GB}
 if [ "$CPU_ONLY" = 1 ]; then
   say "starting Trino, Iceberg connector only (heap $HEAP)"
   rm -rf "$S/plugin/jit" "$S/etc/catalog/jit.properties"
