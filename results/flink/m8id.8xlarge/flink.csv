@@ -1,0 +1,4 @@
+engine,workload,arm,run,seconds,answer,gpu,instance,date
+flink,nearest-depot-20-20000000rows,flink-cpu,1,30.245,20000000/0.4232607340983554/7573.6063180905185,"none (CPU only, 32 vCPUs)",m8id.8xlarge,2026-12-12T14:26:53Z
+flink,nearest-depot-20-20000000rows,flink-cpu,2,31.042,20000000/0.4232607340983554/7573.6063180905185,"none (CPU only, 32 vCPUs)",m8id.8xlarge,2026-12-12T14:27:24Z
+flink,nearest-depot-20-20000000rows,flink-cpu,3,30.543,20000000/0.4232607340983554/7573.6063180905185,"none (CPU only, 32 vCPUs)",m8id.8xlarge,2026-12-12T14:27:55Z

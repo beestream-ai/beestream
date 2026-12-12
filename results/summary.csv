@@ -10,3 +10,4 @@ jvector,graph-build-cohere-1m-1024d,g6e.4xlarge,L40S,11.4,0.01009,,,c7a.8xlarge,
 jvector,graph-build-deep-1b-96d-50shards,g6e.4xlarge,L40S,7676.0,6.79539,,,c8g.8xlarge,Graviton4,31392.0,11.87664,4.09,1.75,43
 jvector,graph-build-sift-1m-128d,g6e.4xlarge,L40S,8.6,0.00761,,,c8g.8xlarge,Graviton4,17.3,0.00655,2.01,0.86,-16
 jvector,graph-build-text2image-1b-200d-50shards,g6e.8xlarge,L40S,10915.0,14.56546,,,c8g.8xlarge,Graviton4,32184.0,12.17628,2.95,0.84,-20
+paimon,pk-compaction-50000000x4,g6.2xlarge,L4,7.045,0.00191,21.801,3.09,m8id.8xlarge,Xeon 6,7.298,0.0045,1.04,2.35,57

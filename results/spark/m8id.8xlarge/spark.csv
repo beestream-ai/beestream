@@ -1,0 +1,4 @@
+engine,workload,arm,run,seconds,answer,gpu,instance,date
+spark,movielens-25m-9998000pairs,cpu/CPU,0,131.627,same,"none (CPU only, 32 vCPUs)",m8id.8xlarge,2026-12-12T14:27:23Z
+spark,movielens-25m-9998000pairs,cpu/CPU,1,129.135,same,"none (CPU only, 32 vCPUs)",m8id.8xlarge,2026-12-12T14:27:23Z
+spark,movielens-25m-9998000pairs,cpu/CPU,2,132.807,same,"none (CPU only, 32 vCPUs)",m8id.8xlarge,2026-12-12T14:27:23Z

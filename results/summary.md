@@ -11,5 +11,6 @@
 | jvector | graph-build-deep-1b-96d-50shards | L40S (`g6e.4xlarge`) | 7676.0 s | Graviton4 (`c8g.8xlarge`) | 31392.0 s | **4.09x** | $6.80 vs $11.88 | **43%** |
 | jvector | graph-build-sift-1m-128d | L40S (`g6e.4xlarge`) | 8.6 s | Graviton4 (`c8g.8xlarge`) | 17.3 s | **2.01x** | 0.76 ¢ vs 0.66 ¢ | **-16%** |
 | jvector | graph-build-text2image-1b-200d-50shards | L40S (`g6e.8xlarge`) | 10915.0 s | Graviton4 (`c8g.8xlarge`) | 32184.0 s | **2.95x** | $14.57 vs $12.18 | **-20%** |
+| paimon | pk-compaction-50000000x4 | L4 (`g6.2xlarge`) | 7.045 s | Xeon 6 (`m8id.8xlarge`) | 7.298 s | **1.04x** | 0.19 ¢ vs 0.45 ¢ | **57%** |
 
 Cost per run = on-demand price x time. A negative cost reduction means the GPU instance cost more for that run. All answers equal to the engine's own.
