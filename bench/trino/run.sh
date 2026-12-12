@@ -41,7 +41,7 @@ for sf in $SCALES; do
   Qs=$(mktemp)
   for n in 1 3 6 12 14; do
     src=$JITTRINO/bench/q$n.sql; [ "$sf" = 30 ] && [ -f "$JITTRINO/bench/q${n}_sf30.sql" ] && src=$JITTRINO/bench/q${n}_sf30.sql
-    grep -v '^\s*$' "$src" | sed -E "s/_sf(10|30)\b/_sf$sf/g" | head -1 >> "$Qs"
+    grep -v '^\s*$' "$src" | sed -E "s/_sf(10|30)\b/_sf$sf/g; s/@T/lineitem_sf$sf/g" | head -1 >> "$Qs"
   done
   if [ "$CPU_ONLY" = 1 ]; then
     QN=(q1 q3 q6 q12 q14); n=0
@@ -54,7 +54,7 @@ for sf in $SCALES; do
     continue
   fi
   say "queries: iceberg vs jit, SF$sf"
-  (cd "$JITTRINO/bench" && REPEAT=$REPEAT ./compare.sh "$Qs" 2>&1) | tee "/tmp/compare-sf$sf.log" | cut -c1-120
+  (cd "$JITTRINO/bench" && REPEAT=$REPEAT ./compare.sh "$Qs" "lineitem_sf$sf" 2>&1) | tee "/tmp/compare-sf$sf.log" | cut -c1-120
   QN=(q1 q3 q6 q12 q14); n=0
   while read -r verdict _ jt _ it rest; do
     qn=${QN[$n]}; n=$((n + 1))
