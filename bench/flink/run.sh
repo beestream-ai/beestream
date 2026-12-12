@@ -15,30 +15,41 @@ case "$MODE" in
     scripts/run-sql-demos.sh check 2>&1 | tee /tmp/check.log | grep -E "CHECK|PASS|FAIL" | tail -30
     if grep -qE "CHECKS: [0-9]+, FAILURES: 0" /tmp/check.log; then say "same answers: yes ($(grep -oE 'CHECKS: [0-9]+' /tmp/check.log | tail -1))"
     else say "same answers: NO"; tail -30 /tmp/check.log; exit 1; fi ;;
-  bench)
-    say "risk scoring on $(gpu_info)"
+  bench)   # nearest of 20 depots (20 haversines per row) over ROWS points read from CSV, whole job timed;
+           # the risk-scoring example is bound by reading its input, so it measures the source, not the device
+    say "nearest-depot SQL on $(gpu_info)"
     EX=$(ls flink-jitsql-bench/target/flink-jitsql-bench-*-SNAPSHOT.jar | grep -vE -- '-sources|-javadoc|original-' | head -1)
     PROV=$(ls flink-jitsql-plugin/target/flink-jitsql-plugin-*.jar | grep -vE -- '-sources|-javadoc|original-' | head -1)
     CP=$(cat flink-jitsql-bench/target/.runtime-classpath)
-    for rows in ${ROWS_LIST:-4000000 16000000}; do
-      D=${WORK:-/work}/risk-$rows
-      OFFLOADS="true false"; [ "$CPU_ONLY" = 1 ] && OFFLOADS="false"
-      for offload in $OFFLOADS; do
-        arm=$([ $offload = true ] && echo gpu || echo flink-cpu)
-        say "rows=$rows arm=$arm"
-        "$JAVA_HOME/bin/java" "@$TORNADO_SDK/tornado-argfile" -Dtornado.enable.fma=false -Xmx${HEAP:-24g} \
-          -cp "$EX:$PROV:$CP" ai.beestream.flink.jitsql.bench.RiskScoringSQLExample \
-          --rows "$rows" --data "$D" --offload $offload --runs 4 2>&1 | tee "/tmp/risk-$rows-$arm.log" | grep -E "^run " || true
-        grep -E "^run " "/tmp/risk-$rows-$arm.log" | tail -n +2 | while read -r _ r ms _ rowsout; do
-          record flink "risk-scoring-${rows}rows" "$arm" "$r" "$(awk -v m="$ms" 'BEGIN{printf "%.3f", m/1000}')" "${rowsout#rows=}"
+    P=${PARALLELISM:-$(nproc)}
+    for rows in ${ROWS_LIST:-20000000}; do
+      D=${WORK:-/work}/points-$rows
+      ARMS="gpu flink-cpu"; [ "$CPU_ONLY" = 1 ] && ARMS="flink-cpu"
+      for arm in $ARMS; do
+        flag=$([ $arm = gpu ] || echo --cpu)
+        say "rows=$rows arm=$arm parallelism=$P"
+        for r in 0 1 2 3; do   # run 0 writes the points (first arm only) and warms the page cache; not recorded
+          t0=$(date +%s.%N)
+          "$JAVA_HOME/bin/java" "@$TORNADO_SDK/tornado-argfile" -Dtornado.enable.fma=false -Xmx${HEAP:-20g} \
+            -cp "$EX:$PROV:$CP" ai.beestream.flink.jitsql.bench.HaversineSQLExample $flag --parallelism "$P" "$rows" "$D" \
+            > "/tmp/hav-$rows-$arm-$r.log" 2>&1 || { say "run failed"; tail -20 "/tmp/hav-$rows-$arm-$r.log"; exit 1; }
+          s=$(awk -v a="$t0" -v b="$(date +%s.%N)" 'BEGIN{printf "%.3f", b-a}')
+          ans=$(grep -E '^\| +[0-9]' "/tmp/hav-$rows-$arm-$r.log" | tr -d '|' | awk '{print $1, $2, $3}')
+          printf '  run %d  %8.3f s  %s\n' "$r" "$s" "$ans"
+          [ "$r" -gt 0 ] && record flink "nearest-depot-20-${rows}rows" "$arm" "$r" "$s" "$(echo $ans | tr ' ' '/')"
+          echo "$ans" > "/tmp/hav-$rows-$arm.ans"
         done
       done
       if [ "$CPU_ONLY" != 1 ]; then
-        a=$(grep -E "^run " "/tmp/risk-$rows-gpu.log" | awk '{print $NF}' | sort -u); b=$(grep -E "^run " "/tmp/risk-$rows-flink-cpu.log" | awk '{print $NF}' | sort -u)
-        [ "$a" = "$b" ] || { say "same answers: NO ($a vs $b)"; exit 1; }
+        python3 - "/tmp/hav-$rows-gpu.ans" "/tmp/hav-$rows-flink-cpu.ans" <<'PY' || { say "same answers: NO"; exit 1; }
+import sys
+a, b = (open(f).read().split() for f in sys.argv[1:3])
+ok = len(a) == 3 and a[0] == b[0] and all(abs(float(x) - float(y)) <= 1e-9 * max(1.0, abs(float(y))) for x, y in zip(a[1:], b[1:]))
+print("  gpu", a, "cpu", b); sys.exit(0 if ok else 1)
+PY
       fi
     done
-    say "same answers: yes (row counts equal; the demo's check compares rows one by one)" ;;
+    say "same answers: yes (count equal; nearest and farthest km within 1e-9 relative)" ;;
   shell) exec bash ;;
   *) echo "usage: $0 demo|bench|shell"; usage_common; exit 1 ;;
 esac

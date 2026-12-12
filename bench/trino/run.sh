@@ -16,9 +16,9 @@ esac
 say "jitTrino $MODE on $(gpu_info)"
 E=$JITTRINO/env; S=$E/trino-server-484
 MEM_GB=$(awk '/MemTotal/ {print int($2 / 1048576)}' /proc/meminfo)
-HEAP=${HEAP:-$(( MEM_GB * 45 / 100 ))G}
+HEAP=${HEAP:-$(( MEM_GB * 60 / 100 ))G}   # 60%: at 45% a 32 GB host ran q12 at SF10 out of query memory
 sed -i "s/^-Xmx.*/-Xmx$HEAP/" "$S/etc/jvm.config"
-sed -i "s/^query.max-memory=.*/query.max-memory=$(( ${HEAP%G} * 55 / 100 ))GB/; s/^query.max-memory-per-node=.*/query.max-memory-per-node=$(( ${HEAP%G} * 55 / 100 ))GB/" "$S/etc/config.properties"
+sed -i "s/^query.max-memory=.*/query.max-memory=$(( ${HEAP%G} * 65 / 100 ))GB/; s/^query.max-memory-per-node=.*/query.max-memory-per-node=$(( ${HEAP%G} * 65 / 100 ))GB/" "$S/etc/config.properties"
 export JITTRINO_JAVA_HOME=$JAVA_HOME JITTRINO_TORNADOVM_HOME=$TORNADOVM_HOME CUDF_LD=$(cat "$CUDF_LD_FILE")
 [ "$CPU_ONLY" = 1 ] || export DEVICE_MEMORY=${DEVICE_MEMORY:-$(( $(nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits | head -1) * 80 / 100 / 1024 ))GB}
 if [ "$CPU_ONLY" = 1 ]; then
