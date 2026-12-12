@@ -1,4 +1,5 @@
 engine,workload,instance,gpu,gpu_s,gpu_usd,same_host_cpu_s,speedup_same_host,cpu_instance,cpu,cpu_s,cpu_usd,speedup_vs_cpu,cheaper_vs_cpu,cost_reduction_pct
+flink,nearest-depot-20-20000000rows,g6.2xlarge,L4,16.046,0.00436,85.784,5.35,m8id.8xlarge,Xeon 6,30.245,0.01863,1.88,4.27,77
 iceberg,tpcds-sf100-store_sales-ss_dv-sorted-compaction,g6e.4xlarge,L40S,27.591,0.02443,180.33,6.54,m8id.8xlarge,Xeon 6,81.537,0.05024,2.96,2.06,51
 iceberg,tpcds-sf100-store_sales-ss_eq-eq-delete-removal,g6e.4xlarge,L40S,0.477,0.00042,155.949,326.94,m8id.8xlarge,Xeon 6,76.538,0.04716,160.46,111.67,99
 iceberg,tpcds-sf100-store_sales-ss_eq-sorted-compaction,g6e.4xlarge,L40S,27.038,0.02394,179.691,6.65,m8id.8xlarge,Xeon 6,82.562,0.05087,3.05,2.13,53

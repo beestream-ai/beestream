@@ -1,5 +1,6 @@
 | Engine | Workload | GPU (instance) | GPU time | CPU baseline (instance) | CPU time | Faster | Cost per run, GPU vs CPU | Cost reduction |
 |---|---|---|---|---|---|---|---|---|
+| flink | nearest-depot-20-20000000rows | L4 (`g6.2xlarge`) | 16.046 s | Xeon 6 (`m8id.8xlarge`) | 30.245 s | **1.88x** | 0.44 ¢ vs 1.86 ¢ | **77%** |
 | iceberg | tpcds-sf100-store_sales-ss_dv-sorted-compaction | L40S (`g6e.4xlarge`) | 27.591 s | Xeon 6 (`m8id.8xlarge`) | 81.537 s | **2.96x** | 2.44 ¢ vs 5.02 ¢ | **51%** |
 | iceberg | tpcds-sf100-store_sales-ss_eq-eq-delete-removal | L40S (`g6e.4xlarge`) | 0.477 s | Xeon 6 (`m8id.8xlarge`) | 76.538 s | **160.46x** | 0.04 ¢ vs 4.72 ¢ | **99%** |
 | iceberg | tpcds-sf100-store_sales-ss_eq-sorted-compaction | L40S (`g6e.4xlarge`) | 27.038 s | Xeon 6 (`m8id.8xlarge`) | 82.562 s | **3.05x** | 2.39 ¢ vs 5.09 ¢ | **53%** |
