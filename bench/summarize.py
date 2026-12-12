@@ -32,7 +32,7 @@ CPU_NAME = {"m8id.8xlarge": "Xeon 6", "c7a.8xlarge": "AMD Zen 4", "c8g.8xlarge":
             "c7i.8xlarge": "Sapphire Rapids", "m7a.8xlarge": "AMD Zen 4", "r8g.8xlarge": "Graviton4",
             "m7i.8xlarge": "Sapphire Rapids"}
 ENGINE_TITLE = {"paimon": "Apache Paimon: primary-key compaction", "spark": "Apache Spark: a UDF RAPIDS declines",
-                "flink": "Apache Flink: SQL risk scoring", "trino": "Trino: TPC-H over Iceberg",
+                "flink": "Apache Flink: nearest-depot SQL", "trino": "Trino: TPC-H over Iceberg",
                 "iceberg": "Apache Iceberg: sorted compaction", "jvector": "JVector: vector index builds"}
 
 
@@ -154,7 +154,7 @@ for key, label, col in (("speedup_vs_xeon6", "times faster than the engine on a 
         ax.axvline(1 if key.startswith("speed") else 0, color=t["muted"], lw=1, ls="--")
         for b, v in zip(bars, vals):
             x = v * 1.08 if logscale else v + max(vals) * 0.01
-            ax.text(x, b.get_y() + b.get_height() / 2, f"{v:g}x" if key.startswith("speed") else f"{v:+g}%", va="center",
+            ax.text(x, b.get_y() + b.get_height() / 2, f"{v:g}x" if key.startswith("speed") else (f"{v:g}% lower" if v >= 0 else f"{-v:g}% higher"), va="center",
                     color=t["text"], fontsize=11, fontweight="bold")
         ax.invert_yaxis()
         fig.suptitle(label, color=t["text"], fontsize=12, x=0.02, ha="left")
@@ -168,7 +168,7 @@ for key, label, col in (("speedup_vs_xeon6", "times faster than the engine on a 
             ax.set_xlim(0.5, max(vals) * 2.2)
             ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}x"))
         else:
-            ax.set_xlim(min(0, min(vals) * 1.3), max(vals) * 1.15)
+            ax.set_xlim(min(0, min(vals) * 1.3), max(vals) * 1.3)
         fig.tight_layout()
         name = "aws-speedup" if key.startswith("speed") else "aws-cost"
         fig.savefig(os.path.join(ROOT, "docs", "img", f"{name}{suffix}.svg"), facecolor=t["bg"])

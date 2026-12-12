@@ -41,6 +41,20 @@ fastest of AMD Zen 4, Graviton4 and Sapphire Rapids running JVector main), AWS o
 December 2026). Same data, same answers. Cost per run is price times time, so the GPU instance, dearer per hour,
 is cheaper per run whenever it is fast enough; where it is not, the table says so.
 
+| Engine | Workload | GPU instance | GPU | Xeon 6 `m8id.8xlarge` | Faster | Cost per run |
+|---|---|---|---|---|---|---|
+| Iceberg | TPC-DS SF100 `store_sales` (282M rows), sorted compaction | L40S `g6e.4xlarge` | 26-28 s | 77-83 s | **3.0x** | **51-53% lower** |
+| Iceberg | same table, CDC equality deletes to deletion vectors | L40S `g6e.4xlarge` | 0.48 s | 76.5 s | **160x** | **99% lower** |
+| Spark | 10M MovieLens pairs, a UDF RAPIDS cannot compile | L4 `g6.2xlarge` | 43.1 s | 129.1 s | **3.0x** | **85% lower** |
+| Trino | TPC-H SF10 over Iceberg, q1 q3 q6 q12 q14 | L4 `g6.2xlarge` | 0.05-0.17 s | 0.21-0.76 s | **3.8-6.6x** | **88-93% lower** |
+| Flink | SQL, nearest of 20 depots over 20M points | L4 `g6.2xlarge` | 16.0 s | 30.2 s | **1.9x** | **77% lower** |
+| Paimon | primary-key compaction, 50M keys x 4 rounds | L4 `g6.2xlarge` | 7.05 s | 7.30 s | 1.0x | **57% lower** |
+| JVector | vector index builds, 1M to 1B vectors | L40S `g6e.4xlarge` / `.8xlarge` | | fastest CPU | **2.0-5.2x** | **14-65% lower** on 5 of 7; 16-20% higher on 2 |
+
+On the L4 host itself, against the engine's own CPU path on its 8 vCPUs: Spark 3.7x (and 6.6x over RAPIDS, which
+sends the UDF back to the CPU), Flink 5.4x, Paimon 3.1x over 8 writers. The L4 rows ran in us-east-1, priced there
+($0.98/h), because eu-north-1 had no GPU capacity that day; the other rows are eu-north-1.
+
 <picture>
   <source srcset="docs/img/aws-speedup-dark.svg" media="(prefers-color-scheme: dark)">
   <img src="docs/img/aws-speedup.svg" alt="Speed-up of one GPU instance over the engine on a Xeon 6 m8id.8xlarge, per engine and workload">
@@ -48,7 +62,7 @@ is cheaper per run whenever it is fast enough; where it is not, the table says s
 
 <picture>
   <source srcset="docs/img/aws-cost-dark.svg" media="(prefers-color-scheme: dark)">
-  <img src="docs/img/aws-cost.svg" alt="How many times cheaper one run is on the GPU instance than on the Xeon 6 m8id.8xlarge, at on-demand prices">
+  <img src="docs/img/aws-cost.svg" alt="Percent lower cost per run on the GPU instance than on the CPU instance, at on-demand prices">
 </picture>
 
 | Instance | What | $/h |
@@ -56,6 +70,7 @@ is cheaper per run whenever it is fast enough; where it is not, the table says s
 | `g6e.4xlarge` | 1x NVIDIA L40S 48 GB, 16 vCPUs | 3.19 |
 | `g5.4xlarge` | 1x NVIDIA A10G 24 GB, 16 vCPUs | 1.72 |
 | `g6.4xlarge` | 1x NVIDIA L4 24 GB, 16 vCPUs | 1.40 |
+| `g6.2xlarge` | 1x NVIDIA L4 24 GB, 8 vCPUs, 32 GB (us-east-1) | 0.98 |
 | `m8id.8xlarge` | Intel Xeon 6, 32 vCPUs (the CPU baseline) | 2.22 |
 
 Every run, per engine and instance: [RESULTS.md](RESULTS.md) and [results/](results/). Run it yourself, one

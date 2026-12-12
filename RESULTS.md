@@ -2,10 +2,8 @@
 
 Every number here has a source. **AWS** numbers come from runs anyone can repeat with one command
 ([bench/AWS.md](bench/AWS.md)); **workstation** numbers come from each project's own README and are marked so.
-AWS runs for Paimon, Spark, Flink and Trino are in progress (Iceberg and JVector are measured); the tables are
-generated from
-[results/](results/) by `bench/summarize.py`, and every number in it is checked against the CSVs by
-`bench/check_numbers.py`.
+Iceberg, Paimon, Spark, Flink, Trino and JVector are measured on AWS; Fluss is from a workstation. The summary
+table and charts are generated from the raw CSVs in [results/](results/) by `bench/summarize.py`.
 
 ## Method
 
@@ -46,9 +44,9 @@ similar price. Results are CSV rows in `/results`; `bench/summarize.py` turns th
 |---|---|---|---|---|
 | Iceberg | TPC-DS SF100 `store_sales`, sorted compaction and CDC delete removal, 3 delete layouts | `g6e.4xlarge` | `m8id.8xlarge` | 3-5 h (data generation included) |
 | Paimon | primary-key compaction: 50M keys, 4 rounds, 32 buckets (93M records in 800 files) | `g6e.4xlarge`, `g5.4xlarge`, `g6.4xlarge` | `m8id.8xlarge` | 30-60 min |
-| Spark | MovieLens 25M Tag Genome similarity: CPU Spark, RAPIDS + CPU UDF fallback, RAPIDS + GPU UDF | same | same | 45-90 min |
-| Flink | risk scoring SQL over 4M and 16M generated transactions, accelerator on and off | same | same | 30-60 min |
-| Trino | TPC-H q1, q3, q6, q12, q14 at SF10 and SF30 over Iceberg, Iceberg connector vs jit connector | same | same | 60-120 min |
+| Spark | MovieLens 25M Tag Genome similarity, ~10M pairs: CPU Spark, RAPIDS + CPU UDF fallback, RAPIDS + GPU UDF | same | same | 45-90 min |
+| Flink | SQL: nearest of 20 depots over 20M points, accelerator on and off (needs the fork's planner) | same | same | 20-30 min |
+| Trino | TPC-H q1, q3, q6, q12, q14 over Iceberg, Iceberg connector vs jit connector; SF10, and SF30 on hosts of 60 GB+ | same | same | 30-120 min |
 | JVector | graph builds, 1M to 1B vectors | `g6e.4xlarge` / `g6e.8xlarge` | fastest of `c7a`, `c8g`, `c7i` `.8xlarge` | see [jitJVector/bench](https://github.com/beestream-ai/jitJVector/blob/main/bench/README.md) |
 
 ```bash
@@ -88,25 +86,73 @@ TPC-DS SF100 `store_sales` (282M rows), sorted compaction, three delete layouts:
 3x faster at half the cost against the CPU instance, every answer equal to Spark's. Plain reads are not where it
 pays: the RAPIDS Accelerator reads faster.
 
-## Apache Paimon (workstation; AWS run pending)
+## Apache Paimon (AWS)
 
-From [jitPaimon](https://github.com/beestream-ai/jitPaimon): full compaction of 93.3M records in 800 files into
-49.4M rows in 32 buckets, one RTX 4090, 32-core host, one run per configuration, output digest identical:
-GPU, 1 writer 3.78 s; Paimon, 1 writer 45.81 s; Paimon, 16 writers 6.58 s.
+[jitPaimon](https://github.com/beestream-ai/jitPaimon): full primary-key compaction of 50M keys written in 4 rounds
+into 32 buckets. One warm-up, then three runs; every run of every arm wrote the same table (digest
+`6f92096044e5d274`).
 
-## Trino (workstation; AWS run pending)
+| | One L4 `g6.2xlarge` (8 vCPUs, $0.98/h) | Xeon 6 `m8id.8xlarge` (32 vCPUs, $2.22/h) |
+|---|---|---|
+| GPU writer | **7.05 s** (slowest of 3) | |
+| Paimon, 1 writer | 85.4 s | 62.4 s |
+| Paimon, 8 writers / 16 writers | 21.8 s | **7.30 s** (fastest of 3) |
+| Cost per run, best arm | **0.19 ¢** | 0.45 ¢ |
 
-From [jitTrino](https://github.com/beestream-ai/jitTrino): TPC-H q1, q3, q6, q12, q14 at SF10 and SF30 through
-Trino 484's Iceberg connector, one RTX 4090, warm best of 5: 6-17x faster than the Iceberg connector, answers
-equal to within 1e-9 relative.
+As fast as the 32-vCPU instance with 16 writers, on a host with a quarter of the cores, at 57% lower cost per run;
+3.1x faster than Paimon on the L4 host's own 8 vCPUs.
+
+## Apache Spark (AWS)
+
+[spark-jitudf](https://github.com/beestream-ai/spark-jitudf): MovieLens 25M Tag Genome similarity, 2,000 seed movies
+against 5,000 candidates (9,998,000 pairs) over all 1,128 tag dimensions, through a Scala UDF that the RAPIDS
+Accelerator cannot compile. One warm-up, three runs per arm; every run's ranking equal to Spark's.
+
+| Arm | One L4 `g6.2xlarge` | Xeon 6 `m8id.8xlarge` |
+|---|---|---|
+| Spark, CPU | 157-161 s | **129-133 s** |
+| RAPIDS Accelerator, UDF sent back to the CPU | 285-288 s | |
+| RAPIDS Accelerator + spark-jitudf, UDF compiled to a kernel | **42.9-43.1 s** | |
+
+3.0x faster and 85% cheaper per run than Spark on the Xeon 6; 6.6x faster than RAPIDS on the same host, where the
+declined UDF makes RAPIDS slower than plain Spark.
+
+## Trino (AWS)
+
+[jitTrino](https://github.com/beestream-ai/jitTrino): TPC-H q1, q3, q6, q12 and q14 at SF10, written into Iceberg by
+Trino 484 itself, through the Iceberg connector and through the jit connector over the same tables. Warm, best of 3;
+answers equal (to within 1e-9 relative where a sum is taken in a different order).
+
+| Query | jit connector, one L4 `g6.2xlarge` | Iceberg connector, same host | Iceberg connector, Xeon 6 `m8id.8xlarge` |
+|---|---|---|---|
+| q1 | **0.108 s** | 1.068 s | 0.407 s |
+| q3 | **0.170 s** | 1.442 s | 0.756 s |
+| q6 | **0.052 s** | 0.352 s | 0.213 s |
+| q12 | **0.112 s** | 0.592 s | 0.451 s |
+| q14 | **0.076 s** | 0.741 s | 0.504 s |
+
+3.8-6.6x faster than the 32-vCPU instance and 88-93% cheaper per query. SF30 needs more memory than the L4 host's
+32 GB (q1 and q14 ran out of query memory there); the bench runs it only on hosts of 60 GB or more, which is the
+`g6e.4xlarge` row still to come. On the RTX 4090 workstation the same queries are 6-17x faster at SF10 and SF30.
+
+## Apache Flink (AWS)
+
+[flink-jitsql](https://github.com/beestream-ai/flink-jitsql) on the Flink fork's planner: plain Flink SQL computing
+each point's distance to the nearest of 20 depots (20 haversines per row) over 20M points read from CSV, whole job
+timed including JVM start. One warm-up, three runs; count equal, nearest and farthest distance within 1e-9 relative.
+
+| | One L4 `g6.2xlarge` | Xeon 6 `m8id.8xlarge` |
+|---|---|---|
+| Flink, CPU (parallelism = vCPUs) | 85.8-88.4 s | **30.2-31.0 s** |
+| Flink + accelerator | **15.8-16.0 s** | |
+
+1.9x faster and 77% cheaper per run than the 32-vCPU instance; 5.4x faster than Flink on the same host. Building the
+fork's planner matters: without it the stock planner is used, nothing is offloaded and both arms take the same time
+([flink-jitsql#1](https://github.com/beestream-ai/flink-jitsql/pull/1)).
 
 ## Apache Fluss (workstation)
 
 From [apache/fluss discussion #5227](https://github.com/apache/fluss/discussions/5227): the lake writer is 52-86%
 of a tiering round (i9-13900K); writing 512 MB of Arrow as ZSTD Parquet takes 7,308 ms with the Iceberg writer,
-3,160 ms with Paimon's, and 224 ms with a cuDF writer on an RTX 4090.
-
-## Apache Spark and Apache Flink (AWS runs pending)
-
-The projects' own measurements are on laptop and desktop GPUs; their AWS runs (Spark: a UDF RAPIDS declines, on
-MovieLens 25M; Flink: fare-anomaly scoring on NYC taxi trips) are in progress and will be published here.
+3,160 ms with Paimon's, and 224 ms with a cuDF writer on an RTX 4090. Its GPU writer is not public yet, so it has no
+image or AWS run.
