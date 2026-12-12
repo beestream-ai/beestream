@@ -20,8 +20,15 @@ case "$MODE" in
     say "MovieLens 25M similarity on $(gpu_info)"
     D=${WORK:-/work}/movielens; mkdir -p "$D"
     if [ ! -d "$D/ml-prepared" ]; then
-      [ -d "$D/ml-25m" ] || { curl -fsSL -o "$D/ml-25m.zip" https://files.grouplens.org/datasets/movielens/ml-25m.zip \
-                              && (cd "$D" && python3 -m zipfile -e ml-25m.zip .); }
+      if [ ! -d "$D/ml-25m" ]; then
+        URL=https://files.grouplens.org/datasets/movielens/ml-25m.zip
+        # files.grouplens.org omits its intermediate certificate, which some CA bundles cannot complete; the file
+        # is checked against its SHA-256 (taken over a verified download, 2026-12-12) whichever way it arrives
+        SHA=8b21cfb7eb1706b4ec0aac894368d90acf26ebdfb6aced3ebd4ad5bd1eb9c6aa
+        curl -fsSL -o "$D/ml-25m.zip" "$URL" 2>/dev/null || curl -fsSL --insecure -o "$D/ml-25m.zip" "$URL"
+        echo "$SHA  $D/ml-25m.zip" | sha256sum -c --quiet || { say "MovieLens download: checksum mismatch"; exit 1; }
+        (cd "$D" && python3 -m zipfile -e ml-25m.zip .)
+      fi
       SUBMIT_JAR=$ROOT/spark-jitudf-bench/target/spark-jitudf-bench-0.1.0-SNAPSHOT.jar NO_TORNADO_OPTS=1 \
         ./scripts/run-spark.sh ai.beestream.jitudf.bench.movielens.PrepareData "$D/ml-25m" "$D/ml-prepared" | tail -3
     fi

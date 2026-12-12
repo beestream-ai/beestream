@@ -23,9 +23,11 @@ SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "results")
 # eu-north-1 on-demand, December 2026
 PRICE = {"g6e.4xlarge": 3.187, "g5.4xlarge": 1.722, "g6.4xlarge": 1.403, "g6e.8xlarge": 4.804, "g5.8xlarge": 2.904,
          "g6.8xlarge": 2.137, "m8id.8xlarge": 2.218, "c7a.8xlarge": 1.758, "c8g.8xlarge": 1.362, "c7i.8xlarge": 1.529,
-         "m7a.8xlarge": 1.971, "r8g.8xlarge": 2.005, "m7i.8xlarge": 1.714}
+         "m7a.8xlarge": 1.971, "r8g.8xlarge": 2.005, "m7i.8xlarge": 1.714,
+         # us-east-1 on-demand (the 8-vCPU GPU sizes run there; quota of one 8-vCPU GPU host)
+         "g6.2xlarge": 0.978, "g5.2xlarge": 1.212, "g6e.2xlarge": 2.242}
 GPU_NAME = {"g6e.4xlarge": "L40S", "g5.4xlarge": "A10G", "g6.4xlarge": "L4", "g6e.8xlarge": "L40S",
-            "g5.8xlarge": "A10G", "g6.8xlarge": "L4"}
+            "g5.8xlarge": "A10G", "g6.8xlarge": "L4", "g6.2xlarge": "L4", "g5.2xlarge": "A10G", "g6e.2xlarge": "L40S"}
 CPU_NAME = {"m8id.8xlarge": "Xeon 6", "c7a.8xlarge": "AMD Zen 4", "c8g.8xlarge": "Graviton4",
             "c7i.8xlarge": "Sapphire Rapids", "m7a.8xlarge": "AMD Zen 4", "r8g.8xlarge": "Graviton4",
             "m7i.8xlarge": "Sapphire Rapids"}
