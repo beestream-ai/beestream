@@ -1,8 +1,15 @@
-| Engine | Workload | GPU (instance) | GPU | Engine on the same host | Xeon 6 `m8id.8xlarge` | Faster vs Xeon 6 | Cheaper per run vs Xeon 6 |
-|---|---|---|---|---|---|---|---|
-| iceberg | tpcds-sf100-store_sales-ss_dv-sorted-compaction | L40S (`g6e.4xlarge`) | 27.591 s | 180.33 s (6.54x) | 81.537 s | **2.96x** | **2.06x** (2.443 vs 5.024 cents) |
-| iceberg | tpcds-sf100-store_sales-ss_eq-eq-delete-removal | L40S (`g6e.4xlarge`) | 0.477 s | 155.949 s (326.94x) | 76.538 s | **160.46x** | **111.67x** (0.042 vs 4.716 cents) |
-| iceberg | tpcds-sf100-store_sales-ss_eq-sorted-compaction | L40S (`g6e.4xlarge`) | 27.038 s | 179.691 s (6.65x) | 82.562 s | **3.05x** | **2.13x** (2.394 vs 5.087 cents) |
-| iceberg | tpcds-sf100-store_sales-ss_pos-sorted-compaction | L40S (`g6e.4xlarge`) | 25.952 s | 169.779 s (6.54x) | 77.421 s | **2.98x** | **2.08x** (2.297 vs 4.77 cents) |
+| Engine | Workload | GPU (instance) | GPU time | CPU baseline (instance) | CPU time | Faster | Cost per run, GPU vs CPU | Cost reduction |
+|---|---|---|---|---|---|---|---|---|
+| iceberg | tpcds-sf100-store_sales-ss_dv-sorted-compaction | L40S (`g6e.4xlarge`) | 27.591 s | Xeon 6 (`m8id.8xlarge`) | 81.537 s | **2.96x** | 2.44 ¢ vs 5.02 ¢ | **51%** |
+| iceberg | tpcds-sf100-store_sales-ss_eq-eq-delete-removal | L40S (`g6e.4xlarge`) | 0.477 s | Xeon 6 (`m8id.8xlarge`) | 76.538 s | **160.46x** | 0.04 ¢ vs 4.72 ¢ | **99%** |
+| iceberg | tpcds-sf100-store_sales-ss_eq-sorted-compaction | L40S (`g6e.4xlarge`) | 27.038 s | Xeon 6 (`m8id.8xlarge`) | 82.562 s | **3.05x** | 2.39 ¢ vs 5.09 ¢ | **53%** |
+| iceberg | tpcds-sf100-store_sales-ss_pos-sorted-compaction | L40S (`g6e.4xlarge`) | 25.952 s | Xeon 6 (`m8id.8xlarge`) | 77.421 s | **2.98x** | 2.30 ¢ vs 4.77 ¢ | **52%** |
+| jvector | graph-build-ada002-1m-1536d | L40S (`g6e.4xlarge`) | 13.5 s | AMD Zen 4 (`c7a.8xlarge`) | 70.6 s | **5.23x** | 1.20 ¢ vs 3.45 ¢ | **65%** |
+| jvector | graph-build-bigann-1b-128d-50shards | L40S (`g6e.4xlarge`) | 12875.0 s | Graviton4 (`c8g.8xlarge`) | 35208.0 s | **2.73x** | $11.40 vs $13.32 | **14%** |
+| jvector | graph-build-cohere-10m-1024d | L40S (`g6e.8xlarge`) | 151.0 s | AMD Zen 4 (`m7a.8xlarge`) | 530.2 s | **3.51x** | 20.15 ¢ vs 29.03 ¢ | **31%** |
+| jvector | graph-build-cohere-1m-1024d | L40S (`g6e.4xlarge`) | 11.4 s | AMD Zen 4 (`c7a.8xlarge`) | 49.5 s | **4.34x** | 1.01 ¢ vs 2.42 ¢ | **58%** |
+| jvector | graph-build-deep-1b-96d-50shards | L40S (`g6e.4xlarge`) | 7676.0 s | Graviton4 (`c8g.8xlarge`) | 31392.0 s | **4.09x** | $6.80 vs $11.88 | **43%** |
+| jvector | graph-build-sift-1m-128d | L40S (`g6e.4xlarge`) | 8.6 s | Graviton4 (`c8g.8xlarge`) | 17.3 s | **2.01x** | 0.76 ¢ vs 0.66 ¢ | **-16%** |
+| jvector | graph-build-text2image-1b-200d-50shards | L40S (`g6e.8xlarge`) | 10915.0 s | Graviton4 (`c8g.8xlarge`) | 32184.0 s | **2.95x** | $14.57 vs $12.18 | **-20%** |
 
-All answers equal to the engine's own.
+Cost per run = on-demand price x time. A negative cost reduction means the GPU instance cost more for that run. All answers equal to the engine's own.

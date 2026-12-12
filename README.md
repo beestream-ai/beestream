@@ -36,8 +36,10 @@ behind the [results](RESULTS.md); on AWS it is one command per instance ([bench/
 
 ## On AWS: faster, and cheaper per run
 
-One GPU instance against the same engine on a CPU instance of similar price, AWS on-demand prices
-(eu-north-1, December 2026). Same data, same answers; the CPU instance is the cheaper one per hour.
+One GPU instance against the same engine on a CPU instance (a 32-vCPU Xeon 6 of similar price; for JVector the
+fastest of AMD Zen 4, Graviton4 and Sapphire Rapids running JVector main), AWS on-demand prices (eu-north-1,
+December 2026). Same data, same answers. Cost per run is price times time, so the GPU instance, dearer per hour,
+is cheaper per run whenever it is fast enough; where it is not, the table says so.
 
 <picture>
   <source srcset="docs/img/aws-speedup-dark.svg" media="(prefers-color-scheme: dark)">

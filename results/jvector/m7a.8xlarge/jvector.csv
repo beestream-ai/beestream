@@ -1,0 +1,2 @@
+engine,workload,arm,run,seconds,answer,gpu,instance,date
+jvector,graph-build-cohere-10m-1024d,cpu-jvector-main,1,530.2,same-recall,none,m7a.8xlarge,2026-12-01

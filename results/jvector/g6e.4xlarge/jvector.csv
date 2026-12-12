@@ -1,0 +1,6 @@
+engine,workload,arm,run,seconds,answer,gpu,instance,date
+jvector,graph-build-cohere-1m-1024d,gpu-cuvs-tornadovm,1,11.4,same-recall,NVIDIA L40S,g6e.4xlarge,2026-12-01
+jvector,graph-build-ada002-1m-1536d,gpu-cuvs-tornadovm,1,13.5,same-recall,NVIDIA L40S,g6e.4xlarge,2026-12-01
+jvector,graph-build-sift-1m-128d,gpu-cuvs-tornadovm,1,8.6,same-recall,NVIDIA L40S,g6e.4xlarge,2026-12-01
+jvector,graph-build-deep-1b-96d-50shards,gpu-cuvs-tornadovm,1,7676.0,same-recall,NVIDIA L40S,g6e.4xlarge,2026-12-01
+jvector,graph-build-bigann-1b-128d-50shards,gpu-cuvs-tornadovm,1,12875.0,same-recall,NVIDIA L40S,g6e.4xlarge,2026-12-01

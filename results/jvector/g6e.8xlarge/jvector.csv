@@ -1,0 +1,3 @@
+engine,workload,arm,run,seconds,answer,gpu,instance,date
+jvector,graph-build-cohere-10m-1024d,gpu-cuvs-tornadovm,1,151.0,same-recall,NVIDIA L40S,g6e.8xlarge,2026-12-01
+jvector,graph-build-text2image-1b-200d-50shards,gpu-cuvs-tornadovm,1,10915.0,same-recall,NVIDIA L40S,g6e.8xlarge,2026-12-01

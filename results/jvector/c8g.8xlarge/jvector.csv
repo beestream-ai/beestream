@@ -1,0 +1,5 @@
+engine,workload,arm,run,seconds,answer,gpu,instance,date
+jvector,graph-build-sift-1m-128d,cpu-jvector-main,1,17.3,same-recall,none,c8g.8xlarge,2026-12-01
+jvector,graph-build-deep-1b-96d-50shards,cpu-jvector-main,1,31392.0,same-recall,none,c8g.8xlarge,2026-12-01
+jvector,graph-build-bigann-1b-128d-50shards,cpu-jvector-main,1,35208.0,same-recall,none,c8g.8xlarge,2026-12-01
+jvector,graph-build-text2image-1b-200d-50shards,cpu-jvector-main,1,32184.0,same-recall,none,c8g.8xlarge,2026-12-01
