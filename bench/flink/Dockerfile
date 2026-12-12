@@ -18,7 +18,7 @@ RUN git clone -q https://github.com/beestream-ai/flink-jitsql $JITSQL_ROOT && cd
     && sed -i 's|\.setString("table.exec.accelerator.enabled", Boolean.toString(accelerate));|.setString("table.exec.accelerator.enabled", Boolean.toString(accelerate)); tableEnv.getConfig().getConfiguration().setString("table.exec.accelerator.approximate-projections", System.getProperty("approximate.projections", "false"));|' \
          flink-jitsql-bench/src/main/java/ai/beestream/flink/jitsql/bench/HaversineSQLExample.java \
     && grep -q 'approximate.projections' flink-jitsql-bench/src/main/java/ai/beestream/flink/jitsql/bench/HaversineSQLExample.java \
-    && mvn -q -B install -DskipTests -Dtornado.version=8.2.0-jdk21 -Dtornadovm.version=8.2.0-jdk21 \
+    && mvn -q -B install -DskipTests -Dspotless.check.skip=true -Dtornado.version=8.2.0-jdk21 -Dtornadovm.version=8.2.0-jdk21 \
     && mvn -q -B -pl flink-jitsql-bench dependency:build-classpath \
          -Dmdep.outputFile=$JITSQL_ROOT/flink-jitsql-bench/target/.runtime-classpath -Dmdep.includeScope=runtime
 COPY run.sh /opt/beestream/run.sh
