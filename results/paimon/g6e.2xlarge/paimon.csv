@@ -1,10 +1,10 @@
 engine,workload,arm,run,seconds,answer,gpu,instance,date
-paimon,pk-compaction-50000000x4,cpu:1,1,84.490,6f92096044e5d274,"NVIDIA L40S, 46068 MiB, 620.70.10",g6e.2xlarge,2026-12-12T20:34:13Z
-paimon,pk-compaction-50000000x4,cpu:8,1,22.662,6f92096044e5d274,"NVIDIA L40S, 46068 MiB, 620.70.10",g6e.2xlarge,2026-12-12T20:34:13Z
-paimon,pk-compaction-50000000x4,gpu:1,1,6.383,6f92096044e5d274,"NVIDIA L40S, 46068 MiB, 620.70.10",g6e.2xlarge,2026-12-12T20:34:13Z
-paimon,pk-compaction-50000000x4,cpu:1,2,85.561,6f92096044e5d274,"NVIDIA L40S, 46068 MiB, 620.70.10",g6e.2xlarge,2026-12-12T20:37:12Z
-paimon,pk-compaction-50000000x4,cpu:8,2,21.618,6f92096044e5d274,"NVIDIA L40S, 46068 MiB, 620.70.10",g6e.2xlarge,2026-12-12T20:37:12Z
-paimon,pk-compaction-50000000x4,gpu:1,2,6.374,6f92096044e5d274,"NVIDIA L40S, 46068 MiB, 620.70.10",g6e.2xlarge,2026-12-12T20:37:12Z
-paimon,pk-compaction-50000000x4,cpu:1,3,85.471,6f92096044e5d274,"NVIDIA L40S, 46068 MiB, 620.70.10",g6e.2xlarge,2026-12-12T20:40:12Z
-paimon,pk-compaction-50000000x4,cpu:8,3,21.657,6f92096044e5d274,"NVIDIA L40S, 46068 MiB, 620.70.10",g6e.2xlarge,2026-12-12T20:40:12Z
-paimon,pk-compaction-50000000x4,gpu:1,3,6.390,6f92096044e5d274,"NVIDIA L40S, 46068 MiB, 620.70.10",g6e.2xlarge,2026-12-12T20:40:12Z
+paimon,tpch-sf10-lineitem-rf4-compaction,cpu:1,1,151.225,bc72537bfd924e37,"NVIDIA L40S, 46068 MiB, 620.70.10",g6e.2xlarge,2026-12-13T10:31:29Z
+paimon,tpch-sf10-lineitem-rf4-compaction,cpu:8,1,36.339,bc72537bfd924e37,"NVIDIA L40S, 46068 MiB, 620.70.10",g6e.2xlarge,2026-12-13T10:31:29Z
+paimon,tpch-sf10-lineitem-rf4-compaction,gpu:1,1,9.603,bc72537bfd924e37,"NVIDIA L40S, 46068 MiB, 620.70.10",g6e.2xlarge,2026-12-13T10:31:29Z
+paimon,tpch-sf10-lineitem-rf4-compaction,cpu:1,2,148.650,bc72537bfd924e37,"NVIDIA L40S, 46068 MiB, 620.70.10",g6e.2xlarge,2026-12-13T10:37:03Z
+paimon,tpch-sf10-lineitem-rf4-compaction,cpu:8,2,35.270,bc72537bfd924e37,"NVIDIA L40S, 46068 MiB, 620.70.10",g6e.2xlarge,2026-12-13T10:37:03Z
+paimon,tpch-sf10-lineitem-rf4-compaction,gpu:1,2,9.740,bc72537bfd924e37,"NVIDIA L40S, 46068 MiB, 620.70.10",g6e.2xlarge,2026-12-13T10:37:04Z
+paimon,tpch-sf10-lineitem-rf4-compaction,cpu:1,3,151.899,bc72537bfd924e37,"NVIDIA L40S, 46068 MiB, 620.70.10",g6e.2xlarge,2026-12-13T10:42:41Z
+paimon,tpch-sf10-lineitem-rf4-compaction,cpu:8,3,34.664,bc72537bfd924e37,"NVIDIA L40S, 46068 MiB, 620.70.10",g6e.2xlarge,2026-12-13T10:42:41Z
+paimon,tpch-sf10-lineitem-rf4-compaction,gpu:1,3,9.620,bc72537bfd924e37,"NVIDIA L40S, 46068 MiB, 620.70.10",g6e.2xlarge,2026-12-13T10:42:41Z
