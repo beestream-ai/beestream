@@ -2,7 +2,7 @@
 
 The fastest way to see each one is its image (`docker run --rm --gpus all ghcr.io/beestream-ai/beestream-demo:<engine>
 demo`, see the [README](README.md)). This page shows what the integration looks like in your own code: in every case
-the engine's API stays the same.
+the engine's API stays the same. To install and run it in your own deployment, see [use/](use/README.md).
 
 ## Apache Iceberg: compaction and CDC deletes, from Java or the CLI
 

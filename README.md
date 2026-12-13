@@ -80,6 +80,11 @@ sends the UDF back to the CPU), Flink 5.4x, Paimon 3.1x over 8 writers. The L4 r
 Every run, per engine and instance: [RESULTS.md](RESULTS.md) and [results/](results/). Run it yourself, one
 command per instance: [bench/AWS.md](bench/AWS.md).
 
+## Use it in your own application
+
+[use/](use/README.md) has one page per engine: install, the one setting or line that turns it on, how to check it
+really runs on the GPU, what stays on the CPU, and how to size it, all as run on AWS.
+
 ## The projects
 
 | Engine | What runs on the GPU | Plugs in through | Upstream | Repository |
