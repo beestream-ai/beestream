@@ -5,11 +5,12 @@
   </picture>
 </p>
 
-<h3 align="center">Your data platform already has the GPU. Now its Java jobs can use it.</h3>
+<h3 align="center">GPU table maintenance for Apache Iceberg and Apache Paimon: the engine's exact answer, or the engine does it.</h3>
 
 <p align="center">
-GPU acceleration for the JVM data stack (Apache Spark, Apache Flink, Trino, Apache Iceberg, Apache Paimon and
-Apache Fluss), each through the engine's own extension point, with the same answers or a hand-back to the engine.
+Compaction, CDC delete conversion and primary-key merges on an NVIDIA GPU, plugged in through each engine's own
+extension point. The same layer also runs Spark UDFs that RAPIDS sends back to the CPU, Flink SQL operators, Trino
+queries over Iceberg and Fluss tiering writes. Anything it cannot do exactly goes back to the engine, with the reason.
 </p>
 
 <picture>
@@ -17,73 +18,66 @@ Apache Fluss), each through the engine's own extension point, with the same answ
   <img src="docs/img/overview.svg" alt="Six engines (Spark, Flink, Trino, Iceberg, Paimon, Fluss), each with the extension point it plugs into and its upstream status, above one GPU layer (TornadoVM-compiled Java, cuDF and cuVS kernels, a CPU twin, and the rule: exact or hand back), above an NVIDIA GPU">
 </picture>
 
-## Try it in one command
+## Table maintenance on AWS
 
-Any Linux machine with an NVIDIA GPU (Ampere or newer, driver 580+, Docker with the NVIDIA Container Toolkit).
-Each image (until the prebuilt images are published, build them first: `docker build` as in [RESULTS.md](RESULTS.md#rerun-any-of-it)) builds the project at a pinned commit, generates its own data, runs the work on the GPU and on the
-engine's own CPU path, and checks that the answers are the same:
+One GPU instance against the same engine on a 32-vCPU Xeon 6, same data, every answer checked equal, AWS on-demand
+prices (December 2026). Cost per run is price times time: the GPU instance costs more per hour, so it is cheaper per
+run only when it is fast enough, and the table shows both prices.
 
-```bash
-docker run --rm --gpus all ghcr.io/beestream-ai/beestream-demo:iceberg demo   # compaction + CDC deletes, Iceberg tables
-docker run --rm --gpus all ghcr.io/beestream-ai/beestream-demo:paimon  demo   # primary-key compaction
-docker run --rm --gpus all ghcr.io/beestream-ai/beestream-demo:spark   demo   # a UDF RAPIDS declines, on the GPU
-docker run --rm --gpus all ghcr.io/beestream-ai/beestream-demo:flink   demo   # Flink SQL operators on the GPU
-docker run --rm --gpus all ghcr.io/beestream-ai/beestream-demo:trino   demo   # TPC-H through Trino's Iceberg connector
-```
+| Maintenance | GPU (instance, $/h) | GPU time | Xeon 6 `m8id.8xlarge` ($2.22/h) | Faster | Cost per run |
+|---|---|---|---|---|---|
+| Iceberg sorted compaction, TPC-DS SF100 `store_sales` (282M rows), 3 delete layouts | L40S `g6e.4xlarge` ($3.19) | 26-28 s | 77-83 s (Spark 3.5) | **3.0x** | **51-53% lower** |
+| Paimon primary-key compaction, 50M keys x 4 rounds | L4 `g6.2xlarge` ($0.98) | 7.05 s | 7.30 s (16 writers) | 1.0x | 57% lower |
+| Paimon, same | L40S `g6e.2xlarge` ($2.24) | 6.39 s | 7.30 s | 1.1x | 11% lower |
 
-Each prints its timings and ends with `same answers: yes`. `bench` instead of `demo` runs the full workload
-behind the [results](RESULTS.md); on AWS it is one command per instance ([bench/AWS.md](bench/AWS.md)).
+The Paimon rows are honest about where the saving comes from: one GPU writer on an 8-vCPU host matches 16 CPU
+writers on 32 vCPUs, so the saving is the smaller, cheaper host; on the same host the GPU is 3.1x faster than
+Paimon's 8 writers. **What an operation avoids** is a different kind of number: turning Iceberg CDC equality deletes
+into deletion vectors took 0.48 s against 76.5 s for Spark's rewrite (160x, 99% lower cost), because it writes a
+delete vector instead of rewriting the data, not because the GPU is 160x faster.
 
-## On AWS: faster, and cheaper per run
+## The same layer, applied elsewhere
 
-One GPU instance against the same engine on a CPU instance (a 32-vCPU Xeon 6 of similar price; for JVector the
-fastest of AMD Zen 4, Graviton4 and Sapphire Rapids running JVector main), AWS on-demand prices (eu-north-1,
-December 2026). Same data, same answers. Cost per run is price times time, so the GPU instance, dearer per hour,
-is cheaper per run whenever it is fast enough; where it is not, the table says so.
-
-| Engine | Workload | GPU instance | GPU | Xeon 6 `m8id.8xlarge` | Faster | Cost per run |
+| Engine | Workload | GPU (instance, $/h) | GPU time | Xeon 6 ($2.22/h) | Faster | Cost per run |
 |---|---|---|---|---|---|---|
-| Iceberg | TPC-DS SF100 `store_sales` (282M rows), sorted compaction | L40S `g6e.4xlarge` | 26-28 s | 77-83 s | **3.0x** | **51-53% lower** |
-| Iceberg | same table, CDC equality deletes to deletion vectors | L40S `g6e.4xlarge` | 0.48 s | 76.5 s | **160x** | **99% lower** |
-| Spark | 10M MovieLens pairs, a UDF RAPIDS cannot compile | L4 `g6.2xlarge` | 43.1 s | 129.1 s | **3.0x** | **85% lower** |
-| Trino | TPC-H SF10 over Iceberg, q1 q3 q6 q12 q14 | L4 `g6.2xlarge` | 0.05-0.17 s | 0.21-0.76 s | **3.8-6.6x** | **88-93% lower** |
-| Flink | SQL, nearest of 20 depots over 20M points | L4 `g6.2xlarge` | 16.0 s | 30.2 s | **1.9x** | **77% lower** |
-| Paimon | primary-key compaction, 50M keys x 4 rounds | L4 `g6.2xlarge` | 7.05 s | 7.30 s | 1.0x | **57% lower** |
-| JVector | vector index builds, 1M to 1B vectors | L40S `g6e.4xlarge` / `.8xlarge` | | fastest CPU | **2.0-5.2x** | **14-65% lower** on 5 of 7; 16-20% higher on 2 |
+| Spark | 10M MovieLens pairs through a UDF the RAPIDS Accelerator cannot compile | L4 `g6.2xlarge` ($0.98) | 43.1 s | 129.1 s | **3.0x** | **85% lower** |
+| Flink | SQL, nearest of 20 depots over 20M points (whole job) | L4 `g6.2xlarge` ($0.98) | 16.0 s | 30.2 s | **1.9x** | **77% lower** |
+| Trino | TPC-H SF10 over Iceberg, q1 q3 q6 q12 q14 (warm, best of 3) | L4 `g6.2xlarge` ($0.98) | 0.05-0.17 s | 0.21-0.76 s | **3.8-6.6x** | **88-93% lower** |
+| Trino | TPC-H SF30, q1 q6 q12 q14 | L40S `g6e.2xlarge` ($2.24) | 0.06-0.18 s | 0.27-0.85 s | **3.5-8.3x** | **71-88% lower** |
+| Trino | TPC-H SF30, q3 (a join) | L40S `g6e.2xlarge` ($2.24) | 3.86 s | 1.17 s | 0.3x | 3.4x higher |
 
-An A10G (`g5.2xlarge`, $1.21/h) gives the same picture a little slower and dearer than the L4: Spark 2.5x and 78%
-lower cost per run, Trino 3.1-5.9x and 82-91%, Flink 1.6x and 65%, Paimon 0.9x and 39% (every answer equal; all
-rows in [results/summary.md](results/summary.md)).
-
-On the L4 host itself, against the engine's own CPU path on its 8 vCPUs: Spark 3.7x (and 6.6x over RAPIDS, which
-sends the UDF back to the CPU), Flink 5.4x, Paimon 3.1x over 8 writers. The L4 rows ran in us-east-1, priced there
-($0.98/h), because eu-north-1 had no GPU capacity that day; the other rows are eu-north-1.
-
-<picture>
-  <source srcset="docs/img/aws-speedup-dark.svg" media="(prefers-color-scheme: dark)">
-  <img src="docs/img/aws-speedup.svg" alt="Speed-up of one GPU instance over the engine on a Xeon 6 m8id.8xlarge, per engine and workload">
-</picture>
+Across these rows the GPU was 0.3-8.3x as fast and, except for q3 at SF30, 51-93% cheaper per run. The A10G
+(`g5.*`) and L40S rows for every engine, and the engine's own path on the GPU host: [results/summary.md](results/summary.md).
+The L4 and `g6e.2xlarge` rows ran in us-east-1 and are priced there; the others in eu-north-1. Rules: GPU time is the
+slowest of three warm runs, CPU time the fastest. Every run is in [results/](results/), and can be rerun with one
+command per instance ([RESULTS.md](RESULTS.md#rerun-any-of-it)).
 
 <picture>
   <source srcset="docs/img/aws-cost-dark.svg" media="(prefers-color-scheme: dark)">
-  <img src="docs/img/aws-cost.svg" alt="Percent lower cost per run on the GPU instance than on the CPU instance, at on-demand prices">
+  <img src="docs/img/aws-cost.svg" alt="Percent lower cost per run on the GPU instance than on the CPU instance, at on-demand prices, per engine">
 </picture>
 
-| Instance | What | $/h |
-|---|---|---|
-| `g6e.4xlarge` | 1x NVIDIA L40S 48 GB, 16 vCPUs | 3.19 |
-| `g5.4xlarge` | 1x NVIDIA A10G 24 GB, 16 vCPUs | 1.72 |
-| `g6.4xlarge` | 1x NVIDIA L4 24 GB, 16 vCPUs | 1.40 |
-| `g6.2xlarge` | 1x NVIDIA L4 24 GB, 8 vCPUs, 32 GB (us-east-1) | 0.98 |
-| `m8id.8xlarge` | Intel Xeon 6, 32 vCPUs (the CPU baseline) | 2.22 |
+## Try it
 
-Every run, per engine and instance: [RESULTS.md](RESULTS.md) and [results/](results/). Run it yourself, one
-command per instance: [bench/AWS.md](bench/AWS.md).
+Any Linux machine with an NVIDIA GPU (Ampere or newer, driver 580+, Docker with the NVIDIA Container Toolkit).
+Each image builds the project at a pinned commit, generates its own data, runs the work on the GPU and on the
+engine's own CPU path, and checks that the answers are the same. The prebuilt images are not published yet, so build
+them first (about 15 minutes for the base, a few for each engine):
+
+```bash
+git clone https://github.com/beestream-ai/beestream && cd beestream
+docker build -t ghcr.io/beestream-ai/beestream-demo:base bench/base
+docker build -t ghcr.io/beestream-ai/beestream-demo:iceberg bench/iceberg     # or paimon, spark, flink, trino
+docker run --rm --gpus all ghcr.io/beestream-ai/beestream-demo:iceberg demo   # compaction + CDC deletes
+```
+
+Each ends with `same answers: yes`. `bench` instead of `demo` runs the full workload behind the numbers above.
 
 ## Use it in your own application
 
 [use/](use/README.md) has one page per engine: install, the one setting or line that turns it on, how to check it
-really runs on the GPU, what stays on the CPU, and how to size it, all as run on AWS.
+really runs on the GPU, what stays on the CPU, and how to size it, all as run on AWS. How it compares with RAPIDS,
+Gluten, Comet, Sirius and Starburst Torin, and exactly what each engine supports: [COMPARE.md](COMPARE.md).
 
 ## The projects
 
@@ -121,8 +115,9 @@ Apache Fluss are trademarks of the Apache Software Foundation; Trino is a tradem
 Foundation; NVIDIA, CUDA and RAPIDS are trademarks of NVIDIA. This repository is not endorsed by them.
 
 Built on [TornadoVM](https://github.com/beehive-lab/TornadoVM) and NVIDIA RAPIDS
-([cuDF](https://github.com/rapidsai/cudf), [cuVS](https://github.com/rapidsai/cuvs)). Related:
+([cuDF](https://github.com/NVIDIA/cudf), [cuVS](https://github.com/rapidsai/cuvs)). Related:
 [Xolve](https://github.com/paulk-asert/xolve), a JVM-native composable execution engine that runs on TornadoVM,
-and [jitJVector](https://github.com/beestream-ai/jitJVector), GPU-built JVector indexes. [beestream.ai](https://beestream.ai)
+and [jitJVector](https://github.com/beestream-ai/jitJVector), GPU-built JVector vector indexes (2.0-5.2x faster builds on AWS,
+measured in its own repository). [beestream.ai](https://beestream.ai)
 
 Apache-2.0.
