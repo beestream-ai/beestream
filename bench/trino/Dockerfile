@@ -2,7 +2,9 @@
 #   docker run --rm --gpus all ghcr.io/beestream-ai/beestream-demo:trino demo
 ARG BASE=ghcr.io/beestream-ai/beestream-demo:base
 FROM ${BASE}
-ARG JITTRINO_COMMIT=731720a23196
+# fix/aggregation-group-limit (beestream-ai/jitTrino#2) until it merges: aggregations with more groups than the
+# device holds stay with Trino instead of failing (TPC-H q04, q15, q17, q18, q20, q22)
+ARG JITTRINO_COMMIT=32da4978b741
 ENV JAVA_HOME=/opt/jdk-25 TORNADOVM_HOME=/opt/tornadovm-jdk22plus TORNADO_SDK=/opt/tornadovm-jdk22plus \
     JITTRINO=/opt/jittrino
 RUN git clone -q https://github.com/beestream-ai/jitTrino $JITTRINO && cd $JITTRINO && git checkout -q ${JITTRINO_COMMIT} \
