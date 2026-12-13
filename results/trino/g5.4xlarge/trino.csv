@@ -1,0 +1,21 @@
+engine,workload,arm,run,seconds,answer,gpu,instance,date
+trino,tpch-sf10-q1,iceberg-best-of-3,1,0.842,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.4xlarge,2026-12-13T00:25:25Z
+trino,tpch-sf10-q1,jit-best-of-3,1,0.109,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.4xlarge,2026-12-13T00:25:25Z
+trino,tpch-sf10-q3,iceberg-best-of-3,1,1.142,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.4xlarge,2026-12-13T00:25:25Z
+trino,tpch-sf10-q3,jit-best-of-3,1,0.174,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.4xlarge,2026-12-13T00:25:25Z
+trino,tpch-sf10-q6,iceberg-best-of-3,1,0.348,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.4xlarge,2026-12-13T00:25:26Z
+trino,tpch-sf10-q6,jit-best-of-3,1,0.055,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.4xlarge,2026-12-13T00:25:26Z
+trino,tpch-sf10-q12,iceberg-best-of-3,1,0.670,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.4xlarge,2026-12-13T00:25:26Z
+trino,tpch-sf10-q12,jit-best-of-3,1,0.135,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.4xlarge,2026-12-13T00:25:26Z
+trino,tpch-sf10-q14,iceberg-best-of-3,1,0.777,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.4xlarge,2026-12-13T00:25:26Z
+trino,tpch-sf10-q14,jit-best-of-3,1,0.084,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.4xlarge,2026-12-13T00:25:26Z
+trino,tpch-sf30-q1,iceberg-best-of-3,1,1.995,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.4xlarge,2026-12-13T00:29:45Z
+trino,tpch-sf30-q1,jit-best-of-3,1,0.138,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.4xlarge,2026-12-13T00:29:45Z
+trino,tpch-sf30-q3,iceberg-best-of-3,1,2.897,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.4xlarge,2026-12-13T00:29:45Z
+trino,tpch-sf30-q3,jit-best-of-3,1,2.980,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.4xlarge,2026-12-13T00:29:45Z
+trino,tpch-sf30-q6,iceberg-best-of-3,1,0.761,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.4xlarge,2026-12-13T00:29:46Z
+trino,tpch-sf30-q6,jit-best-of-3,1,0.077,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.4xlarge,2026-12-13T00:29:46Z
+trino,tpch-sf30-q12,iceberg-best-of-3,1,1.306,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.4xlarge,2026-12-13T00:29:46Z
+trino,tpch-sf30-q12,jit-best-of-3,1,2.136,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.4xlarge,2026-12-13T00:29:46Z
+trino,tpch-sf30-q14,iceberg-best-of-3,1,1.669,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.4xlarge,2026-12-13T00:29:46Z
+trino,tpch-sf30-q14,jit-best-of-3,1,0.117,same,"NVIDIA A10G, 23028 MiB, 620.70.10",g5.4xlarge,2026-12-13T00:29:46Z
