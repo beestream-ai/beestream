@@ -47,25 +47,27 @@ q() { "$JAVA_HOME/bin/java" -cp "$E/trino-jdbc-484.jar" "$JITTRINO/bench/Q.java"
 TABLES="lineitem orders customer part partsupp supplier nation region"
 QN=(); for i in $(seq -w 1 22); do QN+=("q$i"); done
 for sf in $SCALES; do
-  schema=tpchstd_sf$sf
-  say "TPC-H SF$sf into Iceberg ($schema, standard column names)"
-  q "CREATE SCHEMA IF NOT EXISTS iceberg.$schema" >/dev/null
+  # The queries name the tables unqualified, in the schema the comparison connects to (tpch): each scale's tables
+  # replace the previous scale's there, so the SQL runs exactly as Trino's product tests have it.
+  say "TPC-H SF$sf into Iceberg (iceberg.tpch, standard column names)"
+  q "CREATE SCHEMA IF NOT EXISTS iceberg.tpch" >/dev/null
   for t in $TABLES; do
-    q "CREATE TABLE IF NOT EXISTS iceberg.$schema.$t AS SELECT * FROM tpchstd.sf$sf.$t" >/dev/null
+    q "DROP TABLE IF EXISTS iceberg.tpch.$t" >/dev/null
+    q "CREATE TABLE iceberg.tpch.$t AS SELECT * FROM tpchstd.sf$sf.$t" >/dev/null
   done
-  # one query per line, table names qualified with the scale's schema
+  # one query per line
   Qs=$(mktemp)
   for n in "${QN[@]}"; do
-    grep -v '^\s*--' "/opt/beestream/tpch/$n.sql" | tr '\n' ' ' | sed -E 's/;\s*$//; s/\s+/ /g' \
-      | sed -E "s/\b(lineitem|orders|customer|partsupp|part|supplier|nation|region)\b/$schema.\1/g" >> "$Qs"
+    grep -v '^\s*--' "/opt/beestream/tpch/$n.sql" | tr '\n' ' ' | sed -E 's/;\s*$//; s/\s+/ /g' >> "$Qs"
     echo >> "$Qs"
   done
   if [ "$CPU_ONLY" = 1 ]; then
     total=0; n=0
     while IFS= read -r sql; do
-      best=$("$JAVA_HOME/bin/java" -Drepeat=$((REPEAT + 1)) -Durl="jdbc:trino://127.0.0.1:8085/iceberg/tpch?user=bench" \
-               -cp "$E/trino-jdbc-484.jar" "$JITTRINO/bench/Q.java" "$sql" 2>&1 | grep -E '^[0-9.]+ s, ' | tail -n +2 | awk '{print $1}' | sort -g | head -1)
-      [ -n "$best" ] || { say "${QN[$n]} failed on the Iceberg connector"; exit 1; }
+      out=$("$JAVA_HOME/bin/java" -Drepeat=$((REPEAT + 1)) -Durl="jdbc:trino://127.0.0.1:8085/iceberg/tpch?user=bench" \
+               -cp "$E/trino-jdbc-484.jar" "$JITTRINO/bench/Q.java" "$sql" 2>&1 || true)
+      best=$(grep -E '^[0-9.]+ s, ' <<< "$out" | tail -n +2 | awk '{print $1}' | sort -g | head -1 || true)
+      [ -n "$best" ] || { say "${QN[$n]} failed on the Iceberg connector"; grep -m3 -iE "exception|error" <<< "$out" | cut -c1-300; exit 1; }
       record trino "tpch-sf$sf-${QN[$n]}" iceberg-best-of-$REPEAT 1 "$best" cpu-only
       total=$(awk -v a="$total" -v b="$best" 'BEGIN{printf "%.3f", a + b}')
       printf '  %-4s iceberg %s s\n' "${QN[$n]}" "$best"; n=$((n + 1))
