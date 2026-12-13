@@ -1,14 +1,17 @@
 #!/usr/bin/env bash
-# jitPaimon in one command: generate a primary-key table with overlapping sorted runs, compact every bucket with
-# Paimon's own rewriter (1 and N writers) and with jitPaimon on the GPU, and check the tables are identical.
-#   demo    2M keys, 3 rounds, 8 buckets (a few minutes)
-#   bench   50M keys, 4 rounds, 32 buckets: 93M records in 800 files (the README's workload), 3 runs per arm
+# jitPaimon in one command, on TPC-H: lineitem as a Paimon primary-key table (l_orderkey, l_linenumber), loaded by
+# Trino's port of dbgen and kept current by TPC-H's refresh functions (RF1 inserts the line items of SF x 1,500 new
+# orders, RF2 deletes those of SF x 1,500 existing ones, each round committed on its own). Then a full compaction of
+# every bucket with Paimon's own rewriter (1 and N writers) and with jitPaimon on the GPU, and the three tables
+# compared by row count and digest.
+#   demo    SF 1 (6M line items), 4 refresh rounds, 8 buckets, 1 run
+#   bench   SF 10 (60M line items), 4 refresh rounds, 32 buckets, 1 warm-up + 3 runs per arm
 set -euo pipefail
 source /opt/beestream/common.sh
 MODE=${1:-demo}
 case "$MODE" in
-  demo)  ROWS=2000000;  ROUNDS=3; BUCKETS=8;  RUNS=1 ;;
-  bench) ROWS=50000000; ROUNDS=4; BUCKETS=32; RUNS=3 ;;
+  demo)  SF=1;  ROUNDS=4; BUCKETS=8;  RUNS=1 ;;
+  bench) SF=${SF:-10}; ROUNDS=4; BUCKETS=32; RUNS=3 ;;
   shell) exec bash ;;
   *) echo "usage: $0 demo|bench|shell"; usage_common; exit 1 ;;
 esac
@@ -18,8 +21,10 @@ export HEAP=${HEAP:-24g} DEVICE_MEMORY=${DEVICE_MEMORY:-16GB}
 CPU_WRITERS=${CPU_WRITERS:-$(( $(nproc) < 16 ? $(nproc) : 16 ))}
 cd /opt/jitpaimon
 W=${WORK:-/work}/paimon-$MODE; rm -rf "$W"; mkdir -p "$W"
-say "generating $ROWS keys x $ROUNDS rounds in $BUCKETS buckets"
-scripts/bench.sh generate --warehouse "$W/base" --rows "$ROWS" --rounds "$ROUNDS" --buckets "$BUCKETS" | tail -2
+say "TPC-H lineitem at SF $SF, $ROUNDS refresh rounds, $BUCKETS buckets"
+MAIN=ai.beestream.jitpaimon.bench.TpchBench scripts/bench.sh generate --warehouse "$W/base" --sf "$SF" --rounds "$ROUNDS" \
+  --buckets "$BUCKETS" | grep -E '^(base|refresh)'
+export TABLE=tpch.lineitem
 ARMS="cpu:1 cpu:$CPU_WRITERS gpu:1"
 [ "$CPU_ONLY" = 1 ] && ARMS="cpu:1 cpu:$CPU_WRITERS"
 for run in $(seq 0 "$RUNS"); do                     # run 0 is the warm-up, not recorded
@@ -31,7 +36,7 @@ for run in $(seq 0 "$RUNS"); do                     # run 0 is the warm-up, not 
       compact*) arm=$(sed -E 's/compact engine=([a-z]+) writers=([0-9]+).*/\1:\2/' <<< "$line")
                 secs=$(sed -E 's/.*: ([0-9.]+) s.*/\1/' <<< "$line") ;;
       checksum*) digest=$(sed -E 's/.*digest=([0-9a-f]+).*/\1/' <<< "$line")
-                 record paimon "pk-compaction-${ROWS}x${ROUNDS}" "$arm" "$run" "$secs" "$digest"
+                 record paimon "tpch-sf${SF}-lineitem-rf${ROUNDS}-compaction" "$arm" "$run" "$secs" "$digest"
                  printf '  %-8s %8.2f s   table digest %s\n' "$arm" "$secs" "$digest" ;;
     esac
   done < <(grep -E '^(compact|checksum)' "$W/run-$run.log")
