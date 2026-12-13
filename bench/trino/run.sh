@@ -1,27 +1,38 @@
 #!/usr/bin/env bash
-# jitTrino in one command: Trino 484 on this machine, TPC-H written into Iceberg by Trino itself, then TPC-H q1, q3,
-# q6, q12 and q14 through Trino's Iceberg connector (catalog iceberg) and through the jit connector (catalog jit),
-# answers compared (equal, or within 1e-9 relative for sums in a different order).
-#   demo    TPC-H SF1 (a few minutes, most of it loading)
-#   bench   TPC-H SF10 and SF30, 1 warm-up + best of 3 per query and catalog
+# jitTrino in one command: Trino 484 on this machine, TPC-H written into Iceberg by Trino itself (standard column
+# names), then all 22 TPC-H queries (Trino's own product-test SQL, bench/trino/tpch/) through Trino's Iceberg
+# connector (catalog iceberg) and through the jit connector (catalog jit), answers compared (equal, or within 1e-9
+# relative for sums taken in a different order). Queries the jit connector cannot answer on the GPU run on the Iceberg
+# connector's path; they are timed all the same, so the 22-query total is what a user would see.
+#   demo    TPC-H SF1
+#   bench   TPC-H SF10, and SF30 on hosts of 60 GB or more; 1 warm-up + best of 3 per query and catalog
 set -euo pipefail
 MODE=${1:-demo}
 source /opt/beestream/common.sh
 case "$MODE" in
   demo)  SCALES="1"; REPEAT=3 ;;
   bench) SCALES=${SCALES:-$( [ "$(awk '/MemTotal/ {print int($2 / 1048576)}' /proc/meminfo)" -ge 60 ] && echo "10 30" || echo 10 )}
-         REPEAT=3 ;;   # SF30 needs a host of 60 GB or more (on 32 GB, q1 and q14 run out of query memory)
+         REPEAT=3 ;;   # SF30 needs a host of 60 GB or more
   shell) exec bash ;;
   *) echo "usage: $0 demo|bench|shell"; usage_common; exit 1 ;;
 esac
 say "jitTrino $MODE on $(gpu_info)"
 E=$JITTRINO/env; S=$E/trino-server-484
 MEM_GB=$(awk '/MemTotal/ {print int($2 / 1048576)}' /proc/meminfo)
-HEAP=${HEAP:-$(( MEM_GB * 60 / 100 ))G}   # 60%: at 45% a 32 GB host ran q12 at SF10 out of query memory
+HEAP=${HEAP:-$(( MEM_GB * 60 / 100 ))G}
 sed -i "s/^-Xmx.*/-Xmx$HEAP/" "$S/etc/jvm.config"
 sed -i "s/^query.max-memory=.*/query.max-memory=$(( ${HEAP%G} * 65 / 100 ))GB/; s/^query.max-memory-per-node=.*/query.max-memory-per-node=$(( ${HEAP%G} * 65 / 100 ))GB/" "$S/etc/config.properties"
+# TPC-H with the standard column names (l_orderkey, ...), which the 22 queries use
+printf 'connector.name=tpch\ntpch.column-naming=STANDARD\n' > "$S/etc/catalog/tpchstd.properties"
 export JITTRINO_JAVA_HOME=$JAVA_HOME JITTRINO_TORNADOVM_HOME=$TORNADOVM_HOME CUDF_LD=$(cat "$CUDF_LD_FILE")
-[ "$CPU_ONLY" = 1 ] || export DEVICE_MEMORY=${DEVICE_MEMORY:-$(( $(nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits | head -1) * 80 / 100 / 1024 ))GB}
+if [ "$CPU_ONLY" != 1 ]; then
+  # The engine mirrors its GPU tables in JVM direct memory, capped by default at the heap size: keep the GPU budget
+  # well below it (on one L40S, 35 GB of device memory under a 36 GB heap ran q12 at SF30 out of direct memory
+  # after SF10; 20 GB passed every query).
+  CARD_GB=$(( $(nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits | head -1) * 80 / 100 / 1024 ))
+  CAP_GB=$(( ${HEAP%G} * 55 / 100 ))
+  export DEVICE_MEMORY=${DEVICE_MEMORY:-$(( CARD_GB < CAP_GB ? CARD_GB : CAP_GB ))GB}
+fi
 if [ "$CPU_ONLY" = 1 ]; then
   say "starting Trino, Iceberg connector only (heap $HEAP)"
   rm -rf "$S/plugin/jit" "$S/etc/catalog/jit.properties"
@@ -33,41 +44,59 @@ else
   cd "$JITTRINO" && scripts/deploy.sh "$S" "$E/warehouse" | tail -1
 fi
 q() { "$JAVA_HOME/bin/java" -cp "$E/trino-jdbc-484.jar" "$JITTRINO/bench/Q.java" "$@" 2>&1 | grep -v WARN; }
+TABLES="lineitem orders customer part partsupp supplier nation region"
+QN=(); for i in $(seq -w 1 22); do QN+=("q$i"); done
 for sf in $SCALES; do
-  say "TPC-H SF$sf into Iceberg"
-  q "CREATE SCHEMA IF NOT EXISTS iceberg.tpch" >/dev/null
-  for t in lineitem orders customer part; do
-    q "CREATE TABLE IF NOT EXISTS iceberg.tpch.${t}_sf$sf AS SELECT * FROM tpch.sf$sf.$t" >/dev/null
+  schema=tpchstd_sf$sf
+  say "TPC-H SF$sf into Iceberg ($schema, standard column names)"
+  q "CREATE SCHEMA IF NOT EXISTS iceberg.$schema" >/dev/null
+  for t in $TABLES; do
+    q "CREATE TABLE IF NOT EXISTS iceberg.$schema.$t AS SELECT * FROM tpchstd.sf$sf.$t" >/dev/null
   done
+  # one query per line, table names qualified with the scale's schema
   Qs=$(mktemp)
-  for n in 1 3 6 12 14; do
-    src=$JITTRINO/bench/q$n.sql; [ "$sf" = 30 ] && [ -f "$JITTRINO/bench/q${n}_sf30.sql" ] && src=$JITTRINO/bench/q${n}_sf30.sql
-    grep -v '^\s*$' "$src" | sed -E "s/_sf(10|30)\b/_sf$sf/g; s/@T/lineitem_sf$sf/g" | head -1 >> "$Qs"
+  for n in "${QN[@]}"; do
+    grep -v '^\s*--' "/opt/beestream/tpch/$n.sql" | tr '\n' ' ' | sed -E 's/;\s*$//; s/\s+/ /g' \
+      | sed -E "s/\b(lineitem|orders|customer|partsupp|part|supplier|nation|region)\b/$schema.\1/g" >> "$Qs"
+    echo >> "$Qs"
   done
   if [ "$CPU_ONLY" = 1 ]; then
-    QN=(q1 q3 q6 q12 q14); n=0
+    total=0; n=0
     while IFS= read -r sql; do
       best=$("$JAVA_HOME/bin/java" -Drepeat=$((REPEAT + 1)) -Durl="jdbc:trino://127.0.0.1:8085/iceberg/tpch?user=bench" \
                -cp "$E/trino-jdbc-484.jar" "$JITTRINO/bench/Q.java" "$sql" 2>&1 | grep -E '^[0-9.]+ s, ' | tail -n +2 | awk '{print $1}' | sort -g | head -1)
+      [ -n "$best" ] || { say "${QN[$n]} failed on the Iceberg connector"; exit 1; }
       record trino "tpch-sf$sf-${QN[$n]}" iceberg-best-of-$REPEAT 1 "$best" cpu-only
+      total=$(awk -v a="$total" -v b="$best" 'BEGIN{printf "%.3f", a + b}')
       printf '  %-4s iceberg %s s\n' "${QN[$n]}" "$best"; n=$((n + 1))
     done < "$Qs"
+    record trino "tpch-sf$sf-all22" iceberg-sum-of-best 1 "$total" cpu-only
+    say "SF$sf: 22 queries, $total s"
     continue
   fi
   say "queries: iceberg vs jit, SF$sf"
   # full log kept beside the CSV; a failed query must not stop the ones that passed from being recorded
-  (cd "$JITTRINO/bench" && REPEAT=$REPEAT ./compare.sh "$Qs" "lineitem_sf$sf" 2>&1) | tee "/tmp/compare-sf$sf.log" | cut -c1-120 || true
+  (cd "$JITTRINO/bench" && REPEAT=$REPEAT ./compare.sh "$Qs" 2>&1) | tee "/tmp/compare-sf$sf.log" | cut -c1-120 || true
   cp "/tmp/compare-sf$sf.log" "$BEESTREAM_RESULTS/trino-compare-sf$sf.log" 2>/dev/null || true
-  QN=(q1 q3 q6 q12 q14); n=0
+  n=0; jsum=0; isum=0; same=0
   # one verdict line per query, in order; a FAIL keeps its place so the later queries keep their names
   while read -r verdict _ jt _ it rest; do
     qn=${QN[$n]}; n=$((n + 1))
     [ "$verdict" = SAME ] || continue
+    same=$((same + 1))
     record trino "tpch-sf$sf-$qn" iceberg-best-of-$REPEAT 1 "${it%s}" same
     record trino "tpch-sf$sf-$qn" jit-best-of-$REPEAT 1 "${jt%s}" same
+    jsum=$(awk -v a="$jsum" -v b="${jt%s}" 'BEGIN{printf "%.3f", a + b}')
+    isum=$(awk -v a="$isum" -v b="${it%s}" 'BEGIN{printf "%.3f", a + b}')
   done < <(grep -E '^(SAME|DIFF|FAIL) ' "/tmp/compare-sf$sf.log")
   if grep -qE '^DIFF ' "/tmp/compare-sf$sf.log"; then say "same answers: NO"; exit 1; fi
-  if grep -qE '^FAIL ' "/tmp/compare-sf$sf.log"; then say "SF$sf: $(grep -c '^FAIL ' "/tmp/compare-sf$sf.log") queries failed (see trino-compare-sf$sf.log)"; FAILED=1; fi
+  if [ "$same" = 22 ]; then
+    record trino "tpch-sf$sf-all22" iceberg-sum-of-best 1 "$isum" same
+    record trino "tpch-sf$sf-all22" jit-sum-of-best 1 "$jsum" same
+    say "SF$sf: all 22 queries, jit $jsum s, iceberg $isum s"
+  else
+    say "SF$sf: $((22 - same)) of 22 queries failed (see trino-compare-sf$sf.log)"; FAILED=1
+  fi
 done
 [ "${FAILED:-0}" = 1 ] && { say "answers that came back are the same; some queries failed"; exit 1; }
 say "same answers: yes"

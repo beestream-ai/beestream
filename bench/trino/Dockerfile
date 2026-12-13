@@ -12,6 +12,7 @@ RUN git clone -q https://github.com/beestream-ai/jitTrino $JITTRINO && cd $JITTR
 # Trino 484 and its JDBC driver, configured for one node (heap set at run time)
 RUN cd $JITTRINO && JITTRINO_JAVA_HOME=$JAVA_HOME scripts/setup-trino.sh $JITTRINO/env 24G >/dev/null \
     && ls $JITTRINO/env/trino-server-484/bin/launcher $JITTRINO/env/trino-jdbc-484.jar
+COPY tpch /opt/beestream/tpch
 COPY run.sh /opt/beestream/run.sh
 ENTRYPOINT ["bash", "/opt/beestream/run.sh"]
 CMD ["demo"]
