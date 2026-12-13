@@ -132,8 +132,12 @@ answers equal (to within 1e-9 relative where a sum is taken in a different order
 | q14 | **0.076 s** | 0.741 s | 0.504 s |
 
 3.8-6.6x faster than the 32-vCPU instance and 88-93% cheaper per query. SF30 needs more memory than the L4 host's
-32 GB (q1 and q14 ran out of query memory there); the bench runs it only on hosts of 60 GB or more, which is the
-`g6e.4xlarge` row still to come. On the RTX 4090 workstation the same queries are 6-17x faster at SF10 and SF30.
+32 GB; the bench runs it only on hosts of 60 GB or more. On one L40S `g6e.2xlarge` (64 GB host), SF30 run on its
+own passes all five: q1 0.11 s, q6 0.06 s, q12 0.18 s and q14 0.10 s against 0.72, 0.27, 0.63 and 0.85 s on the
+Xeon 6 (3.5-8.3x, 71-88% lower cost per query), while q3's join is slower (3.9 s against 1.2 s). Run after SF10 in
+the same server, q12 fails: the JVM's direct memory (37.3 of 38.7 GB) is still held by what the SF10 queries
+loaded, and a full GC and a fresh query later it passes. Being fixed in jitTrino. On the RTX 4090 workstation the
+same queries are 6-17x faster at SF10 and SF30.
 
 ## Apache Flink (AWS)
 
