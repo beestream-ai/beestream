@@ -27,11 +27,12 @@ run only when it is fast enough, and the table shows both prices.
 | Maintenance | GPU (instance, $/h) | GPU time | Xeon 6 `m8id.8xlarge` ($2.22/h) | Faster | Cost per run |
 |---|---|---|---|---|---|
 | Iceberg sorted compaction, TPC-DS SF100 `store_sales` (282M rows), 3 delete layouts | L40S `g6e.4xlarge` ($3.19) | 26-28 s | 77-83 s (Spark 3.5) | **3.0x** | **51-53% lower** |
-| Paimon primary-key compaction, TPC-H `lineitem` SF10 (60M rows) after 4 TPC-H refresh rounds (RF1/RF2) | L40S `g6e.2xlarge` ($2.24) | 9.6-9.7 s | 10.5-11.2 s (16 writers) | 1.1x | 6% lower |
+| Paimon primary-key compaction, TPC-H `lineitem` SF10 (60M rows) after 4 TPC-H refresh rounds (RF1/RF2) | L4 `g6.2xlarge` ($0.98) | 9.9 s | 10.5-11.2 s (16 writers) | 1.1x | **58% lower** |
+| Paimon, same | L40S `g6e.2xlarge` ($2.24) | 9.7 s | 10.5-11.2 s | 1.1x | 6% lower |
 
 The Paimon row is a standard workload, TPC-H kept current by its own refresh functions: one GPU writer on an
-8-vCPU host matches 16 CPU writers on 32 vCPUs, and is 3.6x faster than Paimon on its own host's 8 vCPUs (34.7 s);
-same table digest on every arm. **What an operation avoids** is a different kind of number: turning Iceberg CDC equality deletes
+8-vCPU host matches 16 CPU writers on 32 vCPUs, and is 3.6x faster than Paimon on its own host's 8 vCPUs (34.7-35.6 s);
+same table digest on every arm and every instance. The saving comes from the cheaper host: the L4's $0.98/h. **What an operation avoids** is a different kind of number: turning Iceberg CDC equality deletes
 into deletion vectors took 0.48 s against 76.5 s for Spark's rewrite (160x, 99% lower cost), because it writes a
 delete vector instead of rewriting the data, not because the GPU is 160x faster.
 
@@ -43,6 +44,7 @@ delete vector instead of rewriting the data, not because the GPU is 160x faster.
 | Flink | SQL, nearest of 20 depots over 20M points (whole job) | L4 `g6.2xlarge` ($0.98) | 16.0 s | 30.2 s | **1.9x** | **77% lower** |
 | Trino | TPC-H over Iceberg, the aggregation queries q01 q06 q12 q14 (SF10 and SF30, warm, best of 3) | L40S `g6e.2xlarge` ($2.24) | 0.04-0.14 s | 0.18-0.77 s | **3.6-9.5x** | **72-89% lower** |
 | Trino | TPC-H, all 22 queries, total (SF10 / SF30) | L40S `g6e.2xlarge` ($2.24) | 27.2 s / 89.8 s | 15.0 s / 39.0 s | 0.55x / 0.43x | 83% / 133% higher |
+| Trino | TPC-H, all 22 queries, total (SF10) | L4 `g6.2xlarge` ($0.98) | 32.1 s | 15.0 s | 0.47x | 5% lower |
 
 On TPC-H's 22 queries the jit connector answers every one exactly, but only the filtered aggregations run on the
 GPU; the joins and large group-bys stay on Trino's CPU operators, and on an 8-vCPU GPU host those make the whole
