@@ -11,6 +11,7 @@ CPU, and how to size it. Every step on these pages is the one the AWS runs in [R
 | Apache Spark | one setting: `spark.rapids.sql.tornadovm.enabled=true` | your UDFs and SQL; RAPIDS for everything it already handles | [spark.md](spark.md) |
 | Apache Flink | one setting: `table.exec.accelerator.enabled: true` | your SQL; Flink's operators for everything else | [flink.md](flink.md) |
 | Trino | one catalog file: `connector.name=jit` beside your Iceberg catalog | your Iceberg tables and queries | [trino.md](trino.md) |
+| jitSQL | nothing in your data: point it at Parquet files, or hand it a Calcite, Flink or Spark plan | your Parquet files | [jitsql.md](jitsql.md) |
 | Apache Fluss | (not yet: the hook is proposed upstream) | | [fluss.md](fluss.md) |
 
 ## The rule that holds for all of them

@@ -45,10 +45,16 @@ delete vector instead of rewriting the data, not because the GPU is 160x faster.
 | Trino | TPC-H over Iceberg, the aggregation queries q01 q06 q12 q14 (SF10 and SF30, warm, best of 3) | L40S `g6e.2xlarge` ($2.24) | 0.04-0.14 s | 0.18-0.77 s | **3.6-9.5x** | **72-89% lower** |
 | Trino | TPC-H, all 22 queries, total (SF10 / SF30) | L40S `g6e.2xlarge` ($2.24) | 27.2 s / 89.8 s | 15.0 s / 39.0 s | 0.55x / 0.43x | 83% / 133% higher |
 | Trino | TPC-H, all 22 queries, total (SF10) | L4 `g6.2xlarge` ($0.98) | 32.1 s | 15.0 s | 0.47x | 5% lower |
+| jitSQL | TPC-H, all 22 queries, tables in memory (SF10, sum of medians) | L4 `g6.2xlarge` ($0.98) | 0.35 s | 0.87 s (jitSQL's CPU mode) | **2.5x** | **83% lower** |
+| jitSQL | TPC-H, all 22 queries, tables in memory (SF10, sum of medians) | L40S `g6e.2xlarge` ($2.24) | 0.23 s | 0.87 s | **3.8x** | **73% lower** |
+| jitSQL | TPC-H, all 22 queries from Parquet (SF10) | L4 `g6.2xlarge` ($0.98) | 9.0 s | 3.1 s (jitSQL's CPU mode; DuckDB 3.8 s) | 0.35x | 27% higher |
 
 On TPC-H's 22 queries the jit connector answers every one exactly, but only the filtered aggregations run on the
 GPU; the joins and large group-bys stay on Trino's CPU operators, and on an 8-vCPU GPU host those make the whole
-suite slower than Trino on the 32-vCPU Xeon. The Spark and Flink rows are workloads we chose (TPC-DS-based runs are
+suite slower than Trino on the 32-vCPU Xeon. jitSQL, a whole SQL engine whose kernels run on the GPU or, as Vector
+API code, on the CPU, answers all 22 exactly in every mode (checked against DuckDB): with the tables held on the GPU
+the suite takes 0.35 s, while from Parquet files decoding on the host's 8 vCPUs dominates and the 32-vCPU Xeon wins.
+The Spark and Flink rows are workloads we chose (TPC-DS-based runs are
 next); every other row is a standard benchmark. The L4 and `g6e.2xlarge` rows ran in us-east-1 and are priced there,
 the others in eu-north-1. Rules: GPU time is the slowest of three warm runs, CPU time the fastest. Every run is in
 [results/](results/), and can be rerun with one command per instance ([RESULTS.md](RESULTS.md#rerun-any-of-it)).
@@ -89,6 +95,7 @@ Gluten, Comet, Sirius and Starburst Torin, and exactly what each engine supports
 | Apache Spark | JVM UDFs the RAPIDS Accelerator declines | the RAPIDS UDF fallback | fork; PR to come | [spark-jitudf](https://github.com/beestream-ai/spark-jitudf), [cudf-spark](https://github.com/beestream-ai/cudf-spark) |
 | Apache Flink | batch SQL operators, from plain SQL | a planner accelerator SPI | fork; FLIP to file | [flink-jitsql](https://github.com/beestream-ai/flink-jitsql), [flink](https://github.com/beestream-ai/flink/tree/gpu-offload) |
 | Trino | filtered aggregations and joins over Iceberg | connector `applyFilter/Projection/Aggregation/Join` | [#32190](https://github.com/trinodb/trino/pull/32190), [#32191](https://github.com/trinodb/trino/pull/32191) open | [jitTrino](https://github.com/beestream-ai/jitTrino) |
+| jitSQL | a whole columnar SQL engine: TPC-H and TPC-DS plans compiled to GPU kernels, or to Vector API code on the CPU | its plan API; Calcite, Flink, Spark, Kylin and Arrow integrations | standalone | [jitSQL](https://github.com/beestream-ai/jitSQL) |
 | Apache Fluss | lake tiering writes (Arrow to Parquet) | the lake tiering factory | [#5223](https://github.com/apache/fluss/pull/5223), [#5226](https://github.com/apache/fluss/issues/5226), [#5227](https://github.com/apache/fluss/discussions/5227) | measured, see [#5227](https://github.com/apache/fluss/discussions/5227) |
 
 Who this is for and why: [PITCH.md](PITCH.md). Every extension point and where it stands upstream:

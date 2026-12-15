@@ -69,6 +69,20 @@ import csv, glob, json, os, statistics, sys, datetime
 res, dst, sf, gpu, inst = sys.argv[1:6]
 now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 rows, bad, medians = [], 0, {}
+
+
+def workload(arm):
+    # each GPU mode is compared with the CPU arms that start from the same place:
+    #   in memory:     GPU resident against jitSQL's CPU resident mode
+    #   from Parquet:  GPU streamed (host decode) against jitSQL's CPU from files and DuckDB
+    #   DOUBLE Parquet: GPU device mode (libcudf decode), which reads decimals stored as DOUBLE only
+    if arm.endswith("-double"):
+        return f"tpch-sf{sf}-double-parquet"
+    if arm.endswith("resident"):
+        return f"tpch-sf{sf}-in-memory"
+    return f"tpch-sf{sf}-parquet"
+
+
 for f in sorted(glob.glob(os.path.join(res, "*.jsonl"))):
     arm = os.path.basename(f)[:-6]
     for line in open(f):
@@ -81,13 +95,13 @@ for f in sorted(glob.glob(os.path.join(res, "*.jsonl"))):
         else:
             answer = "same" if str(r.get("check", "")).startswith("match") else "DIFFERS"
             bad += answer != "same"
-        wl = f"tpch-sf{sf}-double" if arm.endswith("-double") else f"tpch-sf{sf}"
+        wl = workload(arm)
         rows.append(["jitsql", f"{wl}-q{q:02d}", arm, r["run"], f"{ms / 1000:.4f}", answer, gpu, inst, now])
         medians.setdefault(arm, {}).setdefault(q, []).append(ms)
 for arm, qs in medians.items():
     if len(qs) == 22:
         total = sum(statistics.median(v) for v in qs.values()) / 1000
-        wl = f"tpch-sf{sf}-double" if arm.endswith("-double") else f"tpch-sf{sf}"
+        wl = workload(arm)
         rows.append(["jitsql", f"{wl}-all22", arm, 1, f"{total:.3f}", "same" if arm == "duckdb" else "sum-of-medians", gpu, inst, now])
         print(f"  {arm:22s} all 22: {total:8.3f} s (sum of medians)")
     else:

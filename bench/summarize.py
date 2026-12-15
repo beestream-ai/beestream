@@ -33,6 +33,7 @@ CPU_NAME = {"m8id.8xlarge": "Xeon 6", "c7a.8xlarge": "AMD Zen 4", "c8g.8xlarge":
             "m7i.8xlarge": "Sapphire Rapids"}
 ENGINE_TITLE = {"paimon": "Apache Paimon: primary-key compaction", "spark": "Apache Spark: a UDF RAPIDS declines",
                 "flink": "Apache Flink: nearest-depot SQL", "trino": "Trino: TPC-H over Iceberg",
+                "jitsql": "jitSQL: TPC-H, a SQL engine on the GPU",
                 "iceberg": "Apache Iceberg: sorted compaction", "jvector": "JVector: vector index builds"}
 
 
@@ -121,6 +122,8 @@ def label(r):
     w = r["workload"]
     if r["engine"] == "iceberg":
         return "Apache Iceberg: CDC deletes to deletion vectors" if "eq-delete" in w else "Apache Iceberg: sorted compaction"
+    if r["engine"] == "jitsql":
+        return "jitSQL: TPC-H, tables in memory" if "in-memory" in w else "jitSQL: TPC-H from Parquet"
     return ENGINE_TITLE.get(r["engine"], r["engine"])
 
 
