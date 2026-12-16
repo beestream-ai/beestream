@@ -42,6 +42,19 @@ jitmaint erase   --table-path /data/wh/db/customers --column customer_id --keys 
 Point it at a Glue or REST catalog, or at a table path (`jitmaint help` lists every option). Schedule it the way you schedule maintenance today (cron,
 Airflow, an EventBridge rule); AWS specifics (IAM, Glue, scheduling) are in the project's `docs/DEPLOY-AWS.md`.
 
+**IBM watsonx.data.** watsonx.data publishes its Iceberg tables through a REST catalog, the Metadata Service
+(MDS), so jitmaint can maintain them from any GPU host without installing anything in watsonx.data. Its token and
+bucket keys come from environment variables:
+
+```bash
+export JITMAINT_CATALOG_TOKEN=... JITMAINT_S3_ACCESS_KEY_ID=... JITMAINT_S3_SECRET_ACCESS_KEY=...
+jitmaint compact --catalog rest --uri https://<mds-host>/mds/iceberg --warehouse <catalog-name> \
+  --catalog-file watsonx-data.properties --table sales.orders --verify
+```
+
+The project's `docs/DEPLOY-WATSONX.md` covers endpoints, tokens, TLS, scheduling and checking the result from
+Presto.
+
 From Java, the same engine as a library:
 
 ```java
