@@ -15,10 +15,11 @@ RUN python3 -m pip install --break-system-packages --quiet duckdb==${DUCKDB_VERS
 # Apache Spark 4.0.4 (CPU) and the RAPIDS Accelerator 26.08.1 (GPU), stock, for the Spark arms; they run on JDK 21
 ARG SPARK_VERSION=4.0.4
 ARG RAPIDS_VERSION=26.08.1
-ENV SPARK_HOME=/opt/spark-${SPARK_VERSION}-bin-hadoop3 RAPIDS_JAR=/opt/rapids-4-spark_2.13-${RAPIDS_VERSION}.jar
-RUN curl -fsSL https://archive.apache.org/dist/spark/spark-${SPARK_VERSION}/spark-${SPARK_VERSION}-bin-hadoop3.tgz | tar -xz -C /opt \
+# (pyspark from PyPI carries the full Spark jars; archive.apache.org serves the tarball at ~200 KB/s)
+ENV RAPIDS_JAR=/opt/rapids-4-spark_2.13-${RAPIDS_VERSION}.jar
+RUN python3 -m pip install --break-system-packages --quiet pyspark==${SPARK_VERSION} \
     && curl -fsSL -o $RAPIDS_JAR https://repo1.maven.org/maven2/com/nvidia/rapids-4-spark_2.13/${RAPIDS_VERSION}/rapids-4-spark_2.13-${RAPIDS_VERSION}.jar \
-    && ls $SPARK_HOME/python/lib/py4j-*.zip $RAPIDS_JAR > /dev/null
+    && python3 -c "import pyspark; print(pyspark.__version__)" && ls $RAPIDS_JAR > /dev/null
 COPY export_queries.py spark_tpch.py /opt/beestream/
 COPY run.sh /opt/beestream/run.sh
 ENTRYPOINT ["bash", "/opt/beestream/run.sh"]

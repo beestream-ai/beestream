@@ -26,7 +26,8 @@ CP0="$JITSQL/jitsql-bench/target/jitsql-bench-0.1.0-SNAPSHOT.jar:$JITSQL/jitsql-
 # The CPU modes need TornadoVM's API classes (provided scope in jitSQL's build) but no device and no argfile
 API=$(ls "$TORNADO_SDK"/share/java/tornado/tornado-api-*.jar | head -1)
 QDIR=$W/tpch-queries; [ -d "$QDIR" ] || python3 /opt/beestream/export_queries.py "$QDIR" > /dev/null
-SPARK_PY="$SPARK_HOME/python:$(ls "$SPARK_HOME"/python/lib/py4j-*.zip)"
+# Spark: pyspark from PyPI (importable as is), or a Spark distribution in SPARK_HOME
+SPARK_PY=""; [ -d "${SPARK_HOME:-/nonexistent}/python/lib" ] && SPARK_PY="$SPARK_HOME/python:$(ls "$SPARK_HOME"/python/lib/py4j-*.zip)"
 rc_all=0
 
 bench() {   # bench MODE ARM WARMUP DATA ANSWERS [java options...]: one JVM per query, as jitSQL's core-check.sh runs
