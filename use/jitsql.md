@@ -2,7 +2,8 @@
 
 **What you get:** a columnar SQL engine in Java that compiles each query plan into kernels: GPU kernels through
 TornadoVM, or Vector API code on the CPU. Answers are exact (decimals as scaled 64-bit integers). On AWS, TPC-H's
-22 queries at SF10 take 0.23 s on one L40S and 0.35 s on one L4 with the tables held on the GPU, against 0.87 s for
+22 queries at SF10 take 0.23 s on one L40S and 0.33 s on one L4 with the tables held on the GPU (31.8 s for Spark with the RAPIDS Accelerator on
+the same L4), against 0.90 s for
 jitSQL's CPU kernels on a 32-vCPU Xeon 6; every answer equal to DuckDB's ([RESULTS.md](../RESULTS.md#jitsql-aws)).
 
 **What you change:** nothing in your data. Point it at Parquet files, or hand it a plan from Calcite, Flink or
