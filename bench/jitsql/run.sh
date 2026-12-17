@@ -54,7 +54,7 @@ spark() {   # spark ARM [--rapids]: Spark 4.0 in local mode, on JDK 21, over the
 }
 
 for SF in $SCALES; do
-  if [ "$SF" -ge 100 ] && [ "$MEM_GB" -lt 100 ]; then say "SF$SF skipped: needs a host with 100 GB or more ($MEM_GB GB here)"; continue; fi
+  if [ "$SF" -ge 100 ] && [ "$MEM_GB" -lt "${SF100_MIN_GB:-100}" ]; then say "SF$SF skipped: needs a host with ${SF100_MIN_GB:-100} GB or more ($MEM_GB GB here)"; continue; fi
   DATA=$W/tpch/sf$SF; RES=$W/jitsql-res/sf$SF; rm -rf "$RES"; mkdir -p "$RES"; CP=$CP0
   if [ "$SF" -ge 100 ]; then STREAM_WARM=3; SPARK_RUNS=2; RUNS=${RUNS_SF100:-3}; else STREAM_WARM=6; SPARK_RUNS=$RUNS; fi
   if [ ! -f "$DATA/_SPEC" ]; then
