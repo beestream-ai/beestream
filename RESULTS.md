@@ -153,14 +153,14 @@ runs one JVM per query (as its own `core-check.sh` does). Warm-up runs are disca
 
 | All 22 queries, SF10 | L4 `g6.2xlarge` (8 vCPU) | L40S `g6e.2xlarge` (8 vCPU) | A10G `g5.8xlarge` (32 vCPU) | Xeon 6 `m8id.8xlarge` (32 vCPU) |
 |---|---|---|---|---|
-| jitSQL GPU, tables resident on the GPU | 0.33 s | **0.23 s** | 0.30 s | |
-| jitSQL GPU, libcudf decode on the GPU (`DOUBLE` prices, see below) | 7.82 s | 6.67 s | 8.29 s | |
-| jitSQL GPU, streamed (host decode, overlapped copies) | 8.92 s | 8.70 s | 5.80 s | |
-| Spark + RAPIDS Accelerator (GPU) | 31.84 s | pending | 48.25 s | |
-| jitSQL CPU, tables resident in memory (Vector API) | 2.53 s | 2.46 s | 1.43 s | **0.90 s** |
-| jitSQL CPU, from Parquet | 9.78 s | 9.64 s | 5.85 s | **3.14 s** |
-| DuckDB 1.5.6 | 10.23 s | 10.07 s | 6.08 s | 3.80 s |
-| Spark 4.0.4 (CPU, local mode) | 102.91 s | pending | 47.68 s | 29.20 s |
+| jitSQL GPU, tables resident on the GPU | 0.33 s | **0.24 s** | 0.30 s | |
+| jitSQL GPU, libcudf decode on the GPU (`DOUBLE` prices, see below) | 7.82 s | 6.68 s | 8.29 s | |
+| jitSQL GPU, streamed (host decode, overlapped copies) | 8.92 s | 8.71 s | 5.80 s | |
+| Spark + RAPIDS Accelerator (GPU) | 31.84 s | 28.69 s | 48.25 s | |
+| jitSQL CPU, tables resident in memory (Vector API) | 2.53 s | 2.41 s | 1.43 s | **0.90 s** |
+| jitSQL CPU, from Parquet | 9.78 s | 9.66 s | 5.85 s | **3.14 s** |
+| DuckDB 1.5.6 | 10.23 s | 10.11 s | 6.08 s | 3.80 s |
+| Spark 4.0.4 (CPU, local mode) | 102.91 s | 97.42 s | 47.68 s | 29.20 s |
 
 **SF100** (100 GB of raw data; hosts with 100 GB of memory or more):
 
@@ -184,8 +184,9 @@ runs one JVM per query (as its own `core-check.sh` does). Warm-up runs are disca
   (306.7 s) at 27% lower cost per run.
 - **libcudf decode at SF100** needs more than the A10G's 24 GB on 15 of the 22 queries (allocations of 1.3-7.7 GB
   fail); the 7 that run match DuckDB.
-- **In memory**, the L4 runs the SF10 suite 2.7x and the L40S 3.9x faster than jitSQL's own CPU kernels on the
-  32-vCPU Xeon, at 84% and 74% lower cost per run.
+- **In memory**, the L4 runs the SF10 suite 2.7x and the L40S 3.7x faster than jitSQL's own CPU kernels on the
+  32-vCPU Xeon, at 84% and 73% lower cost per run; against Spark with RAPIDS on the same GPU, 96x (L4) and 118x
+  (L40S) faster.
 - **Against Spark with RAPIDS on the same L4**: 96x faster with the tables on the GPU (0.33 against 31.8 s), and 3.6x
   faster from the same Parquet files (8.9 s). RAPIDS speeds Spark up 3.2x on the L4 host, about the speed of Spark
   on the 32-vCPU Xeon (29.2 s) at 52% lower cost per run.
@@ -196,8 +197,6 @@ runs one JVM per query (as its own `core-check.sh` does). Warm-up runs are disca
   and 3-4x faster with the tables in memory; Spark is 8-12x slower than both.
 - **libcudf decode** (`device` mode) reads decimals stored as `DOUBLE` only (jitSQL's README, Limits), so it runs on
   a `DOUBLE` copy of the same data with DuckDB's answers on that copy, recorded as its own workload.
-- **Pending:** the L40S rows for Spark and RAPIDS wait for eu-north-1 L40S capacity; the L40S SF10 jitSQL and DuckDB
-  rows above are from the earlier run of the same bench.
 
 ## Apache Flink (AWS)
 

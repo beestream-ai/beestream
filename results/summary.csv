@@ -9,19 +9,19 @@ iceberg,tpcds-sf100-store_sales-ss_eq-sorted-compaction,g6e.4xlarge,L40S,27.038,
 iceberg,tpcds-sf100-store_sales-ss_pos-sorted-compaction,g6e.4xlarge,L40S,25.952,0.02297,169.779,6.54,m8id.8xlarge,Xeon 6,77.421,0.0477,2.98,2.08,52
 jitsql,tpch-sf10-double-parquet-all22,g5.8xlarge,A10G,8.285,0.00668,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-all22,g6.2xlarge,L4,7.815,0.00212,,,,,,,,,
-jitsql,tpch-sf10-double-parquet-all22,g6e.2xlarge,L40S,6.665,0.00415,,,,,,,,,
+jitsql,tpch-sf10-double-parquet-all22,g6e.2xlarge,L40S,6.679,0.00416,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q01,g5.8xlarge,A10G,0.231,0.00019,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q01,g6.2xlarge,L4,0.241,7e-05,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q01,g6e.2xlarge,L40S,0.177,0.00011,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q02,g5.8xlarge,A10G,0.258,0.00021,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q02,g6.2xlarge,L4,0.228,6e-05,,,,,,,,,
-jitsql,tpch-sf10-double-parquet-q02,g6e.2xlarge,L40S,0.211,0.00013,,,,,,,,,
+jitsql,tpch-sf10-double-parquet-q02,g6e.2xlarge,L40S,0.207,0.00013,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q03,g5.8xlarge,A10G,0.295,0.00024,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q03,g6.2xlarge,L4,0.295,8e-05,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q03,g6e.2xlarge,L40S,0.237,0.00015,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q04,g5.8xlarge,A10G,0.234,0.00019,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q04,g6.2xlarge,L4,0.225,6e-05,,,,,,,,,
-jitsql,tpch-sf10-double-parquet-q04,g6e.2xlarge,L40S,0.199,0.00012,,,,,,,,,
+jitsql,tpch-sf10-double-parquet-q04,g6e.2xlarge,L40S,0.2,0.00012,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q05,g5.8xlarge,A10G,0.311,0.00025,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q05,g6.2xlarge,L4,0.314,9e-05,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q05,g6e.2xlarge,L40S,0.244,0.00015,,,,,,,,,
@@ -30,190 +30,190 @@ jitsql,tpch-sf10-double-parquet-q06,g6.2xlarge,L4,0.166,5e-05,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q06,g6e.2xlarge,L40S,0.136,8e-05,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q07,g5.8xlarge,A10G,0.339,0.00027,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q07,g6.2xlarge,L4,0.395,0.00011,,,,,,,,,
-jitsql,tpch-sf10-double-parquet-q07,g6e.2xlarge,L40S,0.258,0.00016,,,,,,,,,
+jitsql,tpch-sf10-double-parquet-q07,g6e.2xlarge,L40S,0.259,0.00016,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q08,g5.8xlarge,A10G,0.412,0.00033,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q08,g6.2xlarge,L4,0.4,0.00011,,,,,,,,,
-jitsql,tpch-sf10-double-parquet-q08,g6e.2xlarge,L40S,0.299,0.00019,,,,,,,,,
+jitsql,tpch-sf10-double-parquet-q08,g6e.2xlarge,L40S,0.329,0.00021,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q09,g5.8xlarge,A10G,0.896,0.00072,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q09,g6.2xlarge,L4,0.837,0.00023,,,,,,,,,
-jitsql,tpch-sf10-double-parquet-q09,g6e.2xlarge,L40S,0.668,0.00042,,,,,,,,,
+jitsql,tpch-sf10-double-parquet-q09,g6e.2xlarge,L40S,0.671,0.00042,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q10,g5.8xlarge,A10G,0.294,0.00024,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q10,g6.2xlarge,L4,0.29,8e-05,,,,,,,,,
-jitsql,tpch-sf10-double-parquet-q10,g6e.2xlarge,L40S,0.245,0.00015,,,,,,,,,
+jitsql,tpch-sf10-double-parquet-q10,g6e.2xlarge,L40S,0.247,0.00015,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q11,g5.8xlarge,A10G,0.133,0.00011,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q11,g6.2xlarge,L4,0.111,3e-05,,,,,,,,,
-jitsql,tpch-sf10-double-parquet-q11,g6e.2xlarge,L40S,0.103,6e-05,,,,,,,,,
+jitsql,tpch-sf10-double-parquet-q11,g6e.2xlarge,L40S,0.104,6e-05,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q12,g5.8xlarge,A10G,0.272,0.00022,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q12,g6.2xlarge,L4,0.266,7e-05,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q12,g6e.2xlarge,L40S,0.231,0.00014,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q13,g5.8xlarge,A10G,0.867,0.0007,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q13,g6.2xlarge,L4,0.762,0.00021,,,,,,,,,
-jitsql,tpch-sf10-double-parquet-q13,g6e.2xlarge,L40S,0.732,0.00046,,,,,,,,,
+jitsql,tpch-sf10-double-parquet-q13,g6e.2xlarge,L40S,0.733,0.00046,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q14,g5.8xlarge,A10G,0.321,0.00026,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q14,g6.2xlarge,L4,0.304,8e-05,,,,,,,,,
-jitsql,tpch-sf10-double-parquet-q14,g6e.2xlarge,L40S,0.25,0.00016,,,,,,,,,
+jitsql,tpch-sf10-double-parquet-q14,g6e.2xlarge,L40S,0.251,0.00016,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q15,g5.8xlarge,A10G,0.198,0.00016,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q15,g6.2xlarge,L4,0.215,6e-05,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q15,g6e.2xlarge,L40S,0.171,0.00011,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q16,g5.8xlarge,A10G,0.243,0.0002,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q16,g6.2xlarge,L4,0.22,6e-05,,,,,,,,,
-jitsql,tpch-sf10-double-parquet-q16,g6e.2xlarge,L40S,0.19,0.00012,,,,,,,,,
+jitsql,tpch-sf10-double-parquet-q16,g6e.2xlarge,L40S,0.195,0.00012,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q17,g5.8xlarge,A10G,0.309,0.00025,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q17,g6.2xlarge,L4,0.31,8e-05,,,,,,,,,
-jitsql,tpch-sf10-double-parquet-q17,g6e.2xlarge,L40S,0.252,0.00016,,,,,,,,,
+jitsql,tpch-sf10-double-parquet-q17,g6e.2xlarge,L40S,0.253,0.00016,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q18,g5.8xlarge,A10G,0.262,0.00021,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q18,g6.2xlarge,L4,0.236,6e-05,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q18,g6e.2xlarge,L40S,0.205,0.00013,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q19,g5.8xlarge,A10G,0.332,0.00027,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q19,g6.2xlarge,L4,0.321,9e-05,,,,,,,,,
-jitsql,tpch-sf10-double-parquet-q19,g6e.2xlarge,L40S,0.275,0.00017,,,,,,,,,
+jitsql,tpch-sf10-double-parquet-q19,g6e.2xlarge,L40S,0.281,0.00017,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q20,g5.8xlarge,A10G,0.796,0.00064,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q20,g6.2xlarge,L4,0.723,0.0002,,,,,,,,,
-jitsql,tpch-sf10-double-parquet-q20,g6e.2xlarge,L40S,0.649,0.0004,,,,,,,,,
+jitsql,tpch-sf10-double-parquet-q20,g6e.2xlarge,L40S,0.653,0.00041,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q21,g5.8xlarge,A10G,0.304,0.00025,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q21,g6.2xlarge,L4,0.337,9e-05,,,,,,,,,
-jitsql,tpch-sf10-double-parquet-q21,g6e.2xlarge,L40S,0.257,0.00016,,,,,,,,,
+jitsql,tpch-sf10-double-parquet-q21,g6e.2xlarge,L40S,0.258,0.00016,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q22,g5.8xlarge,A10G,0.886,0.00071,,,,,,,,,
 jitsql,tpch-sf10-double-parquet-q22,g6.2xlarge,L4,0.74,0.0002,,,,,,,,,
-jitsql,tpch-sf10-double-parquet-q22,g6e.2xlarge,L40S,0.721,0.00045,,,,,,,,,
+jitsql,tpch-sf10-double-parquet-q22,g6e.2xlarge,L40S,0.725,0.00045,,,,,,,,,
 jitsql,tpch-sf10-in-memory-all22,g5.8xlarge,A10G,0.299,0.00024,1.433,4.79,m8id.8xlarge,Xeon 6,0.904,0.00056,3.02,2.31,57
 jitsql,tpch-sf10-in-memory-all22,g6.2xlarge,L4,0.331,9e-05,2.53,7.64,m8id.8xlarge,Xeon 6,0.904,0.00056,2.73,6.19,84
-jitsql,tpch-sf10-in-memory-all22,g6e.2xlarge,L40S,0.233,0.00015,2.455,10.54,m8id.8xlarge,Xeon 6,0.904,0.00056,3.88,3.84,74
+jitsql,tpch-sf10-in-memory-all22,g6e.2xlarge,L40S,0.244,0.00015,2.413,9.89,m8id.8xlarge,Xeon 6,0.904,0.00056,3.7,3.67,73
 jitsql,tpch-sf10-in-memory-q01,g5.8xlarge,A10G,0.004,0.0,0.024,5.71,m8id.8xlarge,Xeon 6,0.017,1e-05,4.1,3.13,68
 jitsql,tpch-sf10-in-memory-q01,g6.2xlarge,L4,0.005,0.0,0.079,15.82,m8id.8xlarge,Xeon 6,0.017,1e-05,3.44,7.8,87
-jitsql,tpch-sf10-in-memory-q01,g6e.2xlarge,L40S,0.003,0.0,0.075,29.92,m8id.8xlarge,Xeon 6,0.017,1e-05,6.88,6.81,85
+jitsql,tpch-sf10-in-memory-q01,g6e.2xlarge,L40S,0.003,0.0,0.073,29.36,m8id.8xlarge,Xeon 6,0.017,1e-05,6.88,6.81,85
 jitsql,tpch-sf10-in-memory-q02,g5.8xlarge,A10G,0.042,3e-05,0.074,1.77,m8id.8xlarge,Xeon 6,0.052,3e-05,1.25,0.95,-5
 jitsql,tpch-sf10-in-memory-q02,g6.2xlarge,L4,0.042,1e-05,0.119,2.81,m8id.8xlarge,Xeon 6,0.052,3e-05,1.23,2.79,64
-jitsql,tpch-sf10-in-memory-q02,g6e.2xlarge,L40S,0.047,3e-05,0.117,2.5,m8id.8xlarge,Xeon 6,0.052,3e-05,1.11,1.1,9
+jitsql,tpch-sf10-in-memory-q02,g6e.2xlarge,L40S,0.037,2e-05,0.114,3.06,m8id.8xlarge,Xeon 6,0.052,3e-05,1.4,1.38,28
 jitsql,tpch-sf10-in-memory-q03,g5.8xlarge,A10G,0.008,1e-05,0.051,6.28,m8id.8xlarge,Xeon 6,0.034,2e-05,4.15,3.17,68
 jitsql,tpch-sf10-in-memory-q03,g6.2xlarge,L4,0.013,0.0,0.115,8.82,m8id.8xlarge,Xeon 6,0.034,2e-05,2.62,5.93,83
-jitsql,tpch-sf10-in-memory-q03,g6e.2xlarge,L40S,0.009,1e-05,0.113,13.09,m8id.8xlarge,Xeon 6,0.034,2e-05,3.95,3.91,74
+jitsql,tpch-sf10-in-memory-q03,g6e.2xlarge,L40S,0.007,0.0,0.124,18.46,m8id.8xlarge,Xeon 6,0.034,2e-05,5.07,5.02,80
 jitsql,tpch-sf10-in-memory-q04,g5.8xlarge,A10G,0.003,0.0,0.025,8.79,m8id.8xlarge,Xeon 6,0.012,1e-05,4.07,3.11,68
 jitsql,tpch-sf10-in-memory-q04,g6.2xlarge,L4,0.004,0.0,0.051,11.98,m8id.8xlarge,Xeon 6,0.012,1e-05,2.74,6.22,84
-jitsql,tpch-sf10-in-memory-q04,g6e.2xlarge,L40S,0.002,0.0,0.034,16.14,m8id.8xlarge,Xeon 6,0.012,1e-05,5.62,5.56,82
+jitsql,tpch-sf10-in-memory-q04,g6e.2xlarge,L40S,0.002,0.0,0.033,15.67,m8id.8xlarge,Xeon 6,0.012,1e-05,5.62,5.56,82
 jitsql,tpch-sf10-in-memory-q05,g5.8xlarge,A10G,0.003,0.0,0.024,7.36,m8id.8xlarge,Xeon 6,0.013,1e-05,3.91,2.99,67
 jitsql,tpch-sf10-in-memory-q05,g6.2xlarge,L4,0.005,0.0,0.044,9.36,m8id.8xlarge,Xeon 6,0.013,1e-05,2.74,6.22,84
-jitsql,tpch-sf10-in-memory-q05,g6e.2xlarge,L40S,0.002,0.0,0.049,21.35,m8id.8xlarge,Xeon 6,0.013,1e-05,5.61,5.55,82
+jitsql,tpch-sf10-in-memory-q05,g6e.2xlarge,L40S,0.002,0.0,0.053,22.08,m8id.8xlarge,Xeon 6,0.013,1e-05,5.38,5.32,81
 jitsql,tpch-sf10-in-memory-q06,g5.8xlarge,A10G,0.001,0.0,0.008,5.85,m8id.8xlarge,Xeon 6,0.009,1e-05,7.31,5.58,82
 jitsql,tpch-sf10-in-memory-q06,g6.2xlarge,L4,0.002,0.0,0.019,10.26,m8id.8xlarge,Xeon 6,0.009,1e-05,5.0,11.34,91
-jitsql,tpch-sf10-in-memory-q06,g6e.2xlarge,L40S,0.001,0.0,0.026,28.56,m8id.8xlarge,Xeon 6,0.009,1e-05,10.56,10.44,90
+jitsql,tpch-sf10-in-memory-q06,g6e.2xlarge,L40S,0.001,0.0,0.019,21.0,m8id.8xlarge,Xeon 6,0.009,1e-05,10.56,10.44,90
 jitsql,tpch-sf10-in-memory-q07,g5.8xlarge,A10G,0.016,1e-05,0.037,2.34,m8id.8xlarge,Xeon 6,0.019,1e-05,1.23,0.94,-6
 jitsql,tpch-sf10-in-memory-q07,g6.2xlarge,L4,0.017,0.0,0.049,2.83,m8id.8xlarge,Xeon 6,0.019,1e-05,1.13,2.56,61
-jitsql,tpch-sf10-in-memory-q07,g6e.2xlarge,L40S,0.013,1e-05,0.062,4.7,m8id.8xlarge,Xeon 6,0.019,1e-05,1.49,1.47,32
+jitsql,tpch-sf10-in-memory-q07,g6e.2xlarge,L40S,0.013,1e-05,0.045,3.4,m8id.8xlarge,Xeon 6,0.019,1e-05,1.49,1.47,32
 jitsql,tpch-sf10-in-memory-q08,g5.8xlarge,A10G,0.003,0.0,0.03,8.88,m8id.8xlarge,Xeon 6,0.022,1e-05,6.35,4.85,79
 jitsql,tpch-sf10-in-memory-q08,g6.2xlarge,L4,0.004,0.0,0.054,11.96,m8id.8xlarge,Xeon 6,0.022,1e-05,4.8,10.89,91
-jitsql,tpch-sf10-in-memory-q08,g6e.2xlarge,L40S,0.003,0.0,0.054,20.65,m8id.8xlarge,Xeon 6,0.022,1e-05,8.31,8.22,88
+jitsql,tpch-sf10-in-memory-q08,g6e.2xlarge,L40S,0.003,0.0,0.054,21.52,m8id.8xlarge,Xeon 6,0.022,1e-05,8.64,8.55,88
 jitsql,tpch-sf10-in-memory-q09,g5.8xlarge,A10G,0.025,2e-05,0.153,6.02,m8id.8xlarge,Xeon 6,0.085,5e-05,3.31,2.53,60
 jitsql,tpch-sf10-in-memory-q09,g6.2xlarge,L4,0.028,1e-05,0.365,13.13,m8id.8xlarge,Xeon 6,0.085,5e-05,3.04,6.89,85
-jitsql,tpch-sf10-in-memory-q09,g6e.2xlarge,L40S,0.012,1e-05,0.358,30.56,m8id.8xlarge,Xeon 6,0.085,5e-05,7.22,7.14,86
+jitsql,tpch-sf10-in-memory-q09,g6e.2xlarge,L40S,0.011,1e-05,0.344,29.88,m8id.8xlarge,Xeon 6,0.085,5e-05,7.35,7.27,86
 jitsql,tpch-sf10-in-memory-q10,g5.8xlarge,A10G,0.009,1e-05,0.03,3.53,m8id.8xlarge,Xeon 6,0.021,1e-05,2.45,1.87,46
 jitsql,tpch-sf10-in-memory-q10,g6.2xlarge,L4,0.011,0.0,0.065,5.82,m8id.8xlarge,Xeon 6,0.021,1e-05,1.87,4.25,76
-jitsql,tpch-sf10-in-memory-q10,g6e.2xlarge,L40S,0.006,0.0,0.066,11.53,m8id.8xlarge,Xeon 6,0.021,1e-05,3.65,3.61,72
+jitsql,tpch-sf10-in-memory-q10,g6e.2xlarge,L40S,0.007,0.0,0.065,8.68,m8id.8xlarge,Xeon 6,0.021,1e-05,2.77,2.74,64
 jitsql,tpch-sf10-in-memory-q11,g5.8xlarge,A10G,0.038,3e-05,0.021,0.55,m8id.8xlarge,Xeon 6,0.019,1e-05,0.49,0.38,-165
 jitsql,tpch-sf10-in-memory-q11,g6.2xlarge,L4,0.023,1e-05,0.034,1.46,m8id.8xlarge,Xeon 6,0.019,1e-05,0.82,1.86,46
-jitsql,tpch-sf10-in-memory-q11,g6e.2xlarge,L40S,0.027,2e-05,0.03,1.08,m8id.8xlarge,Xeon 6,0.019,1e-05,0.69,0.68,-47
+jitsql,tpch-sf10-in-memory-q11,g6e.2xlarge,L40S,0.044,3e-05,0.031,0.69,m8id.8xlarge,Xeon 6,0.019,1e-05,0.42,0.42,-138
 jitsql,tpch-sf10-in-memory-q12,g5.8xlarge,A10G,0.003,0.0,0.015,4.97,m8id.8xlarge,Xeon 6,0.007,0.0,2.2,1.68,40
 jitsql,tpch-sf10-in-memory-q12,g6.2xlarge,L4,0.004,0.0,0.028,6.88,m8id.8xlarge,Xeon 6,0.007,0.0,1.61,3.65,73
-jitsql,tpch-sf10-in-memory-q12,g6e.2xlarge,L40S,0.002,0.0,0.026,15.06,m8id.8xlarge,Xeon 6,0.007,0.0,3.88,3.84,74
+jitsql,tpch-sf10-in-memory-q12,g6e.2xlarge,L40S,0.002,0.0,0.026,15.24,m8id.8xlarge,Xeon 6,0.007,0.0,3.88,3.84,74
 jitsql,tpch-sf10-in-memory-q13,g5.8xlarge,A10G,0.012,1e-05,0.132,10.66,m8id.8xlarge,Xeon 6,0.086,5e-05,6.95,5.31,81
 jitsql,tpch-sf10-in-memory-q13,g6.2xlarge,L4,0.01,0.0,0.078,8.15,m8id.8xlarge,Xeon 6,0.086,5e-05,8.98,20.36,95
-jitsql,tpch-sf10-in-memory-q13,g6e.2xlarge,L40S,0.011,1e-05,0.071,6.49,m8id.8xlarge,Xeon 6,0.086,5e-05,7.91,7.82,87
+jitsql,tpch-sf10-in-memory-q13,g6e.2xlarge,L40S,0.012,1e-05,0.072,5.87,m8id.8xlarge,Xeon 6,0.086,5e-05,7.07,6.99,86
 jitsql,tpch-sf10-in-memory-q14,g5.8xlarge,A10G,0.002,0.0,0.017,11.53,m8id.8xlarge,Xeon 6,0.006,0.0,4.2,3.21,69
 jitsql,tpch-sf10-in-memory-q14,g6.2xlarge,L4,0.002,0.0,0.019,11.06,m8id.8xlarge,Xeon 6,0.006,0.0,3.71,8.4,88
-jitsql,tpch-sf10-in-memory-q14,g6e.2xlarge,L40S,0.001,0.0,0.018,18.3,m8id.8xlarge,Xeon 6,0.006,0.0,6.3,6.23,84
+jitsql,tpch-sf10-in-memory-q14,g6e.2xlarge,L40S,0.001,0.0,0.019,20.67,m8id.8xlarge,Xeon 6,0.006,0.0,7.0,6.93,86
 jitsql,tpch-sf10-in-memory-q15,g5.8xlarge,A10G,0.032,3e-05,0.042,1.34,m8id.8xlarge,Xeon 6,0.022,1e-05,0.7,0.53,-87
 jitsql,tpch-sf10-in-memory-q15,g6.2xlarge,L4,0.032,1e-05,0.046,1.45,m8id.8xlarge,Xeon 6,0.022,1e-05,0.69,1.57,36
-jitsql,tpch-sf10-in-memory-q15,g6e.2xlarge,L40S,0.031,2e-05,0.039,1.28,m8id.8xlarge,Xeon 6,0.022,1e-05,0.72,0.71,-40
+jitsql,tpch-sf10-in-memory-q15,g6e.2xlarge,L40S,0.021,1e-05,0.032,1.5,m8id.8xlarge,Xeon 6,0.022,1e-05,1.03,1.02,2
 jitsql,tpch-sf10-in-memory-q16,g5.8xlarge,A10G,0.024,2e-05,0.042,1.74,m8id.8xlarge,Xeon 6,0.029,2e-05,1.2,0.91,-9
 jitsql,tpch-sf10-in-memory-q16,g6.2xlarge,L4,0.028,1e-05,0.078,2.78,m8id.8xlarge,Xeon 6,0.029,2e-05,1.04,2.35,57
-jitsql,tpch-sf10-in-memory-q16,g6e.2xlarge,L40S,0.014,1e-05,0.082,5.7,m8id.8xlarge,Xeon 6,0.029,2e-05,2.02,2.0,50
+jitsql,tpch-sf10-in-memory-q16,g6e.2xlarge,L40S,0.014,1e-05,0.079,5.82,m8id.8xlarge,Xeon 6,0.029,2e-05,2.14,2.12,53
 jitsql,tpch-sf10-in-memory-q17,g5.8xlarge,A10G,0.008,1e-05,0.051,6.17,m8id.8xlarge,Xeon 6,0.037,2e-05,4.48,3.42,71
 jitsql,tpch-sf10-in-memory-q17,g6.2xlarge,L4,0.004,0.0,0.112,28.05,m8id.8xlarge,Xeon 6,0.037,2e-05,9.18,20.81,95
-jitsql,tpch-sf10-in-memory-q17,g6e.2xlarge,L40S,0.002,0.0,0.114,57.1,m8id.8xlarge,Xeon 6,0.037,2e-05,18.35,18.15,94
+jitsql,tpch-sf10-in-memory-q17,g6e.2xlarge,L40S,0.002,0.0,0.116,55.05,m8id.8xlarge,Xeon 6,0.037,2e-05,17.48,17.29,94
 jitsql,tpch-sf10-in-memory-q18,g5.8xlarge,A10G,0.036,3e-05,0.154,4.29,m8id.8xlarge,Xeon 6,0.085,5e-05,2.35,1.79,44
 jitsql,tpch-sf10-in-memory-q18,g6.2xlarge,L4,0.058,2e-05,0.332,5.7,m8id.8xlarge,Xeon 6,0.085,5e-05,1.45,3.3,70
-jitsql,tpch-sf10-in-memory-q18,g6e.2xlarge,L40S,0.032,2e-05,0.345,10.69,m8id.8xlarge,Xeon 6,0.085,5e-05,2.62,2.59,61
+jitsql,tpch-sf10-in-memory-q18,g6e.2xlarge,L40S,0.048,3e-05,0.329,6.83,m8id.8xlarge,Xeon 6,0.085,5e-05,1.76,1.74,43
 jitsql,tpch-sf10-in-memory-q19,g5.8xlarge,A10G,0.002,0.0,0.01,6.0,m8id.8xlarge,Xeon 6,0.017,1e-05,10.75,8.21,88
 jitsql,tpch-sf10-in-memory-q19,g6.2xlarge,L4,0.002,0.0,0.042,22.26,m8id.8xlarge,Xeon 6,0.017,1e-05,9.05,20.53,95
-jitsql,tpch-sf10-in-memory-q19,g6e.2xlarge,L40S,0.001,0.0,0.041,34.25,m8id.8xlarge,Xeon 6,0.017,1e-05,14.33,14.18,93
+jitsql,tpch-sf10-in-memory-q19,g6e.2xlarge,L40S,0.001,0.0,0.027,22.33,m8id.8xlarge,Xeon 6,0.017,1e-05,14.33,14.18,93
 jitsql,tpch-sf10-in-memory-q20,g5.8xlarge,A10G,0.044,4e-05,0.088,2.0,m8id.8xlarge,Xeon 6,0.066,4e-05,1.49,1.14,12
 jitsql,tpch-sf10-in-memory-q20,g6.2xlarge,L4,0.048,1e-05,0.221,4.59,m8id.8xlarge,Xeon 6,0.066,4e-05,1.37,3.1,68
-jitsql,tpch-sf10-in-memory-q20,g6e.2xlarge,L40S,0.036,2e-05,0.198,5.46,m8id.8xlarge,Xeon 6,0.066,4e-05,1.82,1.8,44
+jitsql,tpch-sf10-in-memory-q20,g6e.2xlarge,L40S,0.057,4e-05,0.206,3.63,m8id.8xlarge,Xeon 6,0.066,4e-05,1.16,1.14,13
 jitsql,tpch-sf10-in-memory-q21,g5.8xlarge,A10G,0.04,3e-05,0.138,3.41,m8id.8xlarge,Xeon 6,0.08,5e-05,1.99,1.52,34
 jitsql,tpch-sf10-in-memory-q21,g6.2xlarge,L4,0.051,1e-05,0.364,7.16,m8id.8xlarge,Xeon 6,0.08,5e-05,1.58,3.59,72
-jitsql,tpch-sf10-in-memory-q21,g6e.2xlarge,L40S,0.041,3e-05,0.331,8.06,m8id.8xlarge,Xeon 6,0.08,5e-05,1.96,1.94,48
+jitsql,tpch-sf10-in-memory-q21,g6e.2xlarge,L40S,0.038,2e-05,0.328,8.62,m8id.8xlarge,Xeon 6,0.08,5e-05,2.12,2.09,52
 jitsql,tpch-sf10-in-memory-q22,g5.8xlarge,A10G,0.003,0.0,0.022,8.58,m8id.8xlarge,Xeon 6,0.012,1e-05,4.69,3.58,72
 jitsql,tpch-sf10-in-memory-q22,g6.2xlarge,L4,0.002,0.0,0.017,9.0,m8id.8xlarge,Xeon 6,0.012,1e-05,6.42,14.56,93
-jitsql,tpch-sf10-in-memory-q22,g6e.2xlarge,L40S,0.002,0.0,0.015,10.07,m8id.8xlarge,Xeon 6,0.012,1e-05,8.13,8.05,88
+jitsql,tpch-sf10-in-memory-q22,g6e.2xlarge,L40S,0.002,0.0,0.015,10.13,m8id.8xlarge,Xeon 6,0.012,1e-05,8.13,8.05,88
 jitsql,tpch-sf10-parquet-all22,g5.8xlarge,A10G,5.796,0.00468,5.853,1.01,m8id.8xlarge,Xeon 6,3.144,0.00194,0.54,0.41,-141
 jitsql,tpch-sf10-parquet-all22,g6.2xlarge,L4,8.924,0.00242,9.782,1.1,m8id.8xlarge,Xeon 6,3.144,0.00194,0.35,0.8,-25
-jitsql,tpch-sf10-parquet-all22,g6e.2xlarge,L40S,8.7,0.00542,9.644,1.11,m8id.8xlarge,Xeon 6,3.144,0.00194,0.36,0.36,-180
+jitsql,tpch-sf10-parquet-all22,g6e.2xlarge,L40S,8.706,0.00542,9.655,1.11,m8id.8xlarge,Xeon 6,3.144,0.00194,0.36,0.36,-180
 jitsql,tpch-sf10-parquet-q01,g5.8xlarge,A10G,0.244,0.0002,0.218,0.89,m8id.8xlarge,Xeon 6,0.096,6e-05,0.39,0.3,-233
 jitsql,tpch-sf10-parquet-q01,g6.2xlarge,L4,0.364,0.0001,0.388,1.06,m8id.8xlarge,Xeon 6,0.096,6e-05,0.26,0.6,-67
-jitsql,tpch-sf10-parquet-q01,g6e.2xlarge,L40S,0.377,0.00023,0.378,1.0,m8id.8xlarge,Xeon 6,0.096,6e-05,0.25,0.25,-297
+jitsql,tpch-sf10-parquet-q01,g6e.2xlarge,L40S,0.362,0.00023,0.374,1.03,m8id.8xlarge,Xeon 6,0.096,6e-05,0.27,0.26,-281
 jitsql,tpch-sf10-parquet-q02,g5.8xlarge,A10G,0.114,9e-05,0.093,0.82,m8id.8xlarge,Xeon 6,0.063,4e-05,0.55,0.42,-137
 jitsql,tpch-sf10-parquet-q02,g6.2xlarge,L4,0.146,4e-05,0.078,0.53,m8id.8xlarge,Xeon 6,0.063,4e-05,0.43,0.97,-3
-jitsql,tpch-sf10-parquet-q02,g6e.2xlarge,L40S,0.129,8e-05,0.078,0.6,m8id.8xlarge,Xeon 6,0.063,4e-05,0.49,0.48,-108
+jitsql,tpch-sf10-parquet-q02,g6e.2xlarge,L40S,0.129,8e-05,0.076,0.59,m8id.8xlarge,Xeon 6,0.063,4e-05,0.49,0.48,-107
 jitsql,tpch-sf10-parquet-q03,g5.8xlarge,A10G,0.287,0.00023,0.21,0.73,m8id.8xlarge,Xeon 6,0.129,8e-05,0.45,0.34,-191
 jitsql,tpch-sf10-parquet-q03,g6.2xlarge,L4,0.482,0.00013,0.384,0.8,m8id.8xlarge,Xeon 6,0.129,8e-05,0.27,0.61,-64
-jitsql,tpch-sf10-parquet-q03,g6e.2xlarge,L40S,0.479,0.0003,0.376,0.78,m8id.8xlarge,Xeon 6,0.129,8e-05,0.27,0.27,-274
+jitsql,tpch-sf10-parquet-q03,g6e.2xlarge,L40S,0.476,0.0003,0.37,0.78,m8id.8xlarge,Xeon 6,0.129,8e-05,0.27,0.27,-272
 jitsql,tpch-sf10-parquet-q04,g5.8xlarge,A10G,0.156,0.00013,0.142,0.91,m8id.8xlarge,Xeon 6,0.077,5e-05,0.49,0.38,-165
 jitsql,tpch-sf10-parquet-q04,g6.2xlarge,L4,0.236,6e-05,0.25,1.06,m8id.8xlarge,Xeon 6,0.077,5e-05,0.33,0.74,-35
-jitsql,tpch-sf10-parquet-q04,g6e.2xlarge,L40S,0.226,0.00014,0.235,1.04,m8id.8xlarge,Xeon 6,0.077,5e-05,0.34,0.34,-196
+jitsql,tpch-sf10-parquet-q04,g6e.2xlarge,L40S,0.231,0.00014,0.237,1.02,m8id.8xlarge,Xeon 6,0.077,5e-05,0.33,0.33,-202
 jitsql,tpch-sf10-parquet-q05,g5.8xlarge,A10G,0.29,0.00023,0.228,0.78,m8id.8xlarge,Xeon 6,0.141,9e-05,0.49,0.37,-170
 jitsql,tpch-sf10-parquet-q05,g6.2xlarge,L4,0.509,0.00014,0.403,0.79,m8id.8xlarge,Xeon 6,0.141,9e-05,0.28,0.63,-60
-jitsql,tpch-sf10-parquet-q05,g6e.2xlarge,L40S,0.5,0.00031,0.397,0.79,m8id.8xlarge,Xeon 6,0.141,9e-05,0.28,0.28,-259
+jitsql,tpch-sf10-parquet-q05,g6e.2xlarge,L40S,0.5,0.00031,0.398,0.8,m8id.8xlarge,Xeon 6,0.141,9e-05,0.28,0.28,-260
 jitsql,tpch-sf10-parquet-q06,g5.8xlarge,A10G,0.204,0.00016,0.073,0.36,m8id.8xlarge,Xeon 6,0.042,3e-05,0.21,0.16,-535
 jitsql,tpch-sf10-parquet-q06,g6.2xlarge,L4,0.31,8e-05,0.175,0.56,m8id.8xlarge,Xeon 6,0.042,3e-05,0.14,0.31,-226
-jitsql,tpch-sf10-parquet-q06,g6e.2xlarge,L40S,0.312,0.00019,0.17,0.54,m8id.8xlarge,Xeon 6,0.042,3e-05,0.13,0.13,-652
+jitsql,tpch-sf10-parquet-q06,g6e.2xlarge,L40S,0.297,0.00019,0.173,0.58,m8id.8xlarge,Xeon 6,0.042,3e-05,0.14,0.14,-616
 jitsql,tpch-sf10-parquet-q07,g5.8xlarge,A10G,0.367,0.0003,0.198,0.54,m8id.8xlarge,Xeon 6,0.118,7e-05,0.32,0.25,-306
 jitsql,tpch-sf10-parquet-q07,g6.2xlarge,L4,0.617,0.00017,0.368,0.6,m8id.8xlarge,Xeon 6,0.118,7e-05,0.19,0.43,-130
-jitsql,tpch-sf10-parquet-q07,g6e.2xlarge,L40S,0.62,0.00039,0.357,0.58,m8id.8xlarge,Xeon 6,0.118,7e-05,0.19,0.19,-430
+jitsql,tpch-sf10-parquet-q07,g6e.2xlarge,L40S,0.619,0.00039,0.368,0.59,m8id.8xlarge,Xeon 6,0.118,7e-05,0.19,0.19,-429
 jitsql,tpch-sf10-parquet-q08,g5.8xlarge,A10G,0.399,0.00032,0.255,0.64,m8id.8xlarge,Xeon 6,0.169,0.0001,0.42,0.32,-209
 jitsql,tpch-sf10-parquet-q08,g6.2xlarge,L4,0.69,0.00019,0.465,0.67,m8id.8xlarge,Xeon 6,0.169,0.0001,0.25,0.56,-80
-jitsql,tpch-sf10-parquet-q08,g6e.2xlarge,L40S,0.684,0.00043,0.461,0.67,m8id.8xlarge,Xeon 6,0.169,0.0001,0.25,0.24,-308
+jitsql,tpch-sf10-parquet-q08,g6e.2xlarge,L40S,0.707,0.00044,0.449,0.64,m8id.8xlarge,Xeon 6,0.169,0.0001,0.24,0.24,-322
 jitsql,tpch-sf10-parquet-q09,g5.8xlarge,A10G,0.641,0.00052,0.515,0.8,m8id.8xlarge,Xeon 6,0.306,0.00019,0.48,0.37,-174
 jitsql,tpch-sf10-parquet-q09,g6.2xlarge,L4,0.819,0.00022,1.047,1.28,m8id.8xlarge,Xeon 6,0.306,0.00019,0.37,0.85,-18
-jitsql,tpch-sf10-parquet-q09,g6e.2xlarge,L40S,0.797,0.0005,1.013,1.27,m8id.8xlarge,Xeon 6,0.306,0.00019,0.38,0.38,-163
+jitsql,tpch-sf10-parquet-q09,g6e.2xlarge,L40S,0.807,0.0005,1.021,1.27,m8id.8xlarge,Xeon 6,0.306,0.00019,0.38,0.38,-166
 jitsql,tpch-sf10-parquet-q10,g5.8xlarge,A10G,0.254,0.0002,0.243,0.96,m8id.8xlarge,Xeon 6,0.126,8e-05,0.5,0.38,-163
 jitsql,tpch-sf10-parquet-q10,g6.2xlarge,L4,0.485,0.00013,0.468,0.96,m8id.8xlarge,Xeon 6,0.126,8e-05,0.26,0.59,-69
-jitsql,tpch-sf10-parquet-q10,g6e.2xlarge,L40S,0.449,0.00028,0.462,1.03,m8id.8xlarge,Xeon 6,0.126,8e-05,0.28,0.28,-259
+jitsql,tpch-sf10-parquet-q10,g6e.2xlarge,L40S,0.456,0.00028,0.469,1.03,m8id.8xlarge,Xeon 6,0.126,8e-05,0.28,0.27,-264
 jitsql,tpch-sf10-parquet-q11,g5.8xlarge,A10G,0.076,6e-05,0.045,0.59,m8id.8xlarge,Xeon 6,0.035,2e-05,0.46,0.35,-187
 jitsql,tpch-sf10-parquet-q11,g6.2xlarge,L4,0.09,2e-05,0.063,0.7,m8id.8xlarge,Xeon 6,0.035,2e-05,0.39,0.88,-14
-jitsql,tpch-sf10-parquet-q11,g6e.2xlarge,L40S,0.093,6e-05,0.064,0.68,m8id.8xlarge,Xeon 6,0.035,2e-05,0.37,0.37,-173
+jitsql,tpch-sf10-parquet-q11,g6e.2xlarge,L40S,0.086,5e-05,0.064,0.74,m8id.8xlarge,Xeon 6,0.035,2e-05,0.4,0.4,-153
 jitsql,tpch-sf10-parquet-q12,g5.8xlarge,A10G,0.202,0.00016,0.131,0.65,m8id.8xlarge,Xeon 6,0.079,5e-05,0.39,0.3,-233
 jitsql,tpch-sf10-parquet-q12,g6.2xlarge,L4,0.302,8e-05,0.261,0.86,m8id.8xlarge,Xeon 6,0.079,5e-05,0.26,0.6,-68
-jitsql,tpch-sf10-parquet-q12,g6e.2xlarge,L40S,0.293,0.00018,0.254,0.87,m8id.8xlarge,Xeon 6,0.079,5e-05,0.27,0.27,-274
+jitsql,tpch-sf10-parquet-q12,g6e.2xlarge,L40S,0.295,0.00018,0.256,0.87,m8id.8xlarge,Xeon 6,0.079,5e-05,0.27,0.27,-276
 jitsql,tpch-sf10-parquet-q13,g5.8xlarge,A10G,0.364,0.00029,0.407,1.12,m8id.8xlarge,Xeon 6,0.256,0.00016,0.7,0.54,-86
 jitsql,tpch-sf10-parquet-q13,g6.2xlarge,L4,0.519,0.00014,0.573,1.1,m8id.8xlarge,Xeon 6,0.256,0.00016,0.49,1.12,10
-jitsql,tpch-sf10-parquet-q13,g6e.2xlarge,L40S,0.512,0.00032,0.55,1.07,m8id.8xlarge,Xeon 6,0.256,0.00016,0.5,0.49,-103
+jitsql,tpch-sf10-parquet-q13,g6e.2xlarge,L40S,0.493,0.00031,0.557,1.13,m8id.8xlarge,Xeon 6,0.256,0.00016,0.52,0.51,-95
 jitsql,tpch-sf10-parquet-q14,g5.8xlarge,A10G,0.263,0.00021,0.192,0.73,m8id.8xlarge,Xeon 6,0.112,7e-05,0.43,0.33,-207
 jitsql,tpch-sf10-parquet-q14,g6.2xlarge,L4,0.473,0.00013,0.335,0.71,m8id.8xlarge,Xeon 6,0.112,7e-05,0.24,0.54,-86
-jitsql,tpch-sf10-parquet-q14,g6e.2xlarge,L40S,0.461,0.00029,0.322,0.7,m8id.8xlarge,Xeon 6,0.112,7e-05,0.24,0.24,-316
+jitsql,tpch-sf10-parquet-q14,g6e.2xlarge,L40S,0.455,0.00028,0.327,0.72,m8id.8xlarge,Xeon 6,0.112,7e-05,0.25,0.24,-310
 jitsql,tpch-sf10-parquet-q15,g5.8xlarge,A10G,0.234,0.00019,0.106,0.45,m8id.8xlarge,Xeon 6,0.065,4e-05,0.28,0.21,-374
 jitsql,tpch-sf10-parquet-q15,g6.2xlarge,L4,0.394,0.00011,0.224,0.57,m8id.8xlarge,Xeon 6,0.065,4e-05,0.16,0.37,-169
-jitsql,tpch-sf10-parquet-q15,g6e.2xlarge,L40S,0.377,0.00023,0.225,0.6,m8id.8xlarge,Xeon 6,0.065,4e-05,0.17,0.17,-491
+jitsql,tpch-sf10-parquet-q15,g6e.2xlarge,L40S,0.367,0.00023,0.223,0.61,m8id.8xlarge,Xeon 6,0.065,4e-05,0.18,0.17,-475
 jitsql,tpch-sf10-parquet-q16,g5.8xlarge,A10G,0.096,8e-05,0.102,1.06,m8id.8xlarge,Xeon 6,0.071,4e-05,0.74,0.56,-77
 jitsql,tpch-sf10-parquet-q16,g6.2xlarge,L4,0.105,3e-05,0.136,1.3,m8id.8xlarge,Xeon 6,0.071,4e-05,0.68,1.54,35
-jitsql,tpch-sf10-parquet-q16,g6e.2xlarge,L40S,0.083,5e-05,0.13,1.56,m8id.8xlarge,Xeon 6,0.071,4e-05,0.86,0.85,-18
+jitsql,tpch-sf10-parquet-q16,g6e.2xlarge,L40S,0.084,5e-05,0.132,1.58,m8id.8xlarge,Xeon 6,0.071,4e-05,0.85,0.84,-19
 jitsql,tpch-sf10-parquet-q17,g5.8xlarge,A10G,0.338,0.00027,0.176,0.52,m8id.8xlarge,Xeon 6,0.11,7e-05,0.33,0.25,-302
 jitsql,tpch-sf10-parquet-q17,g6.2xlarge,L4,0.623,0.00017,0.418,0.67,m8id.8xlarge,Xeon 6,0.11,7e-05,0.18,0.4,-150
-jitsql,tpch-sf10-parquet-q17,g6e.2xlarge,L40S,0.613,0.00038,0.417,0.68,m8id.8xlarge,Xeon 6,0.11,7e-05,0.18,0.18,-463
+jitsql,tpch-sf10-parquet-q17,g6e.2xlarge,L40S,0.617,0.00038,0.42,0.68,m8id.8xlarge,Xeon 6,0.11,7e-05,0.18,0.18,-467
 jitsql,tpch-sf10-parquet-q18,g5.8xlarge,A10G,0.198,0.00016,0.28,1.41,m8id.8xlarge,Xeon 6,0.153,9e-05,0.77,0.59,-70
 jitsql,tpch-sf10-parquet-q18,g6.2xlarge,L4,0.324,9e-05,0.583,1.8,m8id.8xlarge,Xeon 6,0.153,9e-05,0.47,1.07,6
-jitsql,tpch-sf10-parquet-q18,g6e.2xlarge,L40S,0.306,0.00019,0.586,1.91,m8id.8xlarge,Xeon 6,0.153,9e-05,0.5,0.49,-103
+jitsql,tpch-sf10-parquet-q18,g6e.2xlarge,L40S,0.3,0.00019,0.58,1.93,m8id.8xlarge,Xeon 6,0.153,9e-05,0.51,0.5,-99
 jitsql,tpch-sf10-parquet-q19,g5.8xlarge,A10G,0.287,0.00023,0.24,0.84,m8id.8xlarge,Xeon 6,0.127,8e-05,0.44,0.34,-196
 jitsql,tpch-sf10-parquet-q19,g6.2xlarge,L4,0.491,0.00013,0.446,0.91,m8id.8xlarge,Xeon 6,0.127,8e-05,0.26,0.59,-70
-jitsql,tpch-sf10-parquet-q19,g6e.2xlarge,L40S,0.479,0.0003,0.444,0.93,m8id.8xlarge,Xeon 6,0.127,8e-05,0.27,0.26,-281
+jitsql,tpch-sf10-parquet-q19,g6e.2xlarge,L40S,0.488,0.0003,0.433,0.89,m8id.8xlarge,Xeon 6,0.127,8e-05,0.26,0.26,-289
 jitsql,tpch-sf10-parquet-q20,g5.8xlarge,A10G,0.423,0.00034,0.231,0.55,m8id.8xlarge,Xeon 6,0.155,0.0001,0.37,0.28,-257
 jitsql,tpch-sf10-parquet-q20,g6.2xlarge,L4,0.49,0.00013,0.354,0.72,m8id.8xlarge,Xeon 6,0.155,0.0001,0.32,0.72,-39
-jitsql,tpch-sf10-parquet-q20,g6e.2xlarge,L40S,0.5,0.00031,0.354,0.71,m8id.8xlarge,Xeon 6,0.155,0.0001,0.31,0.31,-226
+jitsql,tpch-sf10-parquet-q20,g6e.2xlarge,L40S,0.47,0.00029,0.347,0.74,m8id.8xlarge,Xeon 6,0.155,0.0001,0.33,0.33,-206
 jitsql,tpch-sf10-parquet-q21,g5.8xlarge,A10G,0.38,0.00031,0.33,0.87,m8id.8xlarge,Xeon 6,0.162,0.0001,0.43,0.32,-208
 jitsql,tpch-sf10-parquet-q21,g6.2xlarge,L4,0.55,0.00015,0.619,1.12,m8id.8xlarge,Xeon 6,0.162,0.0001,0.29,0.67,-50
-jitsql,tpch-sf10-parquet-q21,g6e.2xlarge,L40S,0.55,0.00034,0.593,1.08,m8id.8xlarge,Xeon 6,0.162,0.0001,0.29,0.29,-244
+jitsql,tpch-sf10-parquet-q21,g6e.2xlarge,L40S,0.543,0.00034,0.595,1.1,m8id.8xlarge,Xeon 6,0.162,0.0001,0.3,0.29,-239
 jitsql,tpch-sf10-parquet-q22,g5.8xlarge,A10G,0.274,0.00022,0.145,0.53,m8id.8xlarge,Xeon 6,0.079,5e-05,0.29,0.22,-354
 jitsql,tpch-sf10-parquet-q22,g6.2xlarge,L4,0.215,6e-05,0.112,0.52,m8id.8xlarge,Xeon 6,0.079,5e-05,0.37,0.83,-20
-jitsql,tpch-sf10-parquet-q22,g6e.2xlarge,L40S,0.18,0.00011,0.115,0.64,m8id.8xlarge,Xeon 6,0.079,5e-05,0.44,0.44,-130
+jitsql,tpch-sf10-parquet-q22,g6e.2xlarge,L40S,0.237,0.00015,0.112,0.47,m8id.8xlarge,Xeon 6,0.079,5e-05,0.33,0.33,-204
 jitsql,tpch-sf100-double-parquet-q02,g5.8xlarge,A10G,0.811,0.00065,,,,,,,,,
 jitsql,tpch-sf100-double-parquet-q11,g5.8xlarge,A10G,0.655,0.00053,,,,,,,,,
 jitsql,tpch-sf100-double-parquet-q12,g5.8xlarge,A10G,2.057,0.00166,,,,,,,,,
