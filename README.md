@@ -49,6 +49,7 @@ delete vector instead of rewriting the data, not because the GPU is 160x faster.
 | jitSQL | TPC-H, all 22 queries, tables in memory (SF10, sum of medians) | L40S `g6e.2xlarge` ($2.24) | 0.23 s | 0.90 s | **3.9x** | **74% lower** |
 | jitSQL | TPC-H, all 22 queries from Parquet (SF10) | L4 `g6.2xlarge` ($0.98) | 8.9 s | 3.1 s (jitSQL's CPU mode; DuckDB 3.8 s, Spark 29.2 s) | 0.35x | 25% higher |
 | Spark + RAPIDS (for reference) | the same 22 queries from Parquet (SF10), stock RAPIDS Accelerator 26.08 | L4 `g6.2xlarge` ($0.98) | 31.8 s | 29.2 s (Spark on the CPU) | 0.92x | 52% lower |
+| jitSQL | TPC-H, all 22 queries, tables in memory (SF100) | A10G `g5.8xlarge` ($2.90) | 2.1 s | 7.2 s (jitSQL's CPU mode; DuckDB 24.6 s, Spark 306.7 s) | **3.4x** | **62% lower** |
 
 On TPC-H's 22 queries the jit connector answers every one exactly, but only the filtered aggregations run on the
 GPU; the joins and large group-bys stay on Trino's CPU operators, and on an 8-vCPU GPU host those make the whole
