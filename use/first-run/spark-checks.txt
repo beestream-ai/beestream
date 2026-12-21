@@ -1,0 +1,33 @@
+[PASS] W1-math-three-columns: the UDF runs as a GpuScalaUDF inside GpuProjectExec
+[PASS] W1-math-three-columns: row count matches
+[PASS] W1-math-three-columns: values match the CPU within 1.0E-9 relative
+[PASS] W2-counted-loop: the UDF runs as a GpuScalaUDF inside GpuProjectExec
+[PASS] W2-counted-loop: row count matches
+[PASS] W2-counted-loop: values match the CPU within 1.0E-9 relative
+[PASS] W2b-data-dependent-loop: the UDF runs as a GpuScalaUDF inside GpuProjectExec
+[PASS] W2b-data-dependent-loop: row count matches
+[PASS] W2b-data-dependent-loop: values match the CPU within 1.0E-9 relative
+[PASS] W2c-loop-with-static-helper: the UDF runs as a GpuScalaUDF inside GpuProjectExec
+[PASS] W2c-loop-with-static-helper: row count matches
+[PASS] W2c-loop-with-static-helper: values match the CPU within 1.0E-9 relative
+[PASS] W3-list-cosine-similarity: the UDF runs as a GpuScalaUDF inside GpuProjectExec
+[PASS] W3-list-cosine-similarity: row count matches
+[PASS] W3-list-cosine-similarity: values match the CPU within 1.0E-9 relative
+[PASS] W3-empty-list: an all-empty LIST batch still runs on the GPU
+[PASS] W3-empty-list: every row is the CPU's 0.0
+[PASS] W3-empty-list: a batch mixing empty and non-empty rows matches the CPU
+[PASS] mixed: the native expression is not diverted to a kernel
+[PASS] mixed: both eligible UDFs became kernels in one plan
+[PASS] mixed: the ineligible UDF stayed on the CPU bridge
+[PASS] mixed: same row count
+[PASS] mixed: all four columns match the CPU on every row
+[PASS] negative-string-udf: left on the existing CPU bridge
+[PASS] negative-string-udf: correct result
+[PASS] control-native-expression: runs on the GPU as before
+[PASS] control-native-expression: produced a sum
+accepted=44 refused=10
+executor: batches=18 sampledBatches=18 droppedSamples=0 warmBatches=4 rows=800000 medianColumnAccessUs=7.91 medianOutputAllocUs=9.43 medianPlanLookupUs=12.66 medianBindUs=14.05 medianInputSyncUs=2.46 medianExecuteUs=307.87 medianOutputSyncUs=3.71 medianWrapUs=6.19 classesDefined=5 plansBuilt=14 plansReused=4 coldExecuteUs=15986.26 coldBatches=14
+cache: classesDefined=5 plansBuilt=14 plansReused=4
+=== CHECKS: 27, FAILURES: 0 ===
+spark-submit exit code: 0
+GPU-EXCLUSIVE: YES  (no other process held a CUDA context during this run)

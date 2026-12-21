@@ -1,0 +1,61 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+jitmaint quickstart: GPU (TornadoVM + cuDF), 8 files x 2,000,000 rows under $WAREHOUSE
+data: 8 files x 2000000 rows in 1.5 s
+pos01 done at 1.7 s
+pos05 done at 2.1 s
+pos20 done at 3.2 s
+dv05 done at 3.4 s
+eq10k done at 3.5 s
+eq1m done at 3.7 s
+eq10m done at 5.0 s
+mixed done at 5.7 s
+
+$ jitmaint convert --table-path $WAREHOUSE/eq1m --verify
+  seconds                    1.07
+  data_files                 8
+  equality_deletes_removed   1
+  position_deletes_replaced  0
+  vectors_added              8
+  deleted_rows               969325
+  device                     gpu
+  verified                   yes (rows and checksum unchanged)
+
+$ jitmaint compact --table-path $WAREHOUSE/pos05 --verify
+  seconds               0.8
+  data_files_removed    8
+  delete_files_removed  8
+  data_files_added      2
+  rows                  15200707
+  device                gpu
+  verified              yes (rows and checksum unchanged)
+
+$ jitmaint compact --table-path $WAREHOUSE/dv05 --verify
+  seconds               0.76
+  data_files_removed    8
+  delete_files_removed  1
+  data_files_added      2
+  rows                  15200707
+  device                gpu
+  verified              yes (rows and checksum unchanged)
+
+$ jitmaint compact --table-path $WAREHOUSE/mixed --verify
+  seconds               1.0
+  data_files_removed    8
+  delete_files_removed  9
+  data_files_added      2
+  rows                  14280092
+  device                gpu
+  verified              yes (rows and checksum unchanged)
+
+$ jitmaint erase --table-path $WAREHOUSE/none --column id --keys $WAREHOUSE/erase-keys.txt
+  keys                10000
+  delete              {seconds=0.12, keys=10000, data_files=1, vectors_added=1, deleted_rows=10000, device=gpu}
+  purge               {seconds=1.48, data_files_removed=8, delete_files_removed=1, data_files_added=2, rows=15990000, device=gpu}
+  expire_seconds      0.04
+  seconds             1.68
+  erased_rows_read    0
+  erased_rows_stored  0
+  delete_files_left   0
+  verified            yes (no erased row read or stored)
+
+quickstart done: $WAREHOUSE/none has 15,990,000 rows
