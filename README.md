@@ -18,6 +18,8 @@ queries over Iceberg and Fluss tiering writes. Anything it cannot do exactly goe
   <img src="docs/img/overview.svg" alt="Six engines (Spark, Flink, Trino, Iceberg, Paimon, Fluss), each with the extension point it plugs into and its upstream status, above one GPU layer (TornadoVM-compiled Java, cuDF and cuVS kernels, a CPU twin, and the rule: exact or hand back), above an NVIDIA GPU">
 </picture>
 
+**[Verify a Spark UDF or an Iceberg rewrite](use/first-run)** · [Recalculate compute cost and break-even time from the raw CSVs](use/first-run#what-would-it-cost)
+
 ## Table maintenance on AWS
 
 One GPU instance against the same engine on a 32-vCPU Xeon 6, same data, every answer checked equal, AWS on-demand
